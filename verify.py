@@ -66,6 +66,19 @@ def smoke():
             ('Sharp',['(9, 2, 1, 633)','(3, 2, 1, 580)','(1, 1, 1, 564)',
                       '(2, 1, 1, 10)','(2, 2, 1, 28)','1024']),
             ('Tape',['[(0, 4343, 4579), (1, 4396, 4641), (8, 4767, 5075), (80, 8583, 9539)]']),
+            ('Lasso',['(true, false, false, true)','(false, true, true, false, false)','(18, 10, 555, true, 0, true, 1835)']),
+            ('SearchEngine',['true','true']),
+            ('FrontPrint',['true','(85, true)','(81, true)','(241, true)','(67, true)','(833, true)','(2401, true)']),
+            ('FrontSize',['(1338, 8994, 2056, 15021, 9122, 15021, 24227, 3403)']),
+            ('Front',['125','[false, false, false, false, false, false, false, false, false, true, true, true, true]',
+                      'true','true','true','true']),
+            ('SourceMasks',['(true, true, true)', '[true, true, true, true, true, true, true, true, true]',
+                            '[[6, 7], [1, 5, 8], [6], [5]]']),
+            ('Retain',['(true, some false, some true)','(true, some true, some true)',
+                       '(true, some false, some true)','(true, some true, some false)',
+                       '(true, some false, some false)','(true, some true, some true)',
+                       '(true, some false, some true)','(true, some true, some true)',
+                       '(true, some false, none)','some false','some false','some true','some false']),
             ('Machine',['(true, some false, some true, some true, none, none)',
                         '(true, some true, some false, some true, none, none)',
                         '(true, some false, some false, some false, none, none)',
@@ -74,11 +87,16 @@ def smoke():
                         '(true, some true, none)','(true, some false, none)','(true, some false, none)',
                         'some (true, 0, none, some true, none)',
                         'some (true, 4, some true, some true, none)'])]:
-        note=(ROOT/(name+'.md')).read_text(encoding='utf8')
+        note_name='Front' if name in ('FrontSize','FrontPrint') else name
+        note=(ROOT/(note_name+'.md')).read_text(encoding='utf8')
+        if name in ('FrontSize','FrontPrint'):
+            note=note.split('```lean\n')[1 if name=='FrontPrint' else 2]
         sample=note.split('```lean\n')[-1].split('```')[0]
         if name=='LocalCost':
             sample='\n'.join(re.findall(r'```lean\n(.*?)```',note,re.S))
-        imports={'Coverage':'Examples','Machine':'MachineEval','Tape':'TapeTests',
+        imports={'SearchEngine':'SearchResult','FrontPrint':'FrontPolyMachine','FrontSize':'FrontComplete',
+                 'Coverage':'Examples','Retain':'RetainReduction','Machine':'MachineEval','Tape':'TapeTests',
+                 'Lasso':'LassoExamples','SourceMasks':'SourceExamples','Front':'FrontGenerate',
                  'Breakpoint':'BreakpointExamples','TwoColumn':'TwoColumnSharp'}
         if not sample.startswith('import '+imports.get(name,name)+'\n'): raise ValueError(name)
         if name=='Tableau':

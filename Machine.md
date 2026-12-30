@@ -1,23 +1,23 @@
 # DTDS 上界的确定型多带机证明
 
-[从位串到判定的条件定理](MachineLink.lean) · [从点表到判定的条件定理](MachineDTDS.lean) · [完整查表机](MachineFetch.lean) · [完整筛行机](MachineRows.lean) · [原程序计数](Preparation.md)
+[无条件整机定理](FrontComplete.lean) · [固定时限与输入语言](FullDecision.lean) · [单带模拟](RetainReduction.lean) · [前端](Front.md) · [逐点保留](Retain.md) · [抽象计数](Preparation.md)
 
 ## 1　从什么输入开始，已经证明到哪一步
 
-任取原始位串 $x$，记 $n=|x|$，$T=2^{2^{6n+8}}$。在 [MachineLink](MachineLink.lean) 的 `Link.sufficient` 中，初态只有源带上写着 $x$，其余纸带全空。固定工作带索引类型 $I$、两个栈程序 `pre` 和 `p` 以及自然数 $a,r,j$。若满足下面两项实现条件，且 $\max(a,r+74)+3\le 2^j$，同一台机器在至多
+任取原始位串 $x$，记 $n=|x|$，$T=2^{2^{6n+8}}$。初态只有源带上写着 $x$。其余纸带全空。固定程序 `Retain.program (Front.points ())` 通过 `Front.decision` 得到对所有输入统一的停机界
 
 $$
-2^{2^{6n+8+j}}
+2^{2^{6n+21}}.
 $$
 
-步内停机。答案带的当前格等于 `some (Pipeline.decideBits x).1`，其值为真恰好当 $x$ 是某个非空有限主体集上的可满足公式的规范包。用的是 [Pipeline.specification](Pipeline.lean) 的语义部分。上界另从实际循环和读写开销推导。
+[Full.decides](FullDecision.lean) 把停机存在量词换成固定时限读取。到该时限时机器已停，答案格等于 `some (Pipeline.decideBits x).1`。它为真恰好当输入规范编码了一个非空有限主体集上的可满足公式。坏串和合法不可满足串都停机给出假。`Full.composed` 把同一台机器接在下界生成器的输出端。右无限单带机的对应结果见 [Single.decides](RetainUpper.lean)，步数上界为 $2^{2^{6n+22}}$。
 
 | 实现条件 | 给定数据与要求 | 当前证据 |
 |---|---|---|
-| `Prepares pre a` | 在 $T^a$ 个栈语言步骤内，坏串清成全空，合法串保留原包并写出按原序编码的完整合格点列表。其余纸带全空。 | [Parser](Parser.md) 已证明规范解析及坏串拒绝。[Preparation](Preparation.md) 已证候选枚举和筛选的值与抽象费用。[MachineRows](MachineRows.lean) 已实作给定表上的行成员筛选。完整前端的栈程序仍待构造。 |
-| `TestsAll p r` | 对任一合法输入和编码位长不超过源表的任一存活列表 $v$，读当前点 $x$，返回 `Sweep.retain g v x` 的布尔值，恢复其他带。用时至多 $T^r(c_x+1)$ 个栈步骤，其中 $T=$ `Keys.limit f` 按完整包的位长计算，$c_x$ 是该点此次测试的原计数。 | [MachineFlood](MachineFlood.lean) 已把各轮逆向扩张编为筛选循环。目标测试和单点扩张各须给出程序。用于 `retain` 的整套同表、存活、边、通过条件及嵌套扫描尚待合成。 |
+| `Prepares pre a` | 在 $T^a$ 个栈步骤内，坏串清空，合法串保留原包并写出原序的完整合格点列表。 | [Front.prepares](FrontComplete.lean) 取 $a=5366$。原串检验、枚举和筛选见 [Front](Front.md)。[Query.goodAt_run](QueryProgram.lean) 从原包和活行表检验许可、主体独立性、局部真值。 |
+| `TestsAll p r` | 对任一合法输入和编码位长不超过源表的任一存活列表，读当前点，输出保留位，恢复其余带。至多 $T^r(c_x+1)$ 个栈步骤，$c_x$ 为原计数。 | [Front.testsAll](FrontComplete.lean) 取 $r=5366$。检验程序从原包重建点表和语法字段，结合输入存活表计算各项可达性。实现见 [Retain](Retain.md)。 |
 
-`Prepares` 与 `TestsAll` 是条件定理的前提。这里尚未给出满足两项条件的程序对。特别是 `Parser.parse`、`points` 和 `Graph.works` 只用于指定应有的结果，不能作为栈程序的原子指令。讨论复杂度类时仍需沿用 [Preparation §3](Preparation.md) 中的手写模拟论证，并说明其覆盖范围。
+从 `Link.sufficient` 代入两个已证程序，取 $j=13$，满足 $\max(a,r+74)+3\le 2^j$。这是保守时限。转移函数只读取带头符号和有限控制，不把 `Parser.parse`、`points` 或 `Graph.works` 当一条指令。单带模拟使用同一个栈程序，先右扫再左扫，包含答案读取，因而可直接对接下界使用的 `Alternation.DoubleTime`。原先的两个实现条件在 [FrontComplete](FrontComplete.lean) 已经全部消去。
 
 ### 单点程序的预算为何要包括原始包
 
@@ -27,7 +27,7 @@ $$
 
 令 $c=2^{2^{27}}$，它是这组输入相同的结构界。对任何只看 $c$ 的附加因子 $B$，取 $k=B(c)(c^{54}+1)$。原始包有至少 $k+1$ 位共同前缀，其他可见数据没有差别。在 $k$ 步内，两次执行所得栈顶不可区分，保留测试却须给出相反答案。`Prefix.impossible` 证明这种预算下的统一程序不存在。`cap_power_impossible` 专门否定旧的 $c^r$ 版本。本反例适用给定点码、给定初态及全称调用契约，换编码或预存额外信息须重新分析。
 
-手写模拟可以让单点程序保留调用者的其余寄存器，从原包在独立工作带重建点表，用它枚举边和通过条件。输入的存活表只负责限定存活关系。点码固定长度，编码总长不增就保证点数不增。还原含重复的列和行时，先按 `Enum.assignments` 的首次覆盖规则求函数值，再按原枚举写出向量。所有这些工作每次可支付 $T^{O(1)}$，因 $c_x+1\ge1$ 可纳入修订后的条件。此处是实现分析，完整的对应栈程序尚未给出。
+单点程序保留调用者的其余寄存器，从原包在独立工作带重建点表。输入的存活表限定存活关系。各点码等长，编码总长不增就保证点数不增。含重复的列和行按 `Enum.assignments` 的首次覆盖规则求值，再按原枚举写出向量。独立性按 [Rectangular.good](Rectangular.lean) 改写为单主体替换，位选择的正确性见 [MaskLaw](MaskLaw.lean)。
 
 ## 2　逐步模拟与固定控制
 
@@ -65,7 +65,7 @@ $$
 
 ## 5　复核
 
-14 个模块共 149 项命名定理。Lean 4.8.0 以警告即错误编译，并逐项检查内核依赖。13 项无公理依赖，8 项仅用 `propext`，11 项仅用 `Quot.sound`，15 项使用这两项，102 项另用 `Classical.choice`。
+复核范围包括原栈编译与本次新增的解析、候选、局部查询、逐点保留、整机合成及单带模拟。全库逐项检查记录在 [定理清单](results/theorems.csv)。
 
 [MachineEval](MachineEval.lean) 在 Lean 求值时将固定带数的栈内容保存为显式列表，避免纸带函数重复求值。`evaluate_eq` 证明求值 $k$ 步和已编译机的 $2k$ 步具有相同的控制和全部纸带内容。下面十个样例已经运行。前五例分别检验首个重键优先、长键与短键、空键不匹配、空链和空键命中，答案依次为假、真、假、假、真。中间三例用常值测试检验全保留、全删除及空表，答案依次为真、假、假。最后两例从单主体单原子的全部四行出发，枚举中首表留下零行，末表留下四行。
 

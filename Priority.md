@@ -4,7 +4,7 @@
 
 | 对读单位 | 本次判断 | 本库可检查的部分 |
 |---|---|---|
-| DTDS 解释系统的确定性双指数时间上界 | **优先送审的候选**。论文只在相同语义下给出空间上界。邻近逻辑已有时间完全性 | [完整判定](Tableau.md)、[两条下界路线](Synthesis.md)。[语义等价、位串计费与受限下界](Review.md) 已机检，机器模拟和源编码另列 |
+| DTDS 解释系统的确定性双指数时间上界 | **优先送审的候选**。论文只在相同语义下给出空间上界。邻近逻辑已有时间完全性 | [完整判定](Tableau.md)、[两条下界路线](Synthesis.md)。[语义等价、位串计费与受限下界](Review.md) 已机检，[单带判定与单带输出](Complete.md) 也已接通 |
 | 单主体双原始算子的不可证性、修订及双主体片段 | **限定语法下的勘误与扩展候选**。原反例已有，本轮补齐独立完备性、语法消去和可证性判定 | [反例](Singleton.md)、[典范证明](Repair.md)、[联合算子保留](Fine.md) |
 | 逐项多项式半连接的全部解与数据域扩大 | **优先送审的代数候选**。已有多项式求值、格判据和环分裂先例。新意须落在从四律强制分量、解的参数化和单输入判据上 | [双向翻译](Guarded.md)、[分类](Split.md)、[零扩张](Domain.md) |
 | 历史细分与命名正确性的等价 | **补充候选**。对子式命名与用全局约束降深已有先例 | [精确的框架条件](Flatten.md)、[保留赋值的扩张](Definitions.md) |
@@ -22,7 +22,7 @@
 
 原文 [§4.4 末页](https://arxiv.org/pdf/2510.22175v3#page=19) 证明 2-EXPSPACE 上界，提出 2-EXPTIME 完全性的预期。[Boudou 与 Lorini 2018，定理 9.5](https://www.ifaamas.org/Proceedings/aamas2018/pdfs/p381.pdf#page=8) 已在另一种分支时间设定得到双指数时间结果。需逐一比较是否要求所有分支成为历史、全体行动能否直接进入公式、是否有义务算子。本库处理解释系统及其 D0–D8。原文关于完整离散分支时间模型的其他问题仍独立存在。
 
-行动复制、可接受路径和回填在原文第 3 节已有。本库要额外说明，按实际时刻压缩后，每个目标行可以在**指定的那个**时刻选择代表。某两个时刻压成同一张表，不保证任意代表都在同一时刻。这是相邻时刻之间同时保留最大相容边的证明要点。再用整表删除代替枚举候选边集，才得到时间分析。`Tableau.decideDTDS_iff`、`initial_iff`、`Bound.double` 已核查。[Pipeline](Pipeline.lean) 已把计数接到实际位串。[有限生成器](Alternation.md) 与 [五式编译](Tape.md) 已从双指数时限的单带机接入归约。多带机上界的条件及 [不可实现的旧预算](MachinePrefix.lean) 见[反审记录](Review.md)。
+行动复制、可接受路径和回填在原文第 3 节已有。本库要额外说明，按实际时刻压缩后，每个目标行可以在**指定的那个**时刻选择代表。某两个时刻压成同一张表，不保证任意代表都在同一时刻。这是相邻时刻之间同时保留最大相容边的证明要点。再用整表删除代替枚举候选边集，才得到时间分析。`Tableau.decideDTDS_iff`、`initial_iff`、`Bound.double` 已核查。[Pipeline](Pipeline.lean) 已把计数接到实际位串。[有限生成器](Alternation.md) 与 [五式编译](Tape.md) 已从双指数时限的单带机接入归约。多带机具体程序及 [不可实现的旧预算](MachinePrefix.lean) 见[反审记录](Review.md)。
 
 [Halpern 与 Vardi 1989，第 226–228 页](https://www.cs.rice.edu/~vardi/papers/stoc86rj.pdf#page=33) 的交替机编码已有两层知识算子。[Halpern、van der Meyden 与 Vardi，表 1](https://arxiv.org/pdf/cs/0208033#page=7) 给出相关复杂度分类。[De Giacomo 与 Vardi 2015，定理 6](https://www.cs.rice.edu/~vardi/papers/ijcai15b.pdf#page=5) 是有限迹综合困难性的外援。[2024 年的先手约定](https://ijcai.org/proceedings/2024/0358.pdf#page=2) 明确了两种策略可读取的前缀。开集游戏确定性、有限分支树上有界等待的论证已有一般理论，见 [Determinacy](Determinacy.md)。这些结果不能列作原创。
 

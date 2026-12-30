@@ -1,4 +1,8 @@
 {
+  "ActionMasks": [
+    "RetainMask",
+    "RetainBits"
+  ],
   "Agency": [],
   "Alternation": [
     "RowTree"
@@ -66,6 +70,28 @@
   "BreakpointSpace": [
     "BreakpointSearch"
   ],
+  "Bridge": [
+    "LassoSpec",
+    "TwoFinite",
+    "Flatten"
+  ],
+  "BridgeBuild": [
+    "BridgeExtract"
+  ],
+  "BridgeCover": [
+    "BridgeBuild"
+  ],
+  "BridgeExtract": [
+    "Bridge"
+  ],
+  "BridgeGates": [
+    "BridgeCover",
+    "LassoLocal"
+  ],
+  "BridgeSearch": [
+    "BridgeGates",
+    "Lasso"
+  ],
   "Canonical": [
     "Repair",
     "Agency"
@@ -105,6 +131,15 @@
   "Domain": [
     "Split"
   ],
+  "DTDSComplete": [
+    "PrintResult",
+    "RetainOutput",
+    "RetainReduction",
+    "FullDecision",
+    "RetainSemantics",
+    "LassoStorage",
+    "SampleCount"
+  ],
   "Encoding": [
     "Blocks",
     "Tableau"
@@ -122,6 +157,89 @@
     "Determinacy"
   ],
   "FourValued": [],
+  "FrontColumns": [
+    "FrontColumnStep"
+  ],
+  "FrontColumnStep": [
+    "FrontPrefix",
+    "FrontOutput",
+    "RetainCopy"
+  ],
+  "FrontComplete": [
+    "FrontGenerate",
+    "QueryProgram",
+    "RetainLink"
+  ],
+  "FrontFields": [
+    "MachineLink"
+  ],
+  "FrontFlat": [
+    "FrontOutput",
+    "RetainQuant"
+  ],
+  "FrontGenerate": [
+    "FrontRows",
+    "RetainList",
+    "RetainService"
+  ],
+  "FrontGrammar": [
+    "FrontFields"
+  ],
+  "FrontGrand": [
+    "SourceColsShape",
+    "QueryFilter"
+  ],
+  "FrontMasks": [
+    "FrontFlat",
+    "FrontColumns"
+  ],
+  "FrontOutput": [
+    "RetainPorts"
+  ],
+  "FrontPacket": [
+    "FrontGrammar"
+  ],
+  "FrontPoly": [
+    "FrontFlat",
+    "FrontFields",
+    "SourceWrites",
+    "AlternationGeneration"
+  ],
+  "FrontPolyDigits": [
+    "FrontPolyLoop",
+    "SourceDigits"
+  ],
+  "FrontPolyLoop": [
+    "FrontPoly",
+    "FrontGrammar",
+    "SourceAgents"
+  ],
+  "FrontPolyMachine": [
+    "FrontPoly",
+    "RetainSingleRun",
+    "RetainFinite"
+  ],
+  "FrontPrefix": [
+    "FrontPacket"
+  ],
+  "FrontProducts": [
+    "FrontValues"
+  ],
+  "FrontRows": [
+    "FrontProducts",
+    "FrontGrand",
+    "SourceAgents",
+    "MachineRows"
+  ],
+  "FrontValues": [
+    "FrontMasks",
+    "RetainZip",
+    "SourceWrites"
+  ],
+  "FullDecision": [
+    "FrontComplete",
+    "AlternationGeneration"
+  ],
   "Gluing": [],
   "Grade": [
     "Levels",
@@ -144,9 +262,53 @@
     "Consequence",
     "Certificates"
   ],
+  "Lasso": [
+    "LassoLocal"
+  ],
+  "LassoClock": [
+    "LassoGraph"
+  ],
+  "LassoCode": [
+    "LassoClock"
+  ],
+  "LassoCursor": [
+    "Lasso"
+  ],
+  "LassoExamples": [
+    "Lasso"
+  ],
+  "LassoGraph": [
+    "LassoTests"
+  ],
+  "LassoLocal": [
+    "LassoCode",
+    "LassoMeter"
+  ],
+  "LassoMeter": [
+    "LassoTests"
+  ],
+  "LassoSpec": [
+    "BreakpointClock"
+  ],
+  "LassoStorage": [
+    "LassoCursor",
+    "BridgeSearch",
+    "MachineKeys"
+  ],
+  "LassoTests": [
+    "LassoSpec",
+    "BreakpointSpace"
+  ],
   "Levels": [
     "Tableau",
     "Cuts"
+  ],
+  "LinearSplit": [
+    "Sharp",
+    "BridgeSearch"
+  ],
+  "LinearWidth": [
+    "LinearSplit"
   ],
   "LocalCost": [
     "Tableau"
@@ -200,6 +362,10 @@
   "MachineWiring": [
     "MachineSweep"
   ],
+  "MaskLaw": [
+    "ActionMasks",
+    "Rectangular"
+  ],
   "Meter": [
     "Tableau"
   ],
@@ -232,11 +398,195 @@
   "Preparation": [
     "BitSyntax"
   ],
+  "PrintAddress": [
+    "PrintCases",
+    "FrontPolyDigits"
+  ],
+  "PrintArena": [
+    "PrintSyntax"
+  ],
+  "PrintCases": [
+    "PrintTables",
+    "RetainPrintCode"
+  ],
+  "PrintFold": [
+    "FrontPolyLoop"
+  ],
+  "PrintResult": [
+    "PrintArena",
+    "SourceInitial",
+    "RetainPrintBits",
+    "FrontPolyMachine"
+  ],
+  "PrintSyntax": [
+    "PrintAddress"
+  ],
+  "PrintTables": [
+    "PrintFold",
+    "RetainPrint"
+  ],
+  "QueryAgents": [
+    "QueryJoin"
+  ],
+  "QueryBounds": [
+    "QueryGood",
+    "FrontColumns",
+    "SourceBudget"
+  ],
+  "QueryFields": [
+    "RegisterLogic",
+    "MaskLaw",
+    "RetainShape"
+  ],
+  "QueryFilter": [
+    "RetainBits",
+    "FrontOutput"
+  ],
+  "QueryGood": [
+    "QueryAgents"
+  ],
+  "QueryJoin": [
+    "QueryModes"
+  ],
+  "QueryModes": [
+    "QuerySchema"
+  ],
+  "QueryProgram": [
+    "QueryBounds",
+    "SourceMasks"
+  ],
+  "QuerySchema": [
+    "QuerySwap",
+    "QueryFilter"
+  ],
+  "QuerySwap": [
+    "QueryFields"
+  ],
   "Ramsey": [],
   "Recall": [],
+  "Rectangular": [
+    "MachineLink"
+  ],
+  "RectangularLimit": [
+    "Rectangular"
+  ],
+  "RegisterLogic": [
+    "RetainQuant"
+  ],
   "Repair": [
     "Singleton",
     "Agency"
+  ],
+  "RetainAtoms": [
+    "RetainCopy"
+  ],
+  "RetainBits": [
+    "RetainZip"
+  ],
+  "RetainContext": [
+    "RetainMeans",
+    "SourceColsSpec"
+  ],
+  "RetainCopy": [
+    "RetainPorts"
+  ],
+  "RetainEdge": [
+    "RetainTemporal",
+    "RetainJoint",
+    "RetainFlood"
+  ],
+  "RetainFinite": [
+    "RetainSingle"
+  ],
+  "RetainFlood": [
+    "RetainQuant"
+  ],
+  "RetainGraph": [
+    "RetainEdge"
+  ],
+  "RetainHalt": [
+    "RetainUpper"
+  ],
+  "RetainJoint": [
+    "RetainContext"
+  ],
+  "RetainLink": [
+    "RetainService",
+    "FrontPacket"
+  ],
+  "RetainList": [
+    "FrontFlat"
+  ],
+  "RetainMask": [
+    "RetainQuant"
+  ],
+  "RetainMeans": [
+    "RetainShape"
+  ],
+  "RetainOutput": [
+    "RetainHalt",
+    "FrontPolyMachine"
+  ],
+  "RetainPorts": [
+    "MachineLink",
+    "MachineFlood",
+    "MachineWiring"
+  ],
+  "RetainPrint": [
+    "FrontPoly",
+    "RetainTemporal",
+    "ThreeResult"
+  ],
+  "RetainPrintBits": [
+    "RetainPrintCode"
+  ],
+  "RetainPrintCode": [
+    "RetainPrint",
+    "FrontPolyLoop"
+  ],
+  "RetainQuant": [
+    "RetainScan"
+  ],
+  "RetainReduction": [
+    "RetainUpper",
+    "AlternationGeneration"
+  ],
+  "RetainScan": [
+    "RetainAtoms"
+  ],
+  "RetainSemantics": [
+    "RetainUpper"
+  ],
+  "RetainService": [
+    "RetainGraph",
+    "SourceCols",
+    "SourceWrites",
+    "FrontColumns"
+  ],
+  "RetainShape": [
+    "RetainMask",
+    "RetainBits"
+  ],
+  "RetainSingle": [
+    "MachineCmd",
+    "AlternationProgram"
+  ],
+  "RetainSingleRun": [
+    "RetainSingleSweep"
+  ],
+  "RetainSingleSweep": [
+    "RetainSingle"
+  ],
+  "RetainTemporal": [
+    "RetainContext"
+  ],
+  "RetainUpper": [
+    "RetainSingleRun",
+    "RetainFinite",
+    "FrontComplete"
+  ],
+  "RetainZip": [
+    "RetainQuant"
   ],
   "Review": [
     "Preparation",
@@ -245,8 +595,50 @@
   "RowTree": [
     "Challenge"
   ],
+  "Sample": [
+    "LinearWidth"
+  ],
+  "SampleChoice": [
+    "Sample"
+  ],
+  "SampleCount": [
+    "SampleDigits"
+  ],
+  "SampleDigits": [
+    "SampleWidth"
+  ],
+  "SampleThreshold": [
+    "SampleCount",
+    "ThreeWidth",
+    "TapeSyntax"
+  ],
+  "SampleWidth": [
+    "Sample"
+  ],
+  "SearchBits": [
+    "BreakpointSpace"
+  ],
   "SearchCost": [
     "Meter"
+  ],
+  "SearchEngine": [
+    "SearchOuter",
+    "SearchStore",
+    "LassoStorage"
+  ],
+  "SearchOuter": [
+    "SearchBits"
+  ],
+  "SearchResult": [
+    "SearchEngine",
+    "DTDSComplete"
+  ],
+  "SearchStack": [
+    "BreakpointSpace"
+  ],
+  "SearchStore": [
+    "SearchStack",
+    "SearchBits"
   ],
   "Separation": [
     "FourValued"
@@ -263,6 +655,72 @@
     "ThreeWidth"
   ],
   "Singleton": [],
+  "SourceAgents": [
+    "SourceCols",
+    "FrontFields"
+  ],
+  "SourceBudget": [
+    "SourceTag"
+  ],
+  "SourceCols": [
+    "SourceColsCommands"
+  ],
+  "SourceColsCommands": [
+    "SourceColsLoop",
+    "RetainScan"
+  ],
+  "SourceColsLoop": [
+    "SourceColsShape"
+  ],
+  "SourceColsShape": [
+    "SourceColsSpec"
+  ],
+  "SourceColsSpec": [
+    "FrontOutput",
+    "RetainCopy"
+  ],
+  "SourceDigits": [
+    "SourceAgents",
+    "SourceWrites",
+    "ActionMasks"
+  ],
+  "SourceExamples": [
+    "SourceMasks",
+    "MachineEval"
+  ],
+  "SourceIndices": [
+    "SourceBudget"
+  ],
+  "SourceInitial": [
+    "SourceWord",
+    "PrintAddress"
+  ],
+  "SourceMasks": [
+    "SourceSections"
+  ],
+  "SourceSections": [
+    "SourceIndices"
+  ],
+  "SourceTag": [
+    "SourceDigits",
+    "FrontFlat",
+    "RetainMeans",
+    "RetainShape",
+    "QueryFields",
+    "FrontGrand"
+  ],
+  "SourceWire": [
+    "FrontOutput",
+    "RetainCopy"
+  ],
+  "SourceWord": [
+    "PrintFold",
+    "RetainPrint",
+    "FrontPolyDigits"
+  ],
+  "SourceWrites": [
+    "SourceWire"
+  ],
   "Split": [
     "Guarded",
     "Symmetry"

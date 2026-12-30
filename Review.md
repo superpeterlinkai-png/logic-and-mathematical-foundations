@@ -1,36 +1,40 @@
 # DTDS 复杂度、历史算子次数与反审结果
 
-2026 年 12 月 30 日 · [三处](Sharp.md) · [两处](Two.md) · [源机与生成](Alternation.md) · [多带机](Machine.md) · [定理清单](results/theorems.csv) · [先例](Priority.md)
+2026 年 12 月 30 日 · [单带总定理](Complete.md) · [三处](Sharp.md) · [两处](Two.md) · [源机与生成](Alternation.md) · [多带机](Machine.md) · [定理清单](results/theorems.csv) · [先例](Priority.md)
 
 ## 1　可送审的结论
 
 [Rong 与 Ding v3，第 19 页 §4.4](https://arxiv.org/pdf/2510.22175v3#page=19) 对解释系统可满足性给出 2-EXPSPACE 上界，预期为 2-EXPTIME 完全。这里按定义 1–4 和第 8 页正式的直到次序处理。主体集显式列出、有限非空。公式按树形语法给出。分支时间结构另有其问题，本页只在写明的地方采用固定树。
 
-**完整 DTDS。** 本库的数学证明得到确定性双指数时间完全性。下界可固定一位主体，删去行动与义务，只留单字母、布尔运算、下一步、强直到和三处历史必然。上界的逻辑正确性、位串判定和库内计数是 Lean 定理。转换到标准机器的全部实现成本仍有手写推导，尤其见第 2 节。本库尚无无条件的整机 `2EXPTIMEComplete` 声明。
+**完整 DTDS。** [DTDS.end_to_end](DTDSComplete.lean) 在同一个确定型单带机模型上证明可满足性是 2-EXPTIME 完全的。归约机首次停机时给出完整输出串，读写头回到原点。下界可固定一位主体，删去行动与义务，只留单字母、布尔运算、下一步、强直到和三处历史必然。
 
 **出现次数。** 在上述历史片段中，按语法树计数。缩写展开，重复子式重复计。设 $b$ 只从左到右含两个内部历史检查 $\Box p,\Box X^{12}p$，最外层再写 $\Box b$。这族三处公式已经达到 2-EXPTIME 困难度。[旧九处](Nine.lean) 的参数清单与证明原样保留。新输出重排数据位，用相邻两个触发时刻检查互补后继，另用逐时的同类传播保证当前数据相等。[Sharp](Sharp.md) 给出逐格证明。
 
 | 检验目标 | 结论与范围 |
 |---|---|
 | 所有初始同类的历史都要在任意晚的时刻之后继续分叉 | 可满足公式最少三处。`Sharp.minimum` 与 `attained` 是无条件 Lean 定理。第 $12t+9$ 格最少 $2^t$ 个初始类内的等价类，见 `Three.width_lower`、`width_upper` |
+| 指定历史所在类每步严格缩小 | [最少两处](Linear.md)，第 $t$ 层的最小宽度是 $t+1$。选出整个无限见证序列的原则等价于[可数选择](SampleChoice.md) |
+| 强迫所有满足模型的宽度突破每个 $1+Ct$ | [最少三处](SampleThreshold.md)，`SampleThreshold.threshold` 同时排除不可满足式的空真 |
 | 固定满二叉树上给节点标记，所有根路径须满足输入 | 公式内部一次达到双指数时间困难度。零处归约到单个无限字。外部根量化不计入语法树 |
 | 解释系统可满足性的双指数时间困难度 | 最少两处、至多三处。按 [Two](Two.md) 的证明，两处可达当且仅当 EXPSPACE 与 2-EXPTIME 相等。未假定两类严格分离 |
-| 至多两处，位置任意 | EXPSPACE 完全的证明稿。下界已有单字母安全性公式，只有三个互不嵌套的 $G$，其中内箱只读 $p$。上界的局部引理和确定图搜索已机检，端到端空间分析仍含书面组合 |
+| 至多两处，位置任意 | 按列构造给出 EXPSPACE 下界，单字母安全式仅含三个不嵌套的 $G$。上界已机检到[两层搜索控制状态和工作表](SearchEngine.md)，局部测试按帧计量，整机带格换算见 [Two](Two.md) |
 | 一处或零处 | PSPACE 完全，见 [OneScope](OneScope.lean) 与 [单字母先例](TwoColumn.md) |
 
 正负极性可以比个数更精细地标出边界。若只要求所有严格嵌套的历史算子相对整式同极性，外层次数和极性不限，`Layers.finite_certificate_signed` 仍给出相同类型界与离开后固定的模型。两处困难实例属于这个片段。`Sharp.mixed` 说明能强制持续分叉的任何可满足公式都必须有两种内层极性。
+
+[取样与空间](DTDSComplete.lean)的 `signed_profile` 将这一极性条件直接接到原文语义、可执行答案、可数小模型和空间界。对有 $m$ 个语法结点的可满足式，同一模型所有时刻的宽度至多 $1+t2^m$。位置任意的两处片段是其特例。
 
 ## 2　三项证明任务的状态
 
 | 原先的缺口 | 现有 Lean 声明 | 尚须区分的步骤 |
 |---|---|---|
 | 确定时间到交替空间 | [Alternation](Alternation.md) 的 `Program.origin`、`Control.physical_iff`、`Check.physical_iff`、`Program.rows_iff` 从满足时间界的确定型单带机直接得到有限扫描交替机及接受等价 | 只实现本归约所需方向。一般复杂度类的双向刻画和常见机器模型之间的标准模拟沿用文献 |
-| 具体机器到五式的通用构造 | [Tape](Tape.md) 的 `Rule.present`、`Rule.rows_any`、`length_bound` 和 [有限生成器](AlternationGeneration.lean) 的 `finite_lower`，不再把机器的 `Presentation` 留给调用者 | 对象为有限字母的双向扫描规则，已实际接入上述模拟。原始输入滚动读取另有长度条件，已在实例中证完。构造量与长度有多项式界，转换为常规机器的运行时间仍由算法分析给出 |
-| 从抽象计数到确定型多带机 | [Machine](Machine.md) 的栈编译、完整查表、筛行、固定点迭代、逆向可达循环、读根和条件整机定理 `Link.sufficient` | 必须构造两个统一程序，满足 `Prepares` 与 `TestsAll`。前者从原包生成合格点表并拒绝坏串，后者实现各点保留测试。现阶段只有部分子程序和合成定理 |
+| 具体机器到五式的通用构造 | [Tape](Tape.md) 的 `Rule.present`、`Rule.rows_any`、`length_bound` 和 [有限生成器](AlternationGeneration.lean) 的 `finite_lower`，不再把机器的 `Presentation` 留给调用者 | 对象为有限字母的双向扫描规则，已实际接入上述模拟。原始输入滚动读取另有长度条件，已在实例中证完。[印字机](PrintResult.lean) 与 [单带输出](RetainOutput.lean) 在多项式时间内输出相同的规范包 |
+| 从抽象计数到带机 | [Front.prepares、Front.testsAll](FrontComplete.lean) 提供两个统一程序，从原包生成合格表并拒绝坏串，按原包和存活表逐点检验 | [单带机](RetainHalt.lean) 证明输入符号分离和首次回答，包含编译扫描的时间 |
 
-[Pipeline.specification](Pipeline.lean) 已无条件证明任意 $n$ 位输入被接受恰好当它正确编码了可满足公式，且库内计数不超过 $2^{2^{6n+8}}$。实际多带机的条件界为 $2^{2^{6n+8+j}}$，其中 $j$ 是由两项统一实现的固定指数决定的常数。不能把第一式直接当作第二式的步数。
+[Pipeline.specification](Pipeline.lean) 保留原来 $2^{2^{6n+8}}$ 的抽象计数界。取 $j=13$，实际多带机的时限为 $2^{2^{6n+21}}$，模拟为单带机后的时限为 $2^{2^{6n+22}}$。三者都从原始的 $n$ 位输入出发。对应时间是各自定义的操作步数。
 
-**反审改变了一个计时前提。** 取 $a=p_{2^k}$，比较 $a\land\neg a$ 和 $a\land Xa$。在只有一个存活点的测试中，两者原包共享任意长前缀、点码相同，能否继续留在表中的答案却相反。两个根位都假，故单测最终答案不会发现问题。[Prefix.impossible](MachinePrefix.lean) 排除了任何只按公式结构量给出的单点附加因子。`cap_power_impossible` 直接否定原先幂次预算的统一实现条件。现已按原包位长重定 `Retains`，重证 `DTDS.time`、`prepared_decision`、`Link.dispatch` 和 `sufficient`。这消除了已知的不可实现要求，两个程序本身仍待实现。
+**反审改变了一个计时前提。** 取 $a=p_{2^k}$，比较 $a\land\neg a$ 和 $a\land Xa$。在只有一个存活点的测试中，两者原包共享任意长前缀、点码相同，能否继续留在表中的答案却相反。两个根位都假，故单测最终答案不会发现问题。[Prefix.impossible](MachinePrefix.lean) 排除了任何只按公式结构量给出的单点附加因子。`cap_power_impossible` 直接否定原先幂次预算的统一实现条件。现已按原包位长重定 `Retains`，重证 `DTDS.time`、`prepared_decision`、`Link.dispatch` 和 `sufficient`。[前端](Front.md) 与 [逐点保留](Retain.md) 已按这一预算实现。
 
 ## 3　从输入到答案
 
@@ -38,7 +42,7 @@
 2. [TapeCompiler](TapeCompiler.lean) 按有限控制表生成行内、相邻和跨行命题约束，并给出逐项局部表示证明。左右扫描值必须与真实前后缀相符。各格共享同一个分支。初始、目标、转移通过 [RowTree](RowTree.md) 接到有限接受树与行制胜。
 3. [Challenge](Challenge.md) 先写格，再准许环境挑战。首次挑战要求立即结束，无挑战时须达到合格的接受行。低位地址约束识别跨行的同一列。经 [有限迹策略](Synthesis.md) 和 [顺序校验](TurnOrder.md)，制胜对应不可满足。
 4. 让交替核验的目标是原机给出 `false`。于是行制胜恰为负例，原输入为正恰好等于新公式可满足。`Alternation.ReductionAt` 同时约束该公式、固定树上的式子、实际位串和 `Pipeline.decideBits` 的布尔结果。`Generator.generate` 依赖固定布尔表和加乘表达式，不在生成时模拟长时限。
-5. [Parser](Parser.md) 和 [Preparation](Preparation.md) 处理反向判定所需的解析、候选和筛选。[Machine](Machine.md) 对照原计数列出已有的带机模拟、未实现的调用和输入成本。极小样例才实际执行枚举，复杂度级别的输入靠一般定理处理。
+5. [前端](Front.md) 以子式键生成行和表，[保留测试](Retain.md) 在点表和存活表上重算相容与可达，[栈编译](Machine.md) 和单带扫描逐步模拟，两种带机的结果与相同的位串规格一致。小样例可实际执行，大输入由一般定理覆盖。
 
 ## 4　哪些反例改变了判断
 
@@ -53,4 +57,4 @@
 
 ## 5　复核顺序
 
-先查 [有限生成器](AlternationGeneration.lean)、[两处下界](TwoColumnSharp.lean)、[次数最小性](Sharp.lean)、[主类与公平性](Two.md) 及 [整机接口](MachineLink.lean)。从 [导入表](results/imports.json) 追溯依赖，用 `python verify.py` 重编译并核对 [公理依赖](results/theorems.csv) 和 [运行结果](results/runtime.json)。[先例](Priority.md) 区分已发表的方法与本库希望进一步核验的命题。
+先查[总定理与归约定义](DTDSComplete.lean)、[全关系语义](RetainSemantics.lean)、[两处空间](SearchResult.lean)及[最小次数](SampleThreshold.lean)。从 [导入表](results/imports.json) 追溯依赖，用 `python verify.py` 重编译并核对 [公理依赖](results/theorems.csv) 和 [运行结果](results/runtime.json)。[先例](Priority.md) 区分已发表的方法与本库希望进一步核验的命题。
