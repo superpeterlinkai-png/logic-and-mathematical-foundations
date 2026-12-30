@@ -1,5 +1,7 @@
 # 迫使模型宽度超过任意线性界的最少次数
 
+单字母三处的[逐层最小宽度](FibSplit.md)和两处的[统一最优框架](FixedFrame.md)给出更精细的界。原子仍允许在同类内取不同值。
+
 [主类的线性分叉](Linear.md) · [两处的数值上界](SampleCount.lean) · [三处的采样层](ThreeWidth.lean) · [分界证明](SampleThreshold.lean)
 
 在主历史 $h$ 的初始等价类内，记 $W_h(t)$ 为时刻 $t$ 的等价类数。`Beyond` 表示

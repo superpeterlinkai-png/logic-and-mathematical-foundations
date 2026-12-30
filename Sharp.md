@@ -1,5 +1,7 @@
 # 单字母历史片段的分叉次数
 
+后续证明给出[三处的短公式与斐波那契宽度](FibSplit.md)，并比较[不同历史终会分开](FibExt.md)和[相容路径全部实现](FibFull.md)分别带来的变化。
+
 [三处归约](ThreeResult.lean) · [下界](Sharp.lean) · [两处片段](Two.md) · [源机](Alternation.md) · [复杂度证据](Review.md) · [每步离开](Linear.md) · [线性与指数的分界](SampleThreshold.md)
 
 把公式写成以原子、否定、合取、下一步、强直到、历史必然为构造子的树。一处指 `BinaryTree.scopes` 列表中的一个元素。相同内式出现两次算两处，缩写须先展开。$\Diamond$ 以 $\neg\Box\neg$ 展开。$G,F$ 和蕴涵的展开保持下文的计数。固定一位主体，不借用行动、全体行动、义务或额外字母。

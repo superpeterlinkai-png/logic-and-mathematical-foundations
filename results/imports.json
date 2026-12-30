@@ -38,6 +38,9 @@
     "AlternationProgram",
     "ThreeResult"
   ],
+  "ArityFamily": [
+    "FibArity"
+  ],
   "BinaryTree": [
     "OneLetter"
   ],
@@ -48,6 +51,9 @@
   ],
   "Blocks": [
     "TraceGame"
+  ],
+  "BranchBoundary": [
+    "FibExtFrame"
   ],
   "Breakpoint": [
     "Tableau"
@@ -96,6 +102,92 @@
     "Repair",
     "Agency"
   ],
+  "CellChecks": [
+    "CellClass",
+    "CellGraph"
+  ],
+  "CellClass": [
+    "CellCompile",
+    "CellCompose",
+    "TwoColumnMachine"
+  ],
+  "CellCmd": [
+    "RetainSingleRun",
+    "MachineWiring"
+  ],
+  "CellCompile": [
+    "CellTrace",
+    "RetainOutput"
+  ],
+  "CellCompose": [
+    "CellCmd",
+    "FrontPolyMachine"
+  ],
+  "CellDepth": [
+    "CellChecks"
+  ],
+  "CellFixed": [
+    "ExpSpace"
+  ],
+  "CellGraph": [
+    "CellSearch",
+    "ExpFamily",
+    "Lasso",
+    "BridgeGates"
+  ],
+  "CellHistory": [
+    "CellHistoryPure",
+    "CellHistoryParse"
+  ],
+  "CellHistoryChecks": [
+    "CellHistory"
+  ],
+  "CellHistoryParse": [
+    "CellHistorySpec"
+  ],
+  "CellHistoryPure": [
+    "CellHistorySpec"
+  ],
+  "CellHistorySpec": [
+    "ColumnResult"
+  ],
+  "CellSearch": [
+    "CellSearchReach"
+  ],
+  "CellSearchBits": [
+    "ExpPair"
+  ],
+  "CellSearchCode": [
+    "CellSearchLocal"
+  ],
+  "CellSearchJob": [
+    "CellSearchCode"
+  ],
+  "CellSearchLocal": [
+    "CellSearchScan",
+    "ExpBit",
+    "SearchStack"
+  ],
+  "CellSearchReach": [
+    "CellSearchStep"
+  ],
+  "CellSearchScan": [
+    "CellSearchBits"
+  ],
+  "CellSearchStep": [
+    "CellSearchJob"
+  ],
+  "CellTape": [
+    "CellClass"
+  ],
+  "CellTrace": [
+    "CellCmd"
+  ],
+  "CellWitness": [
+    "CellChecks",
+    "CellTape",
+    "CellHistory"
+  ],
   "Certificates": [],
   "Chains": [
     "Support"
@@ -104,6 +196,99 @@
     "TurnOrder"
   ],
   "Coins": [],
+  "ColumnClock": [
+    "ColumnClockTags"
+  ],
+  "ColumnClockIndex": [
+    "ExpMap"
+  ],
+  "ColumnClockScan": [
+    "ColumnClockIndex"
+  ],
+  "ColumnClockTags": [
+    "ColumnClockScan",
+    "ColumnParseHeader",
+    "ColumnRows",
+    "BridgeGates"
+  ],
+  "ColumnExact": [
+    "ExpSolve"
+  ],
+  "ColumnExactLocal": [
+    "ColumnExactTree"
+  ],
+  "ColumnExactPattern": [
+    "ColumnExactLocal"
+  ],
+  "ColumnExactShape": [
+    "ColumnExactPattern"
+  ],
+  "ColumnExactTree": [
+    "ColumnExact"
+  ],
+  "ColumnLocal": [
+    "ColumnLocalRead"
+  ],
+  "ColumnLocalRead": [
+    "ColumnLocalSyntax",
+    "FieldRead"
+  ],
+  "ColumnLocalSpec": [
+    "ExpFamily"
+  ],
+  "ColumnLocalSyntax": [
+    "ColumnLocalSpec"
+  ],
+  "ColumnParse": [
+    "ColumnParseCount"
+  ],
+  "ColumnParseColumns": [
+    "ExpBasic",
+    "FrontColumns",
+    "RetainPrint",
+    "TwoFinite"
+  ],
+  "ColumnParseCount": [
+    "ColumnParseHeader",
+    "ExpLoop"
+  ],
+  "ColumnParseHeader": [
+    "ColumnParseSpec",
+    "FrontGrand"
+  ],
+  "ColumnParseSpec": [
+    "ColumnParseColumns"
+  ],
+  "ColumnPrint": [
+    "ColumnPrintInitial",
+    "RetainOutput"
+  ],
+  "ColumnPrintAddress": [
+    "ColumnPrintSyntax"
+  ],
+  "ColumnPrintInitial": [
+    "ColumnPrintRules"
+  ],
+  "ColumnPrintRules": [
+    "ColumnPrintAddress"
+  ],
+  "ColumnPrintSyntax": [
+    "TwoColumnSharp",
+    "PrintResult"
+  ],
+  "ColumnResult": [
+    "ColumnPrint",
+    "ColumnParse",
+    "ExpFamily",
+    "CellClass",
+    "DTDSComplete"
+  ],
+  "ColumnRows": [
+    "ColumnParseColumns",
+    "Bridge",
+    "FrontValues",
+    "RetainBits"
+  ],
   "Consequence": [
     "Fine"
   ],
@@ -147,6 +332,124 @@
   "Examples": [
     "Grade"
   ],
+  "ExpBasic": [
+    "CellCompose",
+    "SearchBits",
+    "FrontPolyDigits"
+  ],
+  "ExpBit": [
+    "ExpPair"
+  ],
+  "ExpEdges": [
+    "ExpState"
+  ],
+  "ExpFamily": [
+    "ExpTests",
+    "ColumnRows",
+    "Lasso",
+    "BridgeGates"
+  ],
+  "ExpGraph": [
+    "ExpEdges"
+  ],
+  "ExpLoop": [
+    "ExpBasic"
+  ],
+  "ExpMap": [
+    "ExpBit",
+    "CellSearchBits"
+  ],
+  "ExpPair": [
+    "ExpLoop"
+  ],
+  "ExpPlan": [
+    "ExpFamily",
+    "ColumnClock"
+  ],
+  "ExpSem": [
+    "ExpPlan",
+    "ColumnLocal"
+  ],
+  "ExpSolve": [
+    "ExpGraph",
+    "BridgeSearch",
+    "ColumnResult"
+  ],
+  "ExpSpace": [
+    "SignResult",
+    "CellHistory",
+    "ColumnExactShape",
+    "CellChecks",
+    "CellDepth",
+    "CellWitness",
+    "CellHistoryChecks"
+  ],
+  "ExpState": [
+    "ExpSem",
+    "FieldVertex",
+    "CellGraph"
+  ],
+  "ExpTests": [
+    "ExpMap"
+  ],
+  "FibArity": [
+    "FibFull"
+  ],
+  "FibExt": [
+    "FibExtFrame"
+  ],
+  "FibExtDense": [
+    "FibExtThin",
+    "Repair"
+  ],
+  "FibExtFrame": [
+    "FibExtWidth"
+  ],
+  "FibExtThin": [
+    "FibSplit"
+  ],
+  "FibExtWidth": [
+    "FibExtDense"
+  ],
+  "FibFull": [
+    "FibUniversal"
+  ],
+  "FibSplit": [
+    "SampleThreshold"
+  ],
+  "FibThird": [
+    "FibArity"
+  ],
+  "FibUniversal": [
+    "FibExt"
+  ],
+  "Fidelity": [
+    "Knowledge"
+  ],
+  "FidelityGap": [
+    "Fidelity",
+    "Breakpoint"
+  ],
+  "FidelityHit": [
+    "FidelityWitness"
+  ],
+  "FidelityTrials": [
+    "FidelityWitness"
+  ],
+  "FidelityWitness": [
+    "FidelityGap"
+  ],
+  "FieldRead": [
+    "ExpBit",
+    "SearchBits",
+    "LassoCode"
+  ],
+  "FieldVertex": [
+    "FieldRead",
+    "ExpMap",
+    "ColumnRows",
+    "BridgeGates"
+  ],
   "Fine": [
     "Canonical",
     "Tableau"
@@ -157,6 +460,19 @@
     "Determinacy"
   ],
   "FourValued": [],
+  "FrameClosure": [
+    "FrameNegative",
+    "FibFull",
+    "BranchBoundary"
+  ],
+  "FrameComplete": [
+    "ExpSpace",
+    "FibUniversal"
+  ],
+  "FrameNegative": [
+    "FrameComplete",
+    "Signs"
+  ],
   "FrontColumns": [
     "FrontColumnStep"
   ],
@@ -649,10 +965,20 @@
   "Shift": [
     "Definitions"
   ],
+  "SignMachine": [
+    "SignSpec"
+  ],
+  "SignResult": [
+    "SignMachine",
+    "CellHistoryPure"
+  ],
   "Signs": [
     "TwoFinite",
     "TwoRecords",
     "ThreeWidth"
+  ],
+  "SignSpec": [
+    "ExpSolve"
   ],
   "Singleton": [],
   "SourceAgents": [

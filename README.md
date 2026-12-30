@@ -4,7 +4,9 @@
 
 这里研究形式系统的推理能力、模型构造及其算术条件。每一篇笔记都以定义和假设限定结论的范围。定理名可在同名 Lean 文件和[证明清单](results/theorems.csv)中检索。优先按问题进入，证明依赖与检查方法见文末。
 
-**[DTDS 解释系统可满足性的 2-EXPTIME 完全性](Complete.md)** 从论文语义、规范位串到单带判定与归约。另见[反审](Review.md)、[两处的搜索空间](Two.md)、[每步离开最少两处](Linear.md)与[突破线性宽度最少三处](SampleThreshold.md)。**[从两套前提生成区分公式](Knowledge.md)** 提供可运行的例子。**[公共列和零列关系的分类](Keyed.md)** 区分三种输入范围。
+**[两处历史必然的 EXPSPACE 完全性](ExpSpace.md)** 给出逐步计量的单带机和多项式时间归约。**[完整 DTDS 的 2-EXPTIME 完全性](Complete.md)** 处理行动、联合行动和义务。相关研究见[文献核查](PriorArtAudit.md)与[反审](Review.md)。
+
+**[用一条公式检查固定框架](FixedFrame.md)** 连接可满足性、分叉宽度和路径补全。**[双向语义检查](Fidelity.md)** 从模型读值差异找到最小观察项组，配合[区分公式](Knowledge.md)使用。另见[公共列和零列关系的分类](Keyed.md)。
 
 **[三项研究的既有结果与原创性判断](Priority.md)** 汇总直接先例、核对范围和优先送审的命题。[问题原貌和其他进展](Frontiers.md) 保留原文版本及各方向的边界。
 
@@ -12,6 +14,9 @@
 
 | 要检验的判断 | 从这里开始 | 对应声明 |
 |---|---|---|
+| 两处判定与归约的机器界 | [总定理](ExpSpace.md) · [编译与纸带](Cell.md) · [印字与筛选](Column.md) | `Bounded.end_to_end`、`clean_variants`、`joint_reduction` |
+| 固定框架、路径与分叉 | [统一框架](FixedFrame.md) · [精确宽度](FibSplit.md) · [分离](FibExt.md) · [补全](FibFull.md) | `FixedFrame.probe_budget`、`FibExt.fixed_ext`、`FibCompletion.exact_gap` |
+| 形式化会漏掉或引入哪些联合读值 | [双向检查](Fidelity.md) | `Fidelity.all_contexts`、`Fidelity.diagnose`、`Fidelity.minimal` |
 | 输入位串表示可满足公式，或须以坏输入、不可满足分别处理 | [解析](Parser.md) · [搜索与计数](Preparation.md) · [局部费用](LocalCost.md) | `Pipeline.specification`、`Parser.parse_iff` |
 | 双指数时限的机器如何产生单字母公式 | [确定时间与交替](Alternation.md) · [五式](Tape.md) · [三处](Sharp.md) | `Alternation.finite_lower`、`Three.reduction` |
 | 持续细分与复杂度分别需要几次历史检验 | [最少次数](Sharp.md) · [两处](Two.md) · [按列](TwoColumn.md) · [公平性](Breakpoint.md) | `Sharp.minimum`、`Sharp.mixed`、`TwoColumn.sharp`、`Layers.finite_certificate_signed` |
@@ -29,7 +34,7 @@
 | 检查原始输入和检查中间结果分别能表达什么 | [非零象限分类](Support.md) · [有限链](Chains.md) | `Support.classification`、`Chains.raw_iff`、`Chains.one_extra_suffices` |
 | 汇总后的等级是否有共同实现见证 | [时间覆盖、删表与公平历史](Coverage.md) | `Levels.attainment_iff`、`Grade.synthesis`、`Examples.contrast` |
 
-完整 DTDS 的判定和多项式时间多一归约已接到单带机的首次停机语义。两处片段另有两层图搜索，控制串有逐步位长证明，局部操作按工作帧计量。两者的证明范围分别见[整机结论](Complete.md)与[空间结论](SearchEngine.md)。直接求值只适合小例。
+完整语言与两处片段均已接到任意位串上的单带机。前者给出[时间界](Complete.md)。后者的[空间定理](ExpSpace.md)逐步约束机头，并把早先的[抽象工作帧](SearchEngine.md)和实际带格分开。大输入依靠证明，直接求值只适合小例。
 
 ## 研究目录
 
@@ -92,8 +97,8 @@ python temporal_check.py
 python rank_check.py
 ```
 
-本次全库核验覆盖 243 个 Lean 模块、3,423 个命名定理，其中 422 个未报告公理依赖，2,447 个使用 `Classical.choice`。相对前次 121 个模块、2,445 项的清单，新增 122 个模块、978 项声明。另有 [102 项 Lean 运行检查](results/runtime.json)，含子程序、图搜索、单带输出和删表样例。数量包括辅助引理。
+全库核验覆盖 331 个 Lean 模块、4,179 个命名定理，其中 512 个未报告公理依赖，3,034 个使用 `Classical.choice`。相对上次清单新增 88 个模块、756 项声明，含辅助引理。[117 项 Lean 运行检查](results/runtime.json) 包括新增的 9 项片段语法检查与 6 项双向观察检查。
 
-[检查程序](verify.py) 在本地临时目录生成副本，以警告为错误编译，逐条加入 `#print axioms`，检查依赖并更新[统计](results/verification.json)和[逐条清单](results/theorems.csv)。清单包括私有辅助定理，按源码中的命名声明计数。临时目录为 `.build/checked`。启用 Lean 4.8.0 后，可在该目录中用 `LEAN_PATH=.`（PowerShell 为 `$env:LEAN_PATH=(Get-Location).Path`）执行测试文件 `lean TrialKnowledge.lean`、`lean TrialParser.lean`、`lean TrialPreparation.lean` 或 `lean TrialTableau.lean`。空依赖栏表示 Lean 未列出公理。仅允许 Lean 的 `propext`、`Quot.sound`、`Classical.choice`，不用新增公理或占位证明。若研究构造性，应回到具体声明检查参数中是否已显式假设某项逻辑原则。
+[检查程序](verify.py) 在本地临时目录生成副本，以警告为错误编译，逐条加入 `#print axioms`，检查依赖并更新[统计](results/verification.json)和[逐条清单](results/theorems.csv)。清单包括私有辅助定理，按源码中的命名声明计数。临时目录为 `.build/checked`。启用 Lean 4.8.0 后，可在该目录中用 `LEAN_PATH=.`（PowerShell 为 `$env:LEAN_PATH=(Get-Location).Path`）执行测试文件 `lean TrialExpSpace.lean`、`lean TrialFidelity.lean`、`lean TrialKnowledge.lean`、`lean TrialParser.lean`、`lean TrialPreparation.lean` 或 `lean TrialTableau.lean`。空依赖栏表示 Lean 未列出公理。仅允许 Lean 的 `propext`、`Quot.sound`、`Classical.choice`，不用新增公理或占位证明。若研究构造性，应回到具体声明检查参数中是否已显式假设某项逻辑原则。
 
 **English.** Independent research notes and machine-checked proofs in logic, arithmetic and combinatorics. Each module states its assumptions. The notes identify the precise restrictions used for partial answers to published questions. Run `python verify.py` for the declaration-level audit.

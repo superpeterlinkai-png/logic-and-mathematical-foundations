@@ -102,7 +102,7 @@ $$
 - **模态框架。** van Berkel 与 Lyon，[DEON 2020/2021，57–76 页](https://iccl.inf.tu-dresden.de/web/Inproceedings3295)，[论文 §2–3](https://iccl.inf.tu-dresden.de/w/images/8/85/The_Varieties_of_Ought-implies-Can_and_Deontic_STIT_Logic_-_Kees_van_Berkel%2C_Tim_Lyon.pdf) 给出 OiAP、OiA 及条件 D2–D5。在固定一个等价类 $H$、将标记域限制到 $H$ 内的情形，命题 1 的两个右式对应 D2、D5。D4 要求每个与 $I$ 相交的块都包含于 $I$。D4 与非空条件合用可推出 D5，单独的 D4 允许 $I=\varnothing$。
 - **代码。** Paul Meder 的 [Isabelle/HOL 文件](https://github.com/cbenzmueller/LogiKEy/blob/30cdc2ea6f1411d4f1affdeb105c71280635683c/Deontic-Logics/IOL/IO_out2_STIT.thy#L1-L25) 第 3–4、22–24 行以谓词表示赋值，用关系上的全称量词定义 `kcstit`。这里对应的关系为 $z\in C_w$。已核对源码，未运行该 Isabelle 文件。
 - **已证结果。** Lyon 与 van Berkel，[JAIR 81（2024），1–40 页](https://arxiv.org/pdf/2402.03148v2#page=25)，定理 23、26 分别证明文中无时态多主体 STIT 证明搜索的正确性与终止性。[推论 27](https://arxiv.org/pdf/2402.03148v2#page=28) 得到可判定性与有限模型性质，涵盖文中有、无划分块数上界的系统。
-- **待核实的复杂度猜想。** Rong 与 Ding，[arXiv:2510.22175v3，§4.4 第 19 页](https://arxiv.org/pdf/2510.22175v3#page=19)，给出其离散时间 DTDS 可满足性问题的 `2-EXPSPACE` 上界，并预计可证明 `2-EXPTIME` 完全性。该节未给出相应的时间上界和困难性证明。按 DTDS、作者名及两个复杂度类检索网页和 arXiv 全文，未定位同一语义下的后续解决论文。第 20 页另列完整离散分支时间结构，两种语义的结论需要分开核对。
+- **原文的复杂度猜想。** 本库的[机检结果](Complete.md)和[文献比对](PriorArtAudit.md)分别列示。 Rong 与 Ding，[arXiv:2510.22175v3，§4.4 第 19 页](https://arxiv.org/pdf/2510.22175v3#page=19)，给出其离散时间 DTDS 可满足性问题的 `2-EXPSPACE` 上界，并预计可证明 `2-EXPTIME` 完全性。该节未给出相应的时间上界和困难性证明。按 DTDS、作者名及两个复杂度类检索网页和 arXiv 全文，未定位同一语义下的后续解决论文。第 20 页另列完整离散分支时间结构，两种语义的结论需要分开核对。
 
 本模块独立证明逆像赋值的对应条件、公共见证、核关系单调性、任意标记子集判据和有限检查器正确性。有限检查器的输入是给定的表，复杂度估计只涉及这张表。它不覆盖带时态算子的公式可满足性问题。上述工作未主张这些命题的文献首创性。
 
