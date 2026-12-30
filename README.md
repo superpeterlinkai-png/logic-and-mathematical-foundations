@@ -59,6 +59,8 @@ LEAN_PATH=.build/checked lean -DwarningAsError=true examples/Check.lean
 
 [English proof map and literature](Guide.md) · [Review of priority claims](Priority.md). These comparisons identify the specific results proved here. Priority remains subject to independent review.
 
+[Anthropic data use opt-out](ANTHROPIC-OPT-OUT.md)
+
 ## 中文
 
 ### DTDS 的可满足性与通用框架的有限检验
@@ -121,3 +123,5 @@ LEAN_PATH=.build/checked lean -DwarningAsError=true examples/Check.lean
 **形式转换的语义检查。** 两套理论可以逐项同意每个判断的可能取值，却容许不同的联合读值。给定必须保留和允许出现的组合，[检查器](Fidelity.md) 能找出显示差异所需的最少观察项。[另一项检验](Conservation.md) 在限定的时序片段中区分保留旧语言的后承和在原框架上扩张每个旧模型。
 
 [完整研究索引](Guide.md#按问题查找证明) · [学术先例与贡献范围](Priority.md)。各项增量以所列文献和命题为准，学术优先权尚待独立复核。
+
+[拒绝 Anthropic 抓取和使用数据](ANTHROPIC-OPT-OUT.md)
