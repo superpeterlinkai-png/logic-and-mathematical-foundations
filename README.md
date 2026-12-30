@@ -1,0 +1,63 @@
+# 逻辑与数学基础研究
+
+**Logic and Mathematical Foundations** · 私有研究库 · Lean 4.8.0
+
+这里研究形式系统的推理能力、模型构造及其算术条件。每一篇笔记都以定义和假设限定结论的范围。定理名可在同名 Lean 文件和[证明清单](results/theorems.csv)中检索。优先按问题进入，证明依赖与检查方法见文末。
+
+## 研究目录
+
+| 方向 | 已取得的结果 | 证明与入口 |
+|---|---|---|
+| 模态逻辑 | 可行见证升级为可保证结果的条件。给出赋值受限时的对应定理、四点反模型和表格判定器 | [说明](Modal.md) · [Modal.lean](Modal.lean) |
+| 四值逻辑 | 有限原子消去保留对剩余语言的全部后承。判定失败时输出反赋值 | [说明](FourValued.md) · [FourValued.lean](FourValued.lean) |
+| 非单调推理 | 有限 ObjectRank 轮数的紧界。严格比例语义下谨慎单调性失效的基数谱 | [说明](Defaults.md) · [Defaults.lean](Defaults.lean) |
+| 结构证明论 | 写出两种自然演绎系统，证明上下文替换、切规则可容许性和带前提的否定翻译等价 | [说明](Translation.md) · [Translation.lean](Translation.lean) |
+| 逻辑后承 | 按包含关系极小的充分集何时有逐项反模型证书。附[有限截集计算](transversals.py) | [说明](Certificates.md) · [Certificates.lean](Certificates.lean) |
+| 关系与模型 | 局部相容到整体解的坐标条件。自然数重数上有序半连接的显式公式、唯一性条件及共同见证 | [说明](Gluing.md) · [Gluing.lean](Gluing.lean) |
+| 可表达性 | 有限表达式的总重数上界及标量表达式的扰动界，给出不能实现乘法的条件 | [说明](Growth.md) · [Growth.lean](Growth.lean) |
+| 良基性 | 区分沿可选路径下降和沿所有边下降。求出两类秩的逐点最小值，给出无限分支反例 | [说明](Descent.md) · [Descent.lean](Descent.lean) |
+| 组合原理与构造性 | 受限二染色下所有正目标大小的精确阈值，无限版与有限全知原则 LPO 的等价 | [说明](Ramsey.md) · [Ramsey.lean](Ramsey.lean) |
+| 加法数论 | 连续整数生成的加法半群，成员判定、表示长度、导子及最大缺口 | [说明](Coins.md) · [Coins.lean](Coins.lean) |
+
+## 公开问题与已推进的部分
+
+### 半连接的显式公式与表达能力
+
+[Kolaitis，第 17 页第 1、2 问](https://arxiv.org/pdf/2603.00448#page=17)没有固定“闭式”和“利用半连接计算”的形式语言。本库分别固定可用结构与运算。若每个纤维内已有顺序，左侧各行重数为 $r_i$，右侧总额为 $B$，则第 $i$ 项取
+
+$$
+\min\left(r_i,\max\left(0,B-\sum_{j<i} r_j\right)\right).
+$$
+
+前缀稳定性使这个解唯一。去掉该条件后四条要求不能保证唯一。反过来，两条完全对称的单位行分配一个单位时，完全置换不变的输出无法满足所要求的总量。详见 [Gluing](Gluing.md)。
+
+通常的半环半连接要把两个唯一匹配元组的重数相乘。在有限表达式中，若每步输出总重数不超过输入总重数之和，两个输入各重 $n$，整个表达式的输出至多为 $cn$，故无法普遍实现乘积。即使一侧只取 0 或 1，标量加、截断减、最小和最大组成的语言仍有另一种限制。加入阈值测试后可以处理有界的一侧。详见 [Growth](Growth.md)。这些结果保留全部附加条件。
+
+### 其他仍需跟进的问题
+
+| 来源 | 进展与边界 |
+|---|---|
+| [Le Houérou、Levy Patey、Yokoyama，修订本问题 1.1](https://arxiv.org/pdf/2404.18974v3#page=2) | 需区分原基底上的受限保守性和加强基底后的结果。这里的受限染色定理没有解决一般的保守性问题。[版本与证明范围](Ramsey.md) |
+| [Rong 与 Ding，§4.4](https://arxiv.org/pdf/2510.22175v3#page=19) | 离散时间 DTDS 的空间上界与作者预计的时间复杂度仍有距离。当前的模态判定器只处理给定的单时刻有限表。[语义](Modal.md) |
+| [Carr 等，§7](https://arxiv.org/pdf/2504.16938v1#page=15) | 显式布尔表、逐项访问、确定性单位代价模型下的紧确时间界有纸面证明，轮数与下界归约有机检。压缩表示的代价要另行分析。[证明](Defaults.md) |
+
+## 项目与文献入口
+
+- [FormalizedFormalLogic/Foundation](https://github.com/FormalizedFormalLogic/Foundation) 有一阶逻辑、算术与可证性方面的工作。本库对命题片段给出独立构造，未移植其代码。
+- [LogiKEy 的 STIT 实现](https://github.com/cbenzmueller/LogiKEy/blob/30cdc2ea6f1411d4f1affdeb105c71280635683c/Deontic-Logics/IOL/IO_out2_STIT.thy) 以关系上的全称量词解释选择。对应条件见模态笔记。
+- [fde-lean](https://github.com/cyborg-garden/fde-lean) 为四值逻辑提供序列演算研究入口。这里的判定器检验语义后承，失败见证是一个赋值。
+- 复核日期为 2026 年 12 月 30 日。问题状态以各笔记注明的版本和查阅范围为限。机检只保证形式命题在所列依赖下成立，首创性还要另做文献核查。
+
+## 复核
+
+安装 [Lean 4.8.0](lean-toolchain) 和 Python 3.10 或更新版本。所有模块可独立编译，无需 mathlib 或网络下载数据。命令在本目录执行。
+
+```sh
+python verify.py
+lean -DwarningAsError=true Growth.lean
+python transversals.py
+```
+
+[检查程序](verify.py) 在本地临时目录生成副本，以警告为错误编译，逐条加入 `#print axioms`，检查依赖并更新[统计](results/verification.json)和[逐条清单](results/theorems.csv)。清单包括私有辅助定理，按源码中的命名声明计数。空依赖栏表示 Lean 未列出公理。仅允许 Lean 的 `propext`、`Quot.sound`、`Classical.choice`，不用新增公理或占位证明。若研究构造性，应回到具体声明检查参数中是否已显式假设某项逻辑原则。
+
+**English.** Independent research notes and machine-checked proofs in logic, arithmetic and combinatorics. Each module states its assumptions. The notes identify the precise restrictions used for partial answers to published questions. Run `python verify.py` for the declaration-level audit.
