@@ -109,7 +109,7 @@ $$F_j=\{x:v_x(j)=0\ \text{或}\ v_x(\alpha)=1\}.$$
 
 取历史 $h$ 在 $t,t+1$ 的类型，分别任取源、目标表内对应的副本 $x,y$。真实语义保证 $C(x,y)$。任取 $z\in E[y]$，它的基本类型来自目标实际时刻中某条历史 $h'$。按 D4，$h'$ 在 $t$ 与 $h$ 同一联合行动。于是 $h'$ 的前驱类型与 $x$ 具有相同 $a,b$。由 `joint_back`，用 $x$ 的附加码复制这个前驱类型得到 $w\in G[x]$。单主体直接取前驱类型。真实语义给出 $C(w,z)$，故 $x\to y$。这里 $w$ 可随 $z$ 改变。
 
-所以 $P$ 中每个副本都有后继。沿任一代表历史走到某个已断言的直到公式首次达到目标的时点，逐点取副本，就得到图内的有限见证。其余情形零步已在 $F_j$。故 $P$ 稳定，输入为真的点保留到最后。`Projection.mark` 表示实际历史点与其副本之间的关系。以上构造给出 `total`、`onto`、`coherent`、`repair`、`eventually` 五项条件。`Projection.edge`、`reaches`、`retained` 从这些条件推出时间边、有限见证和逐轮保留。
+所以 $P$ 中每个副本都有后继。沿任一代表历史走到某个已断言的直到公式首次达到目标的时点，逐点取副本，就得到图内的有限见证。其余情形零步已在 $F_j$。故 $P$ 稳定，输入为真的点保留到最后。这里选取代表的次序对证明至关重要。`Projection.edge`、`reaches`、`retained` 是在 `Projection` 五个条件下成立的抽象引理。旧稿误称具体压缩给出五项条件，其中 `Projection.repair` 对任意已标记代表量化，[两历史反例](Predecessor.lean) 否定了这一步。具体证明由 [Tableau §3](Tableau.md) 的 `Compress.representative` 先在指定时刻取代表，随即应用 `Compress.repair`，直接得到 `Compress.step`、`reaches`、`retained`。
 
 ## 5　由存活点构造解释系统
 

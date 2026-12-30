@@ -51,9 +51,11 @@ $$
 
 ## 复杂度的依据
 
-- **外部定理。** 有限迹综合的双指数时间完全性见 [De Giacomo 与 Vardi 2015，定理 6](https://www.cs.rice.edu/~vardi/papers/ijcai15b.pdf#page=5)。先手约定及复杂度另核 [IJCAI 2024，§2](https://ijcai.org/proceedings/2024/0358.pdf#page=2)。2015 年定理的困难性援引交替机归约。本库不把外援定理计为自证。[Recall §2](Recall.md) 单独给出先后手转换。
+[行博弈归约](Challenge.md) 和 [有限接受树](RowTree.md) 提供了独立路线，绕过有限迹综合困难性的引用，见 [反审记录](Review.md)。下列项目保留原来的综合路线。[先后手及勘误](TurnOrder.md) 已将读入顺序的转换、严格前缀和可达前缀的差别接入 Lean。
+
+- **外部定理。** 有限迹综合的双指数时间完全性见 [De Giacomo 与 Vardi 2015，定理 6](https://www.cs.rice.edu/~vardi/papers/ijcai15b.pdf#page=5)。先手约定及复杂度另核 [IJCAI 2024，§2](https://ijcai.org/proceedings/2024/0358.pdf#page=2)。2015 年定理的困难性援引交替机归约。本库不把外援定理计为自证。[TurnOrder](TurnOrder.md) 给出机检的先后手转换。
 - **机检的归约。** `Encoding.depth_two` 证明 $E_f$ 的历史模态嵌套深度为二。若 $N$ 是源公式的结点数，`Encoding.quadratic` 对目标结点数给出 $N(k+25)+k(k+3)+20m+4k+120$ 的上界。`Integration.actual_bound` 把这个大小与实际搜索入口的子式表长相连，取否定恰多一个结点。`keep_size`、`up_size` 证明单主体两种译入不增结点数。[Flatten](Flatten.md) 再把内层历史算子的参数限制为正原子。
 - **编码及成本。** 变量集合显式给出，或先把实际出现的字母连续重编号。前一种约定直接有 $k+m=O(n)$，后一种删除未用位时把删去的输入固定为零，反向忽略它们，不改变可实现性。若只给巨大二进制上界，直接按上界生成时钟没有多项式保证。递归生成译式只复制常数个连接符和长度 $O(k)$ 的下一步链，索引的二进制长度仍为多项式。确定性时间在取补下封闭。
 - **上界。** [Tableau §5](Tableau.md) 的候选数和轮数已机检。显式实现可将每行写成长 $w$ 的位向量、每表写成长 $2^w$ 的位集。逐对扫描相容性和同块见证以建立邻接矩阵。每轮在存活诱导子图上对各通过条件反向搜索，最后同时删除不合格时刻。每轮只需候选点数及列数的固定次多项式时间。两套可证性均可调用固定双主体的可满足性判定，见 [Fine](Fine.md)。
 
-由此，按上述编码，完整 DTDS 解释系统可满足性、历史深度二片段可满足性、原单主体可证性及修订单主体可证性均为 **2-EXPTIME 完全**。这是结合 Lean 定理、外援下界和手写成本论证得出的数学结论。尚无统一图灵机成本语义下的 Lean 复杂度类证明。Halpern 与 Vardi [1989，第 226–228 页](https://www.cs.rice.edu/~vardi/papers/stoc86rj.pdf#page=33) 的知识逻辑归约已有双层知识测试，不能把深度二本身当作独立的首创，详见[查重记录](Priority.md)。
+由此，按上述编码，完整 DTDS 解释系统可满足性、历史深度二片段可满足性、原单主体可证性及修订单主体可证性均为 **2-EXPTIME 完全**。这是结合 Lean 定理、外援下界和手写成本论证得出的数学结论。[位串程序](Pipeline.lean) 现已将解析、生成、筛选和搜索的计数统一证明。尚无统一图灵机成本语义下的 Lean 复杂度类证明。Halpern 与 Vardi [1989，第 226–228 页](https://www.cs.rice.edu/~vardi/papers/stoc86rj.pdf#page=33) 的知识逻辑归约已有双层知识测试，不能把深度二本身当作独立的首创，详见[查重记录](Priority.md)。

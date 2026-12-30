@@ -4,7 +4,7 @@
 
 | 对读单位 | 本次判断 | 本库可检查的部分 |
 |---|---|---|
-| DTDS 解释系统的确定性双指数时间上界 | **优先送审的候选**。论文只在相同语义下给出空间上界。邻近逻辑已有时间完全性 | [完整判定](Tableau.md)、[两条下界路线](Synthesis.md)。语义等价与规模界已机检，成本分析和源问题困难性另列 |
+| DTDS 解释系统的确定性双指数时间上界 | **优先送审的候选**。论文只在相同语义下给出空间上界。邻近逻辑已有时间完全性 | [完整判定](Tableau.md)、[两条下界路线](Synthesis.md)。[语义等价、位串计费与受限下界](Review.md) 已机检，机器模拟和源编码另列 |
 | 单主体双原始算子的不可证性、修订及双主体片段 | **限定语法下的勘误与扩展候选**。原反例已有，本轮补齐独立完备性、语法消去和可证性判定 | [反例](Singleton.md)、[典范证明](Repair.md)、[联合算子保留](Fine.md) |
 | 逐项多项式半连接的全部解与数据域扩大 | **优先送审的代数候选**。已有多项式求值、格判据和环分裂先例。新意须落在从四律强制分量、解的参数化和单输入判据上 | [双向翻译](Guarded.md)、[分类](Split.md)、[零扩张](Domain.md) |
 | 历史细分与命名正确性的等价 | **补充候选**。对子式命名与用全局约束降深已有先例 | [精确的框架条件](Flatten.md)、[保留赋值的扩张](Definitions.md) |
@@ -22,7 +22,7 @@
 
 原文 [§4.4 末页](https://arxiv.org/pdf/2510.22175v3#page=19) 证明 2-EXPSPACE 上界，提出 2-EXPTIME 完全性的预期。[Boudou 与 Lorini 2018，定理 9.5](https://www.ifaamas.org/Proceedings/aamas2018/pdfs/p381.pdf#page=8) 已在另一种分支时间设定得到双指数时间结果。需逐一比较是否要求所有分支成为历史、全体行动能否直接进入公式、是否有义务算子。本库处理解释系统及其 D0–D8。原文关于完整离散分支时间模型的其他问题仍独立存在。
 
-行动复制、可接受路径和回填在原文第 3 节已有。本库要额外说明，按实际时刻压缩后，每个目标行可以在**指定的那个**时刻选择代表。某两个时刻压成同一张表，不保证任意代表都在同一时刻。这是相邻时刻之间同时保留最大相容边的证明要点。再用整表删除代替枚举候选边集，才得到时间分析。`Tableau.decideDTDS_iff`、`initial_iff`、`Bound.double` 已核查。复杂度类的完整机检尚缺机器模型、具体实现模拟和源困难性证明，见 [Tableau §5](Tableau.md) 与 [Synthesis](Synthesis.md)。
+行动复制、可接受路径和回填在原文第 3 节已有。本库要额外说明，按实际时刻压缩后，每个目标行可以在**指定的那个**时刻选择代表。某两个时刻压成同一张表，不保证任意代表都在同一时刻。这是相邻时刻之间同时保留最大相容边的证明要点。再用整表删除代替枚举候选边集，才得到时间分析。`Tableau.decideDTDS_iff`、`initial_iff`、`Bound.double` 已核查。[Pipeline](Pipeline.lean) 已把计数接到实际位串。完整复杂度类的机检尚缺整机模拟、交替空间刻画和从具体带机到局部条件的通用编译，见[反审记录](Review.md)。
 
 [Halpern 与 Vardi 1989，第 226–228 页](https://www.cs.rice.edu/~vardi/papers/stoc86rj.pdf#page=33) 的交替机编码已有两层知识算子。[Halpern、van der Meyden 与 Vardi，表 1](https://arxiv.org/pdf/cs/0208033#page=7) 给出相关复杂度分类。[De Giacomo 与 Vardi 2015，定理 6](https://www.cs.rice.edu/~vardi/papers/ijcai15b.pdf#page=5) 是有限迹综合困难性的外援。[2024 年的先手约定](https://ijcai.org/proceedings/2024/0358.pdf#page=2) 明确了两种策略可读取的前缀。开集游戏确定性、有限分支树上有界等待的论证已有一般理论，见 [Determinacy](Determinacy.md)。这些结果不能列作原创。
 
@@ -44,6 +44,19 @@
 
 [有限分配格的多值表示](https://www.cs.utoronto.ca/~sme/papers/2001/CONCUR01.pdf#page=3)、[模糊转移系统的关系提升](https://basics.sjtu.edu.cn/~yuxin/publications/fuzzy1.pdf#page=3) 均有先例。把多值运算按阈值分开也很常见。[Coverage](Coverage.md) 的候选新意在于同一个单行检验刻画半连接与最大时间覆盖的可表达性，再把覆盖接到整表删除、公平历史和可满足性。任意非零阈值对全部实例准确当且仅当它是素阈值。所有非零汇总都可达到的条件恰为全序，两点族已足以证明必要性。这里的权重加在候选时间边上。对整套多值模态语义、概率或任意模糊逻辑没有提出同等结论。
 
+## 本轮反审带来的修正与新的查重范围
+
+**表法。** [McCabe-Dansted 2011，定义 3.12、引理 3.13、3.16–17、3.19](https://www.researchgate.net/publication/220369375_A_rooted_tableau_for_BCTL) 已经有目标行需要前驱、补入见证、满足直到和双指数分析。[McCabe-Dansted、Dixon、French 与 Reynolds 2019，定义 44–46 和 §4.1](https://livrepository.liverpool.ac.uk/3033512/1/elsart3.pdf#page=24) 直接以每个目标 hue 都有相容源 hue 定义相邻 colour，按后继和最终性要求整组删除。这里的待评估贡献限于 DTDS 的对应形式。前驱还必须落在指定源点的联合行动块内，局部表要保留 D2 的独立组合、D3 的关系交和 D5–D8 的义务约束。另有非局部分支时间 [TIME 2014](https://doi.org/10.1109/TIME.2014.25) 和 [TABLEAUX 2015](https://doi.org/10.1007/978-3-319-24312-2_3) 的相邻结果，后两项按摘要列作线索。另核 [McCabe-Dansted 与 Reynolds 2017，定义 1–6 和 §3.1](https://www.sciencedirect.com/science/article/pii/S1570868316301252)。该文已给一般 NL-BCTL* 的双指数时间算法，对一般非局部路径语言的上界不作首创判断。DTDS 的算法须另外处理行动、义务和联合行动约束。
+
+**严格受限下界。** [Demri 与 Schnoebelen，命题 3.3、3.4](https://www.lsv.fr/Publis/PAPERS/PDF/DS-ICOMP2001.pdf#page=9) 的单字母时间分块、[Rybakov 与 Shkatov，定理 3.5、3.6](https://arxiv.org/pdf/1810.09142#page=10) 的单变量 CTL* 结果以及上文的双层知识下界，排除了把这些要素逐个认作原创的理由。本轮应送审的更窄命题是[九次出现的定长清单](Review.md)。固定一个字母、历史模态深度二，根仅一层全称，所有八个内部检查的极性与时间偏移都固定。对具体输出还能在固定满二叉树上实现。`Nine.boundary` 证明同一语法限制尚不能把任意解释系统模型改成全路径树。当前查到的文献未给出这组条件同时成立的相同结论。仍需查把时态综合、树标记和分支时间逻辑互译的其他表达方式。
+
+**归约勘误。** [Artale 等 2025 年 3 月 v2](https://arxiv.org/pdf/2211.14913v2#page=16) 自行更正了 2023 年论文中涉及长度的论证。本轮在替代公式中找到的是另一个问题。按勘误定义 11 的行号和模计数器理解定义 12 的换列位置，目标条件检查未行动一方的位。[两行反例](TurnOrder.md) 对应第 18–19 页。没有向作者发送报告。此处没有将文献中的一般复杂度定理判为错误。[挑战位证明](Challenge.md) 另从交替空间出发。文献页码、策略量词、空词、强下一步和策略何时读到挑战位必须一起核对。
+
+**代数。** [Kolaitis v2 第 4–5 页](https://arxiv.org/pdf/2603.00448v2#page=4) 允许零列关系，而模式列集又被要求非空。将前者拿掉会使适用环类扩大。[Keyed](Keyed.md) 给出对输入范围的分类，同时说明沿同一单射扩大所有列与按列独立嵌入会给出不同结论。统一指数恒等式是已研究的环类，见 [On the Commutativity of J-Rings](https://doi.org/10.4153/CJM-1967-117-4)。值得复核的新意是怎样从四律、多项式与指定的嵌入条件强制得到这些环类以及反向构造。没有声称覆盖任意本体或任意多类数据域。
+
+**知识表示。** [Consequence](Consequence.md) 的非紧致现象有经典时态逻辑背景。这里要查的是给定单主体公理体系、两个可证性关系、无限前提的极性与观察条件、区分语义保守和有限证明保守的同一实例。[Knowledge](Knowledge.md) 的表投影、分辨属性和保守扩张均有先例。可复用的部分是把这些对象连到同一套已检查的可满足性计算。有限观察不重合时返回一个布尔组合，重合时则有一对不能由这些观察区分的点。不能从观测完全相同推出两个点本身相同。
+
+**追加检索。** 本轮按 DTDS、bundled/non-local CTL*、hue/colour、temporal epistemic logic with perfect recall、single variable、bounded path quantifier depth、fixed binary tree、coSafety-LTL erratum、tiling、semijoin functions、J-rings、ontology inseparability 和 reduct 交叉复核公开全文及索引。下列 OpenAlex、Crossref、GitHub 和接口访问统计为原批次记录，未将本轮网页搜索混入原始快照。
 ## 5　检索范围与复核
 
 - [查询与返回数](results/literature.json) 和 [题名索引](results/titles.csv) 保存了 OpenAlex、Crossref 的元数据快照。12 组主题各向两库取前 25 条。另按 6 个预印本的 OpenAlex 记录各取最多 100 个引文结果。共 750 条返回，题名按 NFKC、小写和非单词字符归一后有 586 项。这是题名去重数，可能合并同名论文，也可能保留改题版本。每行列出命中渠道，不表示逐篇读过。运行 `python literature.py` 将新检索存入临时目录，另执行 `python literature.py --export` 才替换快照。

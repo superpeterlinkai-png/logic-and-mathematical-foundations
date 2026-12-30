@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/'results'
 OUT.mkdir(exist_ok=True)
-T=ROOT/'.build'/'audit'
+T=ROOT/'.build'/'checked'
 T.mkdir(parents=True,exist_ok=True)
 def run(*args):
     p=subprocess.run(args,env=dict(os.environ,LEAN_PATH=str(T)),cwd=T,text=True,encoding='utf8',
@@ -28,6 +28,9 @@ def inventory(code):
 def local(f):
     code=f.read_text(encoding='utf8')
     if re.search(r'\b(?:sorry|admit|sorryAx|axiom|unsafe)\b',code): raise ValueError(f.name)
+    for line in code.splitlines():
+        if re.match(r'^\s*(?:@\[.*?\]\s+)?(?:private\s+)?(?:theorem|lemma)\s+',line) and not re.match(r'^(?:private )?theorem\s+',line):
+            raise ValueError(('unindexed declaration', f.name, line))
     names=inventory(code)
     (T/f.name).write_text(code+'\n'+'\n'.join('#print axioms '+n for _,n in names)+'\n',encoding='utf8')
     log=lean(f.name)
@@ -48,9 +51,20 @@ def smoke():
     for name,expected in [
             ('Tableau',['(4, 28)','false']+['true']*6+['[true]','[false, true]','[false]']),
             ('Coverage',['(true, true, true, false)']),
+            ('Preparation',['(false, 2663)','(true, 3483)','(true, 3377)','(false, 3079)',
+                            '(4, 64, 268)','4']),
+            ('Parser',['some (2, true)','(1081, 2162)','(16, true)','(false, 10)','true','true']),
+            ('LocalCost',['(28, 10944)','some (true, 13582)',
+                          '((true, 50), (false, 7488), false, 7570)','((false, 481), true, 481)',
+                          'some (true, true, false)','some ((false, 44), (false, 4), true, 8)','(73, 73)']),
+            ('Knowledge',['(true, true)','false',
+                          '[(false, false, true), (false, true, false), (true, false, false), (true, true, true)]',
+                          '(true, false)','[false, false]']),
             ('Fine',['false','true','false','false','true','false','true','false'])]:
         note=(ROOT/(name+'.md')).read_text(encoding='utf8')
         sample=note.split('```lean\n')[-1].split('```')[0]
+        if name=='LocalCost':
+            sample='\n'.join(re.findall(r'```lean\n(.*?)```',note,re.S))
         if not sample.startswith('import '+('Examples' if name=='Coverage' else name)+'\n'): raise ValueError(name)
         if name=='Tableau':
             sample+='\n#eval run (holders ()) p\n'

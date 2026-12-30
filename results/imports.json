@@ -1,5 +1,13 @@
 {
   "Agency": [],
+  "BinaryTree": [
+    "OneLetter"
+  ],
+  "BitSyntax": [
+    "TotalCost",
+    "Definitions",
+    "Integration"
+  ],
   "Blocks": [
     "TraceGame"
   ],
@@ -11,7 +19,13 @@
   "Chains": [
     "Support"
   ],
+  "Challenge": [
+    "TurnOrder"
+  ],
   "Coins": [],
+  "Consequence": [
+    "Fine"
+  ],
   "ContextRank": [],
   "Coverage": [
     "Support",
@@ -67,17 +81,62 @@
     "Determinacy",
     "Fine"
   ],
+  "Keyed": [
+    "Domain"
+  ],
+  "Knowledge": [
+    "Domain",
+    "Consequence",
+    "Certificates"
+  ],
   "Levels": [
     "Tableau",
     "Cuts"
   ],
+  "LocalCost": [
+    "Tableau"
+  ],
+  "Meter": [
+    "Tableau"
+  ],
   "Modal": [],
+  "Nine": [
+    "Pipeline",
+    "TreeBoundary"
+  ],
+  "OneLetter": [
+    "Review"
+  ],
+  "Parser": [
+    "BitSyntax"
+  ],
+  "Pipeline": [
+    "RowTree",
+    "OneLetter",
+    "Parser"
+  ],
   "Polynomial": [],
+  "Predecessor": [
+    "Tableau"
+  ],
+  "Preparation": [
+    "BitSyntax"
+  ],
   "Ramsey": [],
   "Recall": [],
   "Repair": [
     "Singleton",
     "Agency"
+  ],
+  "Review": [
+    "Preparation",
+    "Challenge"
+  ],
+  "RowTree": [
+    "Challenge"
+  ],
+  "SearchCost": [
+    "Meter"
   ],
   "Separation": [
     "FourValued"
@@ -101,8 +160,18 @@
     "Agency",
     "Recall"
   ],
+  "TotalCost": [
+    "SearchCost",
+    "LocalCost"
+  ],
   "TraceGame": [
     "Recall"
   ],
-  "Translation": []
+  "Translation": [],
+  "TreeBoundary": [
+    "BinaryTree"
+  ],
+  "TurnOrder": [
+    "Integration"
+  ]
 }

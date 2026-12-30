@@ -16,6 +16,38 @@
   "Coverage": [
     "(true, true, true, false)"
   ],
+  "Preparation": [
+    "(false, 2663)",
+    "(true, 3483)",
+    "(true, 3377)",
+    "(false, 3079)",
+    "(4, 64, 268)",
+    "4"
+  ],
+  "Parser": [
+    "some (2, true)",
+    "(1081, 2162)",
+    "(16, true)",
+    "(false, 10)",
+    "true",
+    "true"
+  ],
+  "LocalCost": [
+    "(28, 10944)",
+    "some (true, 13582)",
+    "((true, 50), (false, 7488), false, 7570)",
+    "((false, 481), true, 481)",
+    "some (true, true, false)",
+    "some ((false, 44), (false, 4), true, 8)",
+    "(73, 73)"
+  ],
+  "Knowledge": [
+    "(true, true)",
+    "false",
+    "[(false, false, true), (false, true, false), (true, false, false), (true, true, true)]",
+    "(true, false)",
+    "[false, false]"
+  ],
   "Fine": [
     "false",
     "true",
