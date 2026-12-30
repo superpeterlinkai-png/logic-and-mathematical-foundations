@@ -88,6 +88,16 @@ def smoke():
                          '(true, true, true, true)',
                          '(true, true, true, false)',
                          '(true, true)']),
+            ('HistorySpectrum',[
+                '[some 0, some 1, some 2, none, some 4, some 6, none, some 7, some 9, some 10, some 11, none, some 12, some 14]',
+                '[(2, 3, 2), (3, 4, 4), (4, 6, 5), (5, 7, 7), (8, 11, 10), (16, 20, 19)]',
+                '[(2, 2, 1), (4, 2, 2), (7, 2, 3), (8, 2, 3), (12, 2, 4), (13, 2, 4), (21, 2, 5)]',
+                '[3, 6, 11, 20, 37, 70]',
+                '[none, some [7, 7], some [10, 10], none, some [12, 12]]',
+                '[(6, 4, 3, 4), (11, 6, 4, 8), (20, 10, 5, 16), (37, 18, 6, 32)]',
+                '[3, 5, 6, 8, 9, 10, 11, 13, 14]',
+                '[4, 7, 12, 21, 38]',
+                '[(6, 3), (6, 3), (6, 3), (6, 3)]']),
             ('UniversalBoundaries',[
                 '[(1, 3, 2, 2), (1, 3, 2, 2), (1, 3, 2, 2), (1, 3, 2, 2), (1, 3, 2, 2), (1, 3, 2, 2)]',
                 '[(1, 1, 1, 0), (2, 3, 2, 1), (3, 5, 2, 2), (4, 7, 2, 3), (5, 9, 2, 4)]',
@@ -120,7 +130,7 @@ def smoke():
         sample=note.split('```lean\n')[-1].split('```')[0]
         if name=='LocalCost':
             sample='\n'.join(re.findall(r'```lean\n(.*?)```',note,re.S))
-        imports={'SearchEngine':'SearchResult','FrontPrint':'FrontPolyMachine','FrontSize':'FrontComplete',
+        imports={'HistorySpectrum':'SingleTest','SearchEngine':'SearchResult','FrontPrint':'FrontPolyMachine','FrontSize':'FrontComplete',
                  'Fidelity':'FidelityTrials','Conservation':'ConservativeHistorySynthesis',
                  'Coverage':'Examples','Retain':'RetainReduction','Machine':'MachineEval','Tape':'TapeTests',
                  'Lasso':'LassoExamples','SourceMasks':'SourceExamples','Front':'FrontGenerate',
@@ -158,7 +168,7 @@ if __name__=="__main__":
         (OUT/'imports.json').write_text(json.dumps(deps,indent=2)+'\n',encoding='utf8',newline='\n')
     print(run(sys.executable,'-B',str(ROOT/'transversals.py')).strip())
     print(run(sys.executable,'-B',str(ROOT/'separate.py')).strip())
-    for script in ('rank_check.py','temporal_check.py'):
+    for script in ('rank_check.py','temporal_check.py','s5_check.py'):
         print(run(sys.executable,'-B',str(ROOT/script)).strip())
     smoke()
     assert rows

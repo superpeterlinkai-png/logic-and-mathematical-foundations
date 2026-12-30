@@ -4,7 +4,7 @@
 
 ## 印本中的命題
 
-Caridroit、Lagniez、Le Berre、de Lima 與 Montmirail 的 [AAAI-17 論文](https://cdn.aaai.org/ojs/11128/11128-13-14656-1-2-20201228.pdf#page=2) *A SAT-Based Approach for Solving the Modal Logic S5-Satisfiability Problem*，頁 3865 定義 2、頁 3866 引理 2 和定理 2，與[作者稿](https://www.cril.univ-artois.fr/~lagniez/papers/CaridroitLBLM17.pdf#page=2)對讀。本文針對其印出的否定正規形（NNF）遞推與定長布爾翻譯。未測試作者的求解器及其預處理。以下 S5 取指定世界所在的等價類，可達關係在該類上是全關係。
+Caridroit、Lagniez、Le Berre、de Lima 與 Montmirail 的 [AAAI-17 論文](https://cdn.aaai.org/ojs/11128/11128-13-14656-1-2-20201228.pdf#page=2) *A SAT-Based Approach for Solving the Modal Logic S5-Satisfiability Problem*，頁 3865 定義 2、頁 3866 引理 2 和定理 2，與[作者稿](https://www.cril.univ-artois.fr/~lagniez/papers/CaridroitLBLM17.pdf#page=2)對讀。本文針對其印出的否定正規形（NNF）遞推與定長布爾翻譯。未測試作者的 S52SAT 及其預處理。[獨立複核](S5Review.md)另記第三方 KhSAT 的實測、表規則的版本差異與引用追查。以下 S5 取指定世界所在的等價類，可達關係在該類上是全關係。
 
 令 $dd$ 在文字及常量上為零，合取相加，析取取最大，經 $\Box$ 不變，經 $\Diamond$ 加一。定理 2 用 $dd(\varphi)+1$ 個世界展開 $\varphi$ 並聲稱保持可滿足性。以下例子直接落在 NNF 中。
 
@@ -16,7 +16,7 @@ $$
  A_2=L_0\land\Box\big(L_2\lor(L_0\land\Diamond L_1)\lor(L_1\land\Diamond L_2)\big).
 $$
 
-指定點滿足 $L_0$。在這一點，箱內只能選第二支，必須有 $L_1$ 世界。到達那個世界，同一個箱內析取只能選第三支，又必須有 $L_2$ 世界。三個標籤互斥，三個世界也確實足夠。印出的遞推卻只給 $dd(A_2)=1$。引理 2 的析取步從某個表項只選一支跳到整張表只需按較大一支付費。同一個析取經由外層箱子分發到不同表項後，各處可以被迫選不同支。由文中表的條件 4–7 也能直接讀出三個不同表項。
+指定點滿足 $L_0$。在這一點，箱內只能選第二支，必須有 $L_1$ 世界。到達那個世界，同一個箱內析取只能選第三支，又必須有 $L_2$ 世界。三個標籤互斥，三個世界也確實足夠。印出的遞推卻只給 $dd(A_2)=1$。引理 2 的析取步從某個表項只選一支跳到整張表只需按較大一支付費。同一個析取經由外層箱子分發到不同表項後，各處可以被迫選不同支。按同作者法文版第 7 條的見證讀法，配合條件 2–6 可推出至少三個不同表項。英文印本第 7 條末尾印成 $s$，漏了撇號。照字面讀會使引理 1 失效，補回撇號後引理 2 的上界仍失效。詳見[兩種讀法的機檢](S5Review.md)。
 
 ## 誤差無界
 

@@ -346,6 +346,10 @@
     "Fine"
   ],
   "Descent": [],
+  "Design": [
+    "Recognition",
+    "HigherDouble"
+  ],
   "Determinacy": [
     "Strategy"
   ],
@@ -364,6 +368,9 @@
   "Encoding": [
     "Blocks",
     "Tableau"
+  ],
+  "ExactAlphabet": [
+    "HistorySpectrum"
   ],
   "Examples": [
     "Grade"
@@ -604,6 +611,109 @@
   "Guarded": [
     "Polynomial"
   ],
+  "HigherAllocation": [
+    "HigherStore"
+  ],
+  "HigherAssembly": [
+    "HigherSlots"
+  ],
+  "HigherBank": [
+    "HigherAllocation"
+  ],
+  "HigherBranches": [
+    "HigherSyntax"
+  ],
+  "HigherCombine": [
+    "HigherFive",
+    "HigherCriterion"
+  ],
+  "HigherCompact": [
+    "HigherDouble"
+  ],
+  "HigherCompactRest": [
+    "HigherCompact"
+  ],
+  "HigherCriterion": [
+    "HigherInterval",
+    "SevenLower"
+  ],
+  "HigherDouble": [
+    "HigherCombine"
+  ],
+  "HigherFive": [
+    "HigherTrio"
+  ],
+  "HigherFour": [
+    "HigherMerge",
+    "FirstFailure"
+  ],
+  "HigherInner": [
+    "HigherDouble",
+    "StrictHierarchy"
+  ],
+  "HigherInterval": [
+    "HigherAssembly"
+  ],
+  "HigherLift": [
+    "HigherMarks"
+  ],
+  "HigherMany": [
+    "SevenExits",
+    "PowerTest"
+  ],
+  "HigherMarks": [
+    "ThreePolarity",
+    "TreeRank"
+  ],
+  "HigherMerge": [
+    "HigherBranches"
+  ],
+  "HigherOptimal": [
+    "HigherCompactRest",
+    "PyramidColors"
+  ],
+  "HigherPorts": [
+    "HigherSigned",
+    "NegativeBudget"
+  ],
+  "HigherQuad": [
+    "HigherPorts"
+  ],
+  "HigherResidual": [
+    "HigherFour"
+  ],
+  "HigherSigned": [
+    "HigherResidual"
+  ],
+  "HigherSlots": [
+    "HigherMany"
+  ],
+  "HigherStore": [
+    "HigherQuad"
+  ],
+  "HigherSyntax": [
+    "HigherLift"
+  ],
+  "HigherTrack": [
+    "HigherBank"
+  ],
+  "HigherTrio": [
+    "HigherPorts"
+  ],
+  "HigherUniversal": [
+    "HigherTrack",
+    "HigherWide",
+    "LogFrontier"
+  ],
+  "HigherWide": [
+    "HigherFour"
+  ],
+  "HistorySpectrum": [
+    "Design",
+    "SixFailure",
+    "TightFibre",
+    "HigherInner"
+  ],
   "Integration": [
     "Decision",
     "Determinacy",
@@ -667,6 +777,18 @@
   ],
   "LocalCost": [
     "Tableau"
+  ],
+  "LogCheck": [
+    "UniversalBoundaries"
+  ],
+  "LogDefect": [
+    "LogCheck"
+  ],
+  "LogFrontier": [
+    "LogMenus"
+  ],
+  "LogMenus": [
+    "LogDefect"
   ],
   "Machine": [
     "Tableau"
@@ -753,6 +875,29 @@
     "ThreeResult"
   ],
   "Polynomial": [],
+  "PowerColors": [
+    "PowerLift"
+  ],
+  "PowerCone": [
+    "PowerTest"
+  ],
+  "PowerFrontier": [
+    "PowerGap",
+    "PyramidFailure"
+  ],
+  "PowerGap": [
+    "PowerCone"
+  ],
+  "PowerLift": [
+    "HigherBranches",
+    "LogFrontier"
+  ],
+  "PowerReserve": [
+    "PowerColors"
+  ],
+  "PowerTest": [
+    "PowerReserve"
+  ],
   "Predecessor": [
     "Tableau"
   ],
@@ -785,6 +930,56 @@
   "PrintTables": [
     "PrintFold",
     "RetainPrint"
+  ],
+  "PyramidBank": [
+    "HigherAllocation",
+    "PyramidStore"
+  ],
+  "PyramidColors": [
+    "PyramidTrack",
+    "HigherWide",
+    "LogFrontier"
+  ],
+  "PyramidCopies": [
+    "PyramidPulse"
+  ],
+  "PyramidCover": [
+    "ThreeProbeSplice",
+    "PyramidStore"
+  ],
+  "PyramidDemand": [
+    "PyramidRay",
+    "SevenLower"
+  ],
+  "PyramidFailure": [
+    "PyramidUniversal",
+    "PyramidGraft"
+  ],
+  "PyramidGraft": [
+    "PyramidCover",
+    "ThreeProbe",
+    "ThreeProbeSplice"
+  ],
+  "PyramidPulse": [
+    "SixDemand"
+  ],
+  "PyramidRay": [
+    "PowerCone",
+    "PyramidCopies"
+  ],
+  "PyramidRich": [
+    "PyramidColors",
+    "PowerTest"
+  ],
+  "PyramidStore": [
+    "HigherQuad"
+  ],
+  "PyramidTrack": [
+    "PyramidBank"
+  ],
+  "PyramidUniversal": [
+    "PyramidRich",
+    "HigherMany"
   ],
   "QueryAgents": [
     "QueryJoin"
@@ -825,6 +1020,12 @@
   ],
   "Ramsey": [],
   "Recall": [],
+  "Recognition": [
+    "PyramidDemand",
+    "HigherCriterion",
+    "StrictHierarchy",
+    "ThreeProbe"
+  ],
   "Rectangular": [
     "MachineLink"
   ],
@@ -957,6 +1158,12 @@
     "Challenge"
   ],
   "S5Degree": [],
+  "S5Review": [
+    "S5Degree"
+  ],
+  "S5ReviewTableau": [
+    "S5Review"
+  ],
   "Sample": [
     "LinearWidth"
   ],
@@ -1005,6 +1212,33 @@
   "Separation": [
     "FourValued"
   ],
+  "SeparationCriterion": [
+    "SevenSpectrum",
+    "ExactAlphabet"
+  ],
+  "SevenExits": [
+    "HigherQuad",
+    "LogFrontier"
+  ],
+  "SevenInfinite": [
+    "PowerTest",
+    "HigherStore"
+  ],
+  "SevenLower": [
+    "SevenExits"
+  ],
+  "SevenSpectrum": [
+    "SevenWidth",
+    "SevenInfinite",
+    "PyramidDemand",
+    "StrictHierarchy"
+  ],
+  "SevenWidth": [
+    "HigherInterval",
+    "PyramidPulse",
+    "PowerCone",
+    "SevenLower"
+  ],
   "Sharp": [
     "TwoSpine"
   ],
@@ -1026,7 +1260,38 @@
   "SignSpec": [
     "ExpSolve"
   ],
+  "SingleTest": [
+    "HigherOptimal",
+    "SeparationCriterion"
+  ],
   "Singleton": [],
+  "SixCover": [
+    "ThreeProbeSplice",
+    "HigherStore"
+  ],
+  "SixDemand": [
+    "HigherQuad",
+    "ThreeProbeSplice"
+  ],
+  "SixFailure": [
+    "HigherFive",
+    "SixCover",
+    "SixSplice",
+    "HigherUniversal"
+  ],
+  "SixGraft": [
+    "HigherQuad",
+    "ThreeProbeSplice"
+  ],
+  "SixModel": [
+    "SixDemand"
+  ],
+  "SixSplice": [
+    "SixGraft",
+    "SixModel",
+    "ThreeProbe",
+    "ThreeThreshold"
+  ],
   "SourceAgents": [
     "SourceCols",
     "FrontFields"
@@ -1099,6 +1364,9 @@
   ],
   "Strategy": [
     "TraceGame"
+  ],
+  "StrictHierarchy": [
+    "PowerFrontier"
   ],
   "Support": [
     "Polynomial"
@@ -1198,6 +1466,45 @@
   ],
   "ThreeWidth": [
     "Sharp"
+  ],
+  "TightBank": [
+    "TightDivide"
+  ],
+  "TightDivide": [
+    "TightStore"
+  ],
+  "TightEscape": [
+    "TightLocked"
+  ],
+  "TightExact": [
+    "TightEscape",
+    "ThreeThreshold"
+  ],
+  "TightFibre": [
+    "TightExact"
+  ],
+  "TightFollow": [
+    "TightRelease"
+  ],
+  "TightLocked": [
+    "TightPassive"
+  ],
+  "TightPassive": [
+    "TightTransfer",
+    "ThreeUniversal"
+  ],
+  "TightRelease": [
+    "TightBank"
+  ],
+  "TightStore": [
+    "ThreeDivide"
+  ],
+  "TightSyntax": [
+    "ThreePolarity"
+  ],
+  "TightTransfer": [
+    "TightSyntax",
+    "TightFollow"
   ],
   "TotalCost": [
     "SearchCost",

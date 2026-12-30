@@ -4,6 +4,10 @@
 
 这里研究形式系统的推理能力、模型构造及其算术条件。每一篇笔记都以定义和假设限定结论的范围。定理名可在同名 Lean 文件和[证明清单](results/theorems.csv)中检索。优先按问题进入，证明依赖与检查方法见文末。
 
+**[历史必然的完整门槛与模型容量](HistorySpectrum.md)** 证明逐式普适性恰在 $k=2^p+p$（$p\ge1$）失去有限检验，允许自适应查询时分界相同。[三处通用二叉框架的最优历史重数](TightExact.md) 在每个出口 $n$ 同时达到 $n+1$。[区间判准与最优单式](Higher.md) 配有[检验生成器](SingleTest.lean)。[分离性判准](SeparationCriterion.lean) 将有限检验与保持分叉度上限时能否免去历史重名联系起来。
+
+**[AAAI-17 的 S5 最小模型界复核](S5Review.md)** 对读英文和法文的表规则，直接验证定理 2 的两世界展开，区分已有的 K 反例和这里的 S5 反例。附[离线枚举](s5_check.py)及第三方求解器复现方法。
+
 **[固定框架的三处门槛与单字母压缩](UniversalBoundaries.md)** 证明总出现次数从二增到三时，逐式普适性首次失去有限检验。限制负极性次数则有一般的单公式判准。任意理论的共同检验可压到单字母、每式两处、深度二。另有[新增定义的保守性检查器与反模型](Conservation.md)、[S5 菱形度数上界的反例与修正](S5Degree.md)及[先例核查](HistoryPriorArt.md)。
 
 **[两处历史必然的 EXPSPACE 完全性](ExpSpace.md)** 给出逐步计量的单带机和多项式时间归约。**[完整 DTDS 的 2-EXPTIME 完全性](Complete.md)** 处理行动、联合行动和义务。相关研究见[文献核查](PriorArtAudit.md)与[反审](Review.md)。
@@ -16,6 +20,8 @@
 
 | 要检验的判断 | 从这里开始 | 对应声明 |
 |---|---|---|
+| 哪些层级可以有限检验，单式最少用几处 | [一般分类](HistorySpectrum.md) · [最优单式](HigherOptimal.lean) | `Spectrum.classification`、`Spectrum.end_to_end`、`Higher.Compact.optimal` |
+| 历史重数与分叉度如何互相制约 | [精确重数](TightFibre.lean) · [模型容量](SevenSpectrum.lean) | `Tight.Exact.spectrum`、`Branching.power_minima`、`Spectrum.bridge` |
 | 自适应查询能否识别固定框架的普适性 | [门槛与支线重数](UniversalBoundaries.md) | `ThreeProbe.first_failure`、`ThreeProbe.no_adaptive_one_letter`、`ThreeProbe.DemandSharp.all_exits` |
 | 限制负极性或要求共用赋值的效果 | [单式判准](NegativeBudget.lean) · [单字母检验族](OneLetterBasis.lean) | `NegativeBudget.criterion`、`OneLetterBasis.sharp`、`UniversalBoundaries.order_matters` |
 | 新增条件是否改变旧结论，能否扩张每个旧模型 | [保守扩张](Conservation.md) | `analyze_iff`、`Obstruction.minimal`、`Examples.boundary` |
@@ -101,9 +107,10 @@ python transversals.py
 python separate.py
 python temporal_check.py
 python rank_check.py
+python -I -B -S s5_check.py
 ```
 
-全库核验覆盖 367 个 Lean 模块、4,682 个命名定理，其中 573 个未报告公理依赖，3,412 个使用 `Classical.choice`。相对上次清单新增 36 个模块、503 项声明，含辅助引理。[133 项 Lean 运行检查](results/runtime.json) 包括新增的 5 项历史框架检查、8 项保守扩张检查与 3 项 S5 度数检查。
+全库核验覆盖 452 个 Lean 模块、5,325 个命名定理，其中 646 个未报告公理依赖，3,942 个使用 `Classical.choice`。本轮增加 85 个模块、643 项声明，含辅助引理。[142 项 Lean 运行检查](results/runtime.json) 包含本轮 9 项历史必然检查。另以 Python 独立枚举 S5 反例的 340 组赋值。
 
 [检查程序](verify.py) 在本地临时目录生成副本，以警告为错误编译，逐条加入 `#print axioms`，检查依赖并更新[统计](results/verification.json)和[逐条清单](results/theorems.csv)。清单包括私有辅助定理，按源码中的命名声明计数。临时目录为 `.build/checked`。启用 Lean 4.8.0 后，可在该目录中用 `LEAN_PATH=.`（PowerShell 为 `$env:LEAN_PATH=(Get-Location).Path`）执行测试文件 `lean TrialExpSpace.lean`、`lean TrialFidelity.lean`、`lean TrialKnowledge.lean`、`lean TrialParser.lean`、`lean TrialPreparation.lean` 或 `lean TrialTableau.lean`。空依赖栏表示 Lean 未列出公理。仅允许 Lean 的 `propext`、`Quot.sound`、`Classical.choice`，不用新增公理或占位证明。若研究构造性，应回到具体声明检查参数中是否已显式假设某项逻辑原则。
 
