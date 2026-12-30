@@ -49,8 +49,13 @@ if __name__=="__main__":
     print(v)
     files=sorted(ROOT.glob('*.lean'))
     with ThreadPoolExecutor(max_workers=3) as ex:
-        rows=sum(ex.map(local,files),[])
+        base=ROOT/'FourValued.lean'
+        first=local(base)
+        rows=sorted(first+sum(ex.map(local,[f for f in files if f!=base]),[]))
     print(run(sys.executable, str(ROOT/'transversals.py')).strip())
+    print(run(sys.executable, str(ROOT/'separate.py')).strip())
+    for script in ('rank_check.py','temporal_check.py'):
+        print(run(sys.executable,'-B',str(ROOT/script)).strip())
     assert rows
     summary={'lean':'4.8.0','modules':len(files),'theorems':len(rows),
              'no_axioms':sum(not x[-1] for x in rows),

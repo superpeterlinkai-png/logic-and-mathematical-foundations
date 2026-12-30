@@ -4,10 +4,16 @@
 
 这里研究形式系统的推理能力、模型构造及其算术条件。每一篇笔记都以定义和假设限定结论的范围。定理名可在同名 Lean 文件和[证明清单](results/theorems.csv)中检索。优先按问题进入，证明依赖与检查方法见文末。
 
+**[开放问题与已有证明](Frontiers.md)** 汇总原始问题、文献版本、本库推导和证明范围。近期重点是 DTDS 可满足性与单主体反例、背景相对理性闭包、带注记半连接和四值语言的最小观察集。
+
 ## 研究目录
 
 | 方向 | 已取得的结果 | 证明与入口 |
 |---|---|---|
+| 时间、行动与义务 | DTDS 解释系统的双指数时间上界与深度二下界，单主体完备性反例 | [上界](Agency.md) · [下界](Recall.md) · [反例](Singleton.md) |
+| 表达所需的最小观察 | 四值部分表上的表达判据，构造公式与无解证书，判断新点上的不确定性 | [证明](Separation.md) · [工具](separate.py) |
+| 规则的例外与分层 | 单见证与双见证的 NL、P 完全性分类，小属性集算法及条件时间下界 | [说明](ContextRank.md) · [证明](ContextRank.lean) |
+| 带注记的关系 | 无序选择的充要条件、有限格的乘法项分类、正存在保护片段的表达判据 | [置换与表达](Symmetry.md) · [多项式与保护](Polynomial.md) |
 | 模态逻辑 | 可行见证升级为可保证结果的条件。给出赋值受限时的对应定理、四点反模型和表格判定器 | [说明](Modal.md) · [Modal.lean](Modal.lean) |
 | 四值逻辑 | 有限原子消去保留对剩余语言的全部后承。判定失败时输出反赋值 | [说明](FourValued.md) · [FourValued.lean](FourValued.lean) |
 | 非单调推理 | 有限 ObjectRank 轮数的紧界。严格比例语义下谨慎单调性失效的基数谱 | [说明](Defaults.md) · [Defaults.lean](Defaults.lean) |
@@ -38,8 +44,8 @@ $$
 | 来源 | 进展与边界 |
 |---|---|
 | [Le Houérou、Levy Patey、Yokoyama，修订本问题 1.1](https://arxiv.org/pdf/2404.18974v3#page=2) | 需区分原基底上的受限保守性和加强基底后的结果。这里的受限染色定理没有解决一般的保守性问题。[版本与证明范围](Ramsey.md) |
-| [Rong 与 Ding，§4.4](https://arxiv.org/pdf/2510.22175v3#page=19) | 离散时间 DTDS 的空间上界与作者预计的时间复杂度仍有距离。当前的模态判定器只处理给定的单时刻有限表。[语义](Modal.md) |
-| [Carr 等，§7](https://arxiv.org/pdf/2504.16938v1#page=15) | 显式布尔表、逐项访问、确定性单位代价模型下的紧确时间界有纸面证明，轮数与下界归约有机检。压缩表示的代价要另行分析。[证明](Defaults.md) |
+| [Rong 与 Ding，§4.4](https://arxiv.org/pdf/2510.22175v3#page=19) | 原文给出空间上界。本库完成[时间上界](Agency.md)和[匹配下界](Recall.md)的数学证明稿，另有[单主体不可证性](Singleton.md)的机检。 |
+| [Carr 等，§7](https://arxiv.org/pdf/2504.16938v1#page=15) | 会议稿已有多项式时间上界。区分[显式表](Defaults.md)与[属性及规则输入](ContextRank.md)，给出判定复杂度分类。 |
 
 ## 项目与文献入口
 
@@ -50,13 +56,18 @@ $$
 
 ## 复核
 
-安装 [Lean 4.8.0](lean-toolchain) 和 Python 3.10 或更新版本。所有模块可独立编译，无需 mathlib 或网络下载数据。命令在本目录执行。
+安装 [Lean 4.8.0](lean-toolchain) 和 Python 3.10 或更新版本。本库可以独立构建，无需 mathlib 或网络下载数据。Separation 导入同库的 FourValued，核验脚本会先构建它。命令在本目录执行。
 
 ```sh
 python verify.py
 lean -DwarningAsError=true Growth.lean
 python transversals.py
+python separate.py
+python temporal_check.py
+python rank_check.py
 ```
+
+本次全库核验涉及 17 个 Lean 模块、426 个命名定理，其中 141 个未报告公理依赖，177 个使用 Classical.choice。数量包括辅助引理，不能当作独立研究成果的篇数。
 
 [检查程序](verify.py) 在本地临时目录生成副本，以警告为错误编译，逐条加入 `#print axioms`，检查依赖并更新[统计](results/verification.json)和[逐条清单](results/theorems.csv)。清单包括私有辅助定理，按源码中的命名声明计数。空依赖栏表示 Lean 未列出公理。仅允许 Lean 的 `propext`、`Quot.sound`、`Classical.choice`，不用新增公理或占位证明。若研究构造性，应回到具体声明检查参数中是否已显式假设某项逻辑原则。
 

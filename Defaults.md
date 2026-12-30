@@ -8,6 +8,8 @@
 
 Carr、Leisegang、Meyer、Obiedkov，[Rational Inference in Formal Concept Analysis](https://doi.org/10.1007/978-3-032-03364-2_21)，CONCEPTS 2025，325–341 页。下文按 [arXiv v1](https://arxiv.org/pdf/2504.16938v1) 内页定位。第 4 页列出谨慎单调性和理性单调性。第 7–11 页的定义 5、7、8 及算法 3 给出偏好语义、秩、$\Delta$ 有效性和 ObjectRank。第 14 页定义 10 用所得的秩定义背景相对的理性闭包。第 15 页第 7 节把该闭包的复杂度列为后续研究方向。
 
+**版本补记。** [会议稿第 11–12 页](https://iccl.inf.tu-dresden.de/w/images/f/f0/Rational-inference-in-fca.pdf#page=11)已改用相容性并给出多项式时间上界。两种条件在有空前件时有别。后续的复杂度分类、输入编码及约化见 [ContextRank](ContextRank.md)。
+
 本文固定前件、后件和单个查询的外延均逐项给出。显式输入的结果如下。时间分析采用确定性的单位代价 RAM，每次探查一个布尔值，下标与计数器各占一个字。算法没有预建索引，计时包含初始化。
 
 | 问题 | 结论 | 验证范围 |
