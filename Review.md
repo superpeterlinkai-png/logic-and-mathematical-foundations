@@ -18,7 +18,7 @@
 | 固定满二叉树上给节点标记，所有根路径须满足输入 | 公式内部一次达到双指数时间困难度。零处归约到单个无限字。外部根量化不计入语法树 |
 | 解释系统可满足性的双指数时间困难度 | 最少两处、至多三处。按 [Two](Two.md) 的证明，两处可达当且仅当 EXPSPACE 与 2-EXPTIME 相等。未假定两类严格分离 |
 | 至多两处，位置任意 | [EXPSPACE 完全](ExpSpace.md)。[同一台单带归约机](ExpSpace.lean) 输出只有三个不嵌套 $G$ 的单字母安全式。[逐步带格界](Cell.md) 对非法输入也成立 |
-| 一处或零处 | PSPACE 完全，见 [OneScope](OneScope.lean) 与 [单字母先例](TwoColumn.md) |
+| 一处或零处 | PSPACE 完全，结合 [OneScope 的语义消去](OneScope.lean) 与[已有的单字母 LTL 结果](TwoColumn.md) 得出 |
 
 正负极性可以比个数更精细地标出边界。若只要求所有严格嵌套的历史算子相对整式同极性，外层次数和极性不限，`Layers.finite_certificate_signed` 仍给出相同类型界与离开后固定的模型。两处困难实例属于这个片段。`Sharp.mixed` 说明能强制持续分叉的任何可满足公式都必须有两种内层极性。
 
@@ -57,4 +57,4 @@
 
 ## 5　复核顺序
 
-先查[总定理与归约定义](DTDSComplete.lean)、[全关系语义](RetainSemantics.lean)、[两处空间](SearchResult.lean)及[最小次数](SampleThreshold.lean)。从 [导入表](results/imports.json) 追溯依赖，用 `python verify.py` 重编译并核对 [公理依赖](results/theorems.csv) 和 [运行结果](results/runtime.json)。[先例](Priority.md) 区分已发表的方法与本库希望进一步核验的命题。
+先查[总定理与归约定义](DTDSComplete.lean)、[全关系语义](RetainSemantics.lean)、[两处空间总定理](ExpSpace.lean)及[最小次数](SampleThreshold.lean)。从 [导入表](results/imports.json) 追溯依赖，用 `python verify.py` 重编译并核对 [公理依赖](results/theorems.csv) 和 [运行结果](results/runtime.json)。[先例](Priority.md) 区分已发表的方法与本库希望进一步核验的命题。
