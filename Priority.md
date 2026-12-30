@@ -22,7 +22,7 @@
 
 原文 [§4.4 末页](https://arxiv.org/pdf/2510.22175v3#page=19) 证明 2-EXPSPACE 上界，提出 2-EXPTIME 完全性的预期。[Boudou 与 Lorini 2018，定理 9.5](https://www.ifaamas.org/Proceedings/aamas2018/pdfs/p381.pdf#page=8) 已在另一种分支时间设定得到双指数时间结果。需逐一比较是否要求所有分支成为历史、全体行动能否直接进入公式、是否有义务算子。本库处理解释系统及其 D0–D8。原文关于完整离散分支时间模型的其他问题仍独立存在。
 
-行动复制、可接受路径和回填在原文第 3 节已有。本库要额外说明，按实际时刻压缩后，每个目标行可以在**指定的那个**时刻选择代表。某两个时刻压成同一张表，不保证任意代表都在同一时刻。这是相邻时刻之间同时保留最大相容边的证明要点。再用整表删除代替枚举候选边集，才得到时间分析。`Tableau.decideDTDS_iff`、`initial_iff`、`Bound.double` 已核查。[Pipeline](Pipeline.lean) 已把计数接到实际位串。完整复杂度类的机检尚缺整机模拟、交替空间刻画和从具体带机到局部条件的通用编译，见[反审记录](Review.md)。
+行动复制、可接受路径和回填在原文第 3 节已有。本库要额外说明，按实际时刻压缩后，每个目标行可以在**指定的那个**时刻选择代表。某两个时刻压成同一张表，不保证任意代表都在同一时刻。这是相邻时刻之间同时保留最大相容边的证明要点。再用整表删除代替枚举候选边集，才得到时间分析。`Tableau.decideDTDS_iff`、`initial_iff`、`Bound.double` 已核查。[Pipeline](Pipeline.lean) 已把计数接到实际位串。[有限生成器](Alternation.md) 与 [五式编译](Tape.md) 已从双指数时限的单带机接入归约。多带机上界的条件及 [不可实现的旧预算](MachinePrefix.lean) 见[反审记录](Review.md)。
 
 [Halpern 与 Vardi 1989，第 226–228 页](https://www.cs.rice.edu/~vardi/papers/stoc86rj.pdf#page=33) 的交替机编码已有两层知识算子。[Halpern、van der Meyden 与 Vardi，表 1](https://arxiv.org/pdf/cs/0208033#page=7) 给出相关复杂度分类。[De Giacomo 与 Vardi 2015，定理 6](https://www.cs.rice.edu/~vardi/papers/ijcai15b.pdf#page=5) 是有限迹综合困难性的外援。[2024 年的先手约定](https://ijcai.org/proceedings/2024/0358.pdf#page=2) 明确了两种策略可读取的前缀。开集游戏确定性、有限分支树上有界等待的论证已有一般理论，见 [Determinacy](Determinacy.md)。这些结果不能列作原创。
 
@@ -48,7 +48,7 @@
 
 **表法。** [McCabe-Dansted 2011，定义 3.12、引理 3.13、3.16–17、3.19](https://www.researchgate.net/publication/220369375_A_rooted_tableau_for_BCTL) 已经有目标行需要前驱、补入见证、满足直到和双指数分析。[McCabe-Dansted、Dixon、French 与 Reynolds 2019，定义 44–46 和 §4.1](https://livrepository.liverpool.ac.uk/3033512/1/elsart3.pdf#page=24) 直接以每个目标 hue 都有相容源 hue 定义相邻 colour，按后继和最终性要求整组删除。这里的待评估贡献限于 DTDS 的对应形式。前驱还必须落在指定源点的联合行动块内，局部表要保留 D2 的独立组合、D3 的关系交和 D5–D8 的义务约束。另有非局部分支时间 [TIME 2014](https://doi.org/10.1109/TIME.2014.25) 和 [TABLEAUX 2015](https://doi.org/10.1007/978-3-319-24312-2_3) 的相邻结果，后两项按摘要列作线索。另核 [McCabe-Dansted 与 Reynolds 2017，定义 1–6 和 §3.1](https://www.sciencedirect.com/science/article/pii/S1570868316301252)。该文已给一般 NL-BCTL* 的双指数时间算法，对一般非局部路径语言的上界不作首创判断。DTDS 的算法须另外处理行动、义务和联合行动约束。
 
-**严格受限下界。** [Demri 与 Schnoebelen，命题 3.3、3.4](https://www.lsv.fr/Publis/PAPERS/PDF/DS-ICOMP2001.pdf#page=9) 的单字母时间分块、[Rybakov 与 Shkatov，定理 3.5、3.6](https://arxiv.org/pdf/1810.09142#page=10) 的单变量 CTL* 结果以及上文的双层知识下界，排除了把这些要素逐个认作原创的理由。本轮应送审的更窄命题是[九次出现的定长清单](Review.md)。固定一个字母、历史模态深度二，根仅一层全称，所有八个内部检查的极性与时间偏移都固定。对具体输出还能在固定满二叉树上实现。`Nine.boundary` 证明同一语法限制尚不能把任意解释系统模型改成全路径树。当前查到的文献未给出这组条件同时成立的相同结论。仍需查把时态综合、树标记和分支时间逻辑互译的其他表达方式。
+**严格受限下界。** [Demri 与 Schnoebelen，命题 3.3、3.4](https://www.lsv.fr/Publis/PAPERS/PDF/DS-ICOMP2001.pdf#page=9) 的单字母时间分块、[Rybakov 与 Shkatov，定理 3.5、3.6](https://arxiv.org/pdf/1810.09142#page=10) 的单变量 CTL* 结果以及上文的双层知识下界，排除了把这些要素逐个认作原创的理由。[三处下界与精确分叉次数](Sharp.md) 把内部参数限制为 p 与 X¹²p，固定满二叉树的外部根全称下只保留一处。两处历史算子已有 [单字母、三个不嵌套 G 的安全性归约](TwoColumn.md)。[Demri 与 Wałęga §2](https://arxiv.org/pdf/2408.08557#page=3) 对静态 PTL×S5 的 EXPSPACE 结果是直接先例。应优先审查具体次数及联合语法限制、严格嵌套处同极性时的模型化简，以及主类逐时细分的[空间证明](Two.md)。本轮检索没有核实同范围的首证，不能据此宣告优先权。
 
 **归约勘误。** [Artale 等 2025 年 3 月 v2](https://arxiv.org/pdf/2211.14913v2#page=16) 自行更正了 2023 年论文中涉及长度的论证。本轮在替代公式中找到的是另一个问题。按勘误定义 11 的行号和模计数器理解定义 12 的换列位置，目标条件检查未行动一方的位。[两行反例](TurnOrder.md) 对应第 18–19 页。没有向作者发送报告。此处没有将文献中的一般复杂度定理判为错误。[挑战位证明](Challenge.md) 另从交替空间出发。文献页码、策略量词、空词、强下一步和策略何时读到挑战位必须一起核对。
 

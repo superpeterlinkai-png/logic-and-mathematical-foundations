@@ -1,5 +1,39 @@
 {
   "Agency": [],
+  "Alternation": [
+    "RowTree"
+  ],
+  "AlternationAddress": [
+    "AlternationFixed"
+  ],
+  "AlternationArithmetic": [
+    "AlternationResult"
+  ],
+  "AlternationBits": [
+    "Alternation",
+    "Tape"
+  ],
+  "AlternationCheck": [
+    "AlternationCounter",
+    "BitSyntax"
+  ],
+  "AlternationCounter": [
+    "AlternationBits"
+  ],
+  "AlternationFixed": [
+    "AlternationArithmetic"
+  ],
+  "AlternationGeneration": [
+    "AlternationAddress"
+  ],
+  "AlternationProgram": [
+    "AlternationCheck",
+    "TapeCost"
+  ],
+  "AlternationResult": [
+    "AlternationProgram",
+    "ThreeResult"
+  ],
   "BinaryTree": [
     "OneLetter"
   ],
@@ -10,6 +44,27 @@
   ],
   "Blocks": [
     "TraceGame"
+  ],
+  "Breakpoint": [
+    "Tableau"
+  ],
+  "BreakpointClock": [
+    "Breakpoint",
+    "TwoTypes"
+  ],
+  "BreakpointExamples": [
+    "BreakpointSpace",
+    "BreakpointClock"
+  ],
+  "BreakpointLasso": [
+    "Breakpoint"
+  ],
+  "BreakpointSearch": [
+    "BreakpointLasso",
+    "BitSyntax"
+  ],
+  "BreakpointSpace": [
+    "BreakpointSearch"
   ],
   "Canonical": [
     "Repair",
@@ -96,6 +151,55 @@
   "LocalCost": [
     "Tableau"
   ],
+  "Machine": [
+    "Tableau"
+  ],
+  "MachineCmd": [
+    "Machine"
+  ],
+  "MachineDTDS": [
+    "MachineFinish"
+  ],
+  "MachineEval": [
+    "MachineSize"
+  ],
+  "MachineFetch": [
+    "MachineCmd",
+    "BitSyntax"
+  ],
+  "MachineFinish": [
+    "MachineStable"
+  ],
+  "MachineFlood": [
+    "MachineStable"
+  ],
+  "MachineKeys": [
+    "MachineFetch",
+    "Pipeline"
+  ],
+  "MachineLink": [
+    "MachineDTDS"
+  ],
+  "MachinePrefix": [
+    "MachineDTDS"
+  ],
+  "MachineRows": [
+    "MachineWiring",
+    "MachineStable"
+  ],
+  "MachineSize": [
+    "MachineRows",
+    "MachineDTDS"
+  ],
+  "MachineStable": [
+    "MachineSweep"
+  ],
+  "MachineSweep": [
+    "MachineKeys"
+  ],
+  "MachineWiring": [
+    "MachineSweep"
+  ],
   "Meter": [
     "Tableau"
   ],
@@ -107,6 +211,9 @@
   "OneLetter": [
     "Review"
   ],
+  "OneScope": [
+    "Polarity"
+  ],
   "Parser": [
     "BitSyntax"
   ],
@@ -114,6 +221,9 @@
     "RowTree",
     "OneLetter",
     "Parser"
+  ],
+  "Polarity": [
+    "ThreeResult"
   ],
   "Polynomial": [],
   "Predecessor": [
@@ -141,8 +251,16 @@
   "Separation": [
     "FourValued"
   ],
+  "Sharp": [
+    "TwoSpine"
+  ],
   "Shift": [
     "Definitions"
+  ],
+  "Signs": [
+    "TwoFinite",
+    "TwoRecords",
+    "ThreeWidth"
   ],
   "Singleton": [],
   "Split": [
@@ -160,6 +278,40 @@
     "Agency",
     "Recall"
   ],
+  "Tape": [
+    "RowTree"
+  ],
+  "TapeCompiler": [
+    "TapeSyntax",
+    "TapeRows"
+  ],
+  "TapeCost": [
+    "TapeCompiler"
+  ],
+  "TapeRows": [
+    "Tape"
+  ],
+  "TapeSyntax": [
+    "Tape"
+  ],
+  "TapeTests": [
+    "TapeCost"
+  ],
+  "Three": [
+    "Nine"
+  ],
+  "ThreeComplete": [
+    "ThreeSound"
+  ],
+  "ThreeResult": [
+    "ThreeComplete"
+  ],
+  "ThreeSound": [
+    "Three"
+  ],
+  "ThreeWidth": [
+    "Sharp"
+  ],
   "TotalCost": [
     "SearchCost",
     "LocalCost"
@@ -173,5 +325,51 @@
   ],
   "TurnOrder": [
     "Integration"
+  ],
+  "TwoColumn": [
+    "TwoRecords"
+  ],
+  "TwoColumnBits": [
+    "TwoColumn",
+    "TapeSyntax"
+  ],
+  "TwoColumnCodec": [
+    "TwoColumnLocal"
+  ],
+  "TwoColumnLocal": [
+    "TwoColumnWire"
+  ],
+  "TwoColumnMachine": [
+    "TwoColumn",
+    "AlternationProgram"
+  ],
+  "TwoColumnResult": [
+    "TwoColumnSize",
+    "TwoColumnMachine",
+    "AlternationArithmetic"
+  ],
+  "TwoColumnSharp": [
+    "TwoColumnResult"
+  ],
+  "TwoColumnSize": [
+    "TwoColumnCodec"
+  ],
+  "TwoColumnWire": [
+    "TwoColumnBits"
+  ],
+  "TwoFinite": [
+    "TwoImage"
+  ],
+  "TwoImage": [
+    "TwoTypes"
+  ],
+  "TwoRecords": [
+    "OneScope"
+  ],
+  "TwoSpine": [
+    "OneScope"
+  ],
+  "TwoTypes": [
+    "TwoSpine"
   ]
 }

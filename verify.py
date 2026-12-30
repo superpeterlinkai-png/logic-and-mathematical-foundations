@@ -60,12 +60,27 @@ def smoke():
             ('Knowledge',['(true, true)','false',
                           '[(false, false, true), (false, true, false), (true, false, false), (true, true, true)]',
                           '(true, false)','[false, false]']),
-            ('Fine',['false','true','false','false','true','false','true','false'])]:
+            ('Fine',['false','true','false','false','true','false','true','false']),
+            ('Breakpoint',['true','false','(true, 65)','(false, 33)']),
+            ('TwoColumn',['[(2226, 2, 1, 2, 8078, true), (7440, 2, 1, 2, 31224, true), (14020, 2, 1, 2, 60860, true)]']),
+            ('Sharp',['(9, 2, 1, 633)','(3, 2, 1, 580)','(1, 1, 1, 564)',
+                      '(2, 1, 1, 10)','(2, 2, 1, 28)','1024']),
+            ('Tape',['[(0, 4343, 4579), (1, 4396, 4641), (8, 4767, 5075), (80, 8583, 9539)]']),
+            ('Machine',['(true, some false, some true, some true, none, none)',
+                        '(true, some true, some false, some true, none, none)',
+                        '(true, some false, some false, some false, none, none)',
+                        '(true, some false, none, none, none, none)',
+                        '(true, some true, none, some false, none, none)',
+                        '(true, some true, none)','(true, some false, none)','(true, some false, none)',
+                        'some (true, 0, none, some true, none)',
+                        'some (true, 4, some true, some true, none)'])]:
         note=(ROOT/(name+'.md')).read_text(encoding='utf8')
         sample=note.split('```lean\n')[-1].split('```')[0]
         if name=='LocalCost':
             sample='\n'.join(re.findall(r'```lean\n(.*?)```',note,re.S))
-        if not sample.startswith('import '+('Examples' if name=='Coverage' else name)+'\n'): raise ValueError(name)
+        imports={'Coverage':'Examples','Machine':'MachineEval','Tape':'TapeTests',
+                 'Breakpoint':'BreakpointExamples','TwoColumn':'TwoColumnSharp'}
+        if not sample.startswith('import '+imports.get(name,name)+'\n'): raise ValueError(name)
         if name=='Tableau':
             sample+='\n#eval run (holders ()) p\n'
             expected.append('true')

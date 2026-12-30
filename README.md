@@ -4,7 +4,7 @@
 
 这里研究形式系统的推理能力、模型构造及其算术条件。每一篇笔记都以定义和假设限定结论的范围。定理名可在同名 Lean 文件和[证明清单](results/theorems.csv)中检索。优先按问题进入，证明依赖与检查方法见文末。
 
-**[DTDS 的新下界、计费判定与反例](Review.md)** 依次列出单一命题字母、九次历史必然、固定满二叉树的证明及适用范围。**[从两套前提生成区分公式](Knowledge.md)** 提供可运行的例子。**[公共列和零列关系的分类](Keyed.md)** 区分三种输入范围。
+**[DTDS 的新下界、计费判定与反例](Review.md)** 汇总[单字母三处历史必然及其精确分叉下界](Sharp.md)、[两处的空间复杂度](Two.md)和[长编号反例](Machine.md)。**[从两套前提生成区分公式](Knowledge.md)** 提供可运行的例子。**[公共列和零列关系的分类](Keyed.md)** 区分三种输入范围。
 
 **[三项研究的既有结果与原创性判断](Priority.md)** 汇总直接先例、核对范围和优先送审的命题。[问题原貌和其他进展](Frontiers.md) 保留原文版本及各方向的边界。
 
@@ -13,7 +13,9 @@
 | 要检验的判断 | 从这里开始 | 对应声明 |
 |---|---|---|
 | 输入位串表示可满足公式，或须以坏输入、不可满足分别处理 | [解析](Parser.md) · [搜索与计数](Preparation.md) · [局部费用](LocalCost.md) | `Pipeline.specification`、`Parser.parse_iff` |
-| 交替机接受可否改写为受限语言的不可满足 | [有限树](RowTree.md) · [行博弈](Challenge.md) · [单字母](OneLetter.md) · [固定树](BinaryTree.md) | `Nine.resources`、`Nine.machine`、`Nine.boundary` |
+| 双指数时限的机器如何产生单字母公式 | [确定时间与交替](Alternation.md) · [五式](Tape.md) · [三处](Sharp.md) | `Alternation.finite_lower`、`Three.reduction` |
+| 持续细分与复杂度分别需要几次历史检验 | [最少次数](Sharp.md) · [两处](Two.md) · [按列](TwoColumn.md) · [公平性](Breakpoint.md) | `Sharp.minimum`、`Sharp.mixed`、`TwoColumn.sharp`、`Layers.finite_certificate_signed` |
+| 按实际指令计费的范围和反例 | [多带机](Machine.md) · [反例](MachinePrefix.lean) | `Machine.Link.sufficient`、`Machine.Prefix.impossible` |
 | 从前提检验局部后承，选出区分两套前提的观察 | [局部后承](Consequence.md) · [观察表](Knowledge.md) | `Consequence.strong_original`、`Knowledge.synthesis`、`Knowledge.minimal` |
 | 单主体公式在原系统可证，或须额外认同个人与联合行动 | [反例](Singleton.md) · [独立完备性](Repair.md) · [可执行判定](Fine.md) | `Fine.fast`、`Repair.elimination`、`Canonical.repaired_complete` |
 | 多个行动、时间和义务条件能否同时成立 | [完整判定与代价](Tableau.md) · [公式的浅层定义与回查](Definitions.md) | `Tableau.decideDTDS_iff`、`Definitions.conservative`、`Definitions.locate` |
@@ -24,7 +26,7 @@
 | 检查原始输入和检查中间结果分别能表达什么 | [非零象限分类](Support.md) · [有限链](Chains.md) | `Support.classification`、`Chains.raw_iff`、`Chains.one_extra_suffices` |
 | 汇总后的等级是否有共同实现见证 | [时间覆盖、删表与公平历史](Coverage.md) | `Levels.attainment_iff`、`Grade.synthesis`、`Examples.contrast` |
 
-判定的正确性与复杂度类结论分别呈现。全 DTDS 的位串判定与抽象计数界、行博弈到单字母的归约已有机器证明。2-EXPTIME 完全性的论证还用到了交替空间定理、具体带机的局部编码和到通常机器时间的模拟。有限判定器即使在小输入上也可能很慢，可先用笔记中的小例核查。
+判定的正确性与复杂度类结论分别呈现。全 DTDS 的位串判定、抽象计数界、确定时间到本题所需交替空间模拟和五式生成均有机器证明。2-EXPTIME 完全性的论证仍含标准机器的时间换算。整机的两个未实现程序列在 [Machine](Machine.md)。有限判定器即使在小输入上也可能很慢，可先用笔记中的小例核查。
 
 ## 研究目录
 
@@ -87,7 +89,7 @@ python temporal_check.py
 python rank_check.py
 ```
 
-本次全库核验涉及 61 个 Lean 模块、1,838 个命名定理，其中 310 个未报告公理依赖，1,197 个使用 Classical.choice。相对前次 41 个模块、1,202 项的清单，新增 20 个模块、636 项声明。另有 [45 项 Lean 运行检查](results/runtime.json)，含绕过捷径的完整删表样例。数量包括辅助引理，不能当作独立研究成果的篇数。
+本次全库核验涉及 121 个 Lean 模块、2,445 个命名定理，其中 362 个未报告公理依赖，1,672 个使用 Classical.choice。相对前次 61 个模块、1,838 项的清单，新增 60 个模块、607 项声明。另有 [67 项 Lean 运行检查](results/runtime.json)，含实际栈机、固定图搜索、单字母输出和完整删表样例。数量包括辅助引理，不能当作独立研究成果的篇数。
 
 [检查程序](verify.py) 在本地临时目录生成副本，以警告为错误编译，逐条加入 `#print axioms`，检查依赖并更新[统计](results/verification.json)和[逐条清单](results/theorems.csv)。清单包括私有辅助定理，按源码中的命名声明计数。临时目录为 `.build/checked`。启用 Lean 4.8.0 后，可在该目录中用 `LEAN_PATH=.`（PowerShell 为 `$env:LEAN_PATH=(Get-Location).Path`）执行测试文件 `lean TrialKnowledge.lean`、`lean TrialParser.lean`、`lean TrialPreparation.lean` 或 `lean TrialTableau.lean`。空依赖栏表示 Lean 未列出公理。仅允许 Lean 的 `propext`、`Quot.sound`、`Classical.choice`，不用新增公理或占位证明。若研究构造性，应回到具体声明检查参数中是否已显式假设某项逻辑原则。
 
