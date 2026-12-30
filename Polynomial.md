@@ -77,4 +77,4 @@ $$\min(a,b)=\max(a\odot b,\ 1\odot\delta(a)\odot\delta(b)).$$
 
 ## 五　研究位置
 
-经典工作的范围见 Leinders、Tyszkiewicz 与 Van den Bussche 的[半连接代数与保护片段](https://arxiv.org/pdf/cs/0407007)。保护存在量词用半环逐项求值的先例见 [Dannert 与 Grädel，定义 4.2 及第 13 页](https://www.logic.rwth-aachen.de/pub/DannertGraedel.pdf#page=12)。正关系代数经多项式求值的先例见 [Green、Karvounarakis 与 Tannen，定理 4.3](https://web.cs.ucdavis.edu/~green/courses/ecs289f-w10/pods07.pdf#page=4)。本证明只把问题解决到上述两种正语言。若加入差、否定、注记阈值或改变求和方式，单元素域上未必产生多项式。新的表达能力需要另证。Lean 证明的范围是多项式分解、半环限制及逐行唯一性。语法翻译与其语义保持为本节的数学证明。未认定研究优先权。
+经典工作的范围见 Leinders、Tyszkiewicz 与 Van den Bussche 的[半连接代数与保护片段](https://arxiv.org/pdf/cs/0407007)。保护存在量词用半环逐项求值的先例见 [Dannert 与 Grädel，定义 4.2 及第 13 页](https://www.logic.rwth-aachen.de/pub/DannertGraedel.pdf#page=12)。正关系代数经多项式求值的先例见 [Green、Karvounarakis 与 Tannen，定理 4.3](https://web.cs.ucdavis.edu/~green/courses/ecs289f-w10/pods07.pdf#page=4)。本证明只把问题解决到上述两种正语言。若加入差、否定、注记阈值或改变求和方式，单元素域上未必产生多项式。新的表达能力需要另证。本篇的 Lean 证明覆盖多项式分解、半环限制及逐行唯一性。[Guarded](Guarded.md) 另已机检所规定语法的双向翻译与语义保持。[Split](Split.md) 和 [Domain](Domain.md) 讨论去掉正性与扩大数据域。[Support](Support.md) 和 [Chains](Chains.md) 对支撑测试分别给出分类。未认定研究优先权。

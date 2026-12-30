@@ -4,7 +4,21 @@
 
 这里研究形式系统的推理能力、模型构造及其算术条件。每一篇笔记都以定义和假设限定结论的范围。定理名可在同名 Lean 文件和[证明清单](results/theorems.csv)中检索。优先按问题进入，证明依赖与检查方法见文末。
 
-**[开放问题与已有证明](Frontiers.md)** 汇总原始问题、文献版本、本库推导和证明范围。近期重点是 DTDS 可满足性与单主体反例、背景相对理性闭包、带注记半连接和四值语言的最小观察集。
+**[三项研究的既有结果与原创性判断](Priority.md)** 汇总直接先例、核对范围和优先送审的命题。[问题原貌和其他进展](Frontiers.md) 保留原文版本及各方向的边界。
+
+## 当前结果的使用入口
+
+| 要检验的判断 | 从这里开始 | 对应声明 |
+|---|---|---|
+| 单主体公式在原系统可证，或须额外认同个人与联合行动 | [反例](Singleton.md) · [独立完备性](Repair.md) · [可执行判定](Fine.md) | `Fine.fast`、`Repair.elimination`、`Canonical.repaired_complete` |
+| 多个行动、时间和义务条件能否同时成立 | [完整判定与代价](Tableau.md) · [公式的浅层定义与回查](Definitions.md) | `Tableau.decideDTDS_iff`、`Definitions.conservative`、`Definitions.locate` |
+| 模态与下一步能否换序，换序缺少哪个条件 | [路径包含与反赋值](Shift.md) · [历史细分的必要性](Flatten.md) | `Shift.transfer_iff`、`Shift.neither`、`Flatten.Boundary.memory_iff_test` |
+| 对所有环境回应是否都有办法让某个有限前缀成功 | [确定性和时限](Determinacy.md) · [综合归约与证明系统](Synthesis.md) | `TraceGame.uniform_horizon`、`Integration.synth_correct`、`Integration.check_agrees` |
+| 注记半连接是否能统一表达，增加空数据是否影响输出 | [查询翻译](Guarded.md) · [全部多项式解](Split.md) · [单点测试](Domain.md) | `Guarded.equiexpressive_iff`、`Split.classify_all`、`DomainChange.one_test` |
+| 检查原始输入和检查中间结果分别能表达什么 | [非零象限分类](Support.md) · [有限链](Chains.md) | `Support.classification`、`Chains.raw_iff`、`Chains.one_extra_suffices` |
+| 汇总后的等级是否有共同实现见证 | [时间覆盖、删表与公平历史](Coverage.md) | `Levels.attainment_iff`、`Grade.synthesis`、`Examples.contrast` |
+
+判定的正确性与复杂度类结论分别呈现。全 DTDS 的语义判定、候选上界与归约已有机器证明。2-EXPTIME 完全性的论证另用外部困难性定理和逐步时间分析。有限判定器即使在小输入上也可能很慢，可先用笔记中的小例核查。
 
 ## 研究目录
 
@@ -44,7 +58,7 @@ $$
 | 来源 | 进展与边界 |
 |---|---|
 | [Le Houérou、Levy Patey、Yokoyama，修订本问题 1.1](https://arxiv.org/pdf/2404.18974v3#page=2) | 需区分原基底上的受限保守性和加强基底后的结果。这里的受限染色定理没有解决一般的保守性问题。[版本与证明范围](Ramsey.md) |
-| [Rong 与 Ding，§4.4](https://arxiv.org/pdf/2510.22175v3#page=19) | 原文给出空间上界。本库完成[时间上界](Agency.md)和[匹配下界](Recall.md)的数学证明稿，另有[单主体不可证性](Singleton.md)的机检。 |
+| [Rong 与 Ding，§4.4](https://arxiv.org/pdf/2510.22175v3#page=19) | 原文给出空间上界。本库给出[时间上界](Tableau.md)和[匹配下界](Synthesis.md)，另有[单主体修订](Repair.md)及[双主体片段](Fine.md)的机检。 |
 | [Carr 等，§7](https://arxiv.org/pdf/2504.16938v1#page=15) | 会议稿已有多项式时间上界。区分[显式表](Defaults.md)与[属性及规则输入](ContextRank.md)，给出判定复杂度分类。 |
 
 ## 项目与文献入口
@@ -56,7 +70,7 @@ $$
 
 ## 复核
 
-安装 [Lean 4.8.0](lean-toolchain) 和 Python 3.10 或更新版本。本库可以独立构建，无需 mathlib 或网络下载数据。Separation 导入同库的 FourValued，核验脚本会先构建它。命令在本目录执行。
+安装 [Lean 4.8.0](lean-toolchain) 和 Python 3.10 或更新版本。本库可以独立构建，无需 mathlib 或网络下载数据。按[本地导入表](results/imports.json)分层构建。命令在本目录执行。
 
 ```sh
 python verify.py
@@ -67,8 +81,8 @@ python temporal_check.py
 python rank_check.py
 ```
 
-本次全库核验涉及 17 个 Lean 模块、426 个命名定理，其中 141 个未报告公理依赖，177 个使用 Classical.choice。数量包括辅助引理，不能当作独立研究成果的篇数。
+本次全库核验涉及 41 个 Lean 模块、1,202 个命名定理，其中 258 个未报告公理依赖，733 个使用 Classical.choice。相对前次 17 个模块、426 项的清单，新增 24 个模块、776 项声明。另有 [21 项 Lean 运行检查](results/runtime.json)，含绕过捷径的完整删表样例。数量包括辅助引理，不能当作独立研究成果的篇数。
 
-[检查程序](verify.py) 在本地临时目录生成副本，以警告为错误编译，逐条加入 `#print axioms`，检查依赖并更新[统计](results/verification.json)和[逐条清单](results/theorems.csv)。清单包括私有辅助定理，按源码中的命名声明计数。空依赖栏表示 Lean 未列出公理。仅允许 Lean 的 `propext`、`Quot.sound`、`Classical.choice`，不用新增公理或占位证明。若研究构造性，应回到具体声明检查参数中是否已显式假设某项逻辑原则。
+[检查程序](verify.py) 在本地临时目录生成副本，以警告为错误编译，逐条加入 `#print axioms`，检查依赖并更新[统计](results/verification.json)和[逐条清单](results/theorems.csv)。清单包括私有辅助定理，按源码中的命名声明计数。临时目录为 `.build/audit`。启用 Lean 4.8.0 后，可在该目录中用 `LEAN_PATH=.`（PowerShell 为 `$env:LEAN_PATH=(Get-Location).Path`）执行测试文件 `lean TrialFine.lean`、`lean TrialCoverage.lean` 或 `lean TrialTableau.lean`。空依赖栏表示 Lean 未列出公理。仅允许 Lean 的 `propext`、`Quot.sound`、`Classical.choice`，不用新增公理或占位证明。若研究构造性，应回到具体声明检查参数中是否已显式假设某项逻辑原则。
 
 **English.** Independent research notes and machine-checked proofs in logic, arithmetic and combinatorics. Each module states its assumptions. The notes identify the precise restrictions used for partial answers to published questions. Run `python verify.py` for the declaration-level audit.

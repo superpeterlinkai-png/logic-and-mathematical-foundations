@@ -1,7 +1,7 @@
 {
   "lean": "4.8.0",
-  "modules": 17,
-  "theorems": 426,
-  "no_axioms": 141,
-  "choice": 177
+  "modules": 41,
+  "theorems": 1202,
+  "no_axioms": 258,
+  "choice": 733
 }

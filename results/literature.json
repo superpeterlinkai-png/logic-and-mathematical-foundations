@@ -1,0 +1,170 @@
+{
+  "topics": [
+    "discrete-time temporal deontic STIT",
+    "single agent STIT axiomatization coalition",
+    "STIT logics completeness superadditivity joint action",
+    "temporal STIT logic satisfiability complexity",
+    "synchronous perfect recall temporal epistemic satisfiability",
+    "knowledge nesting depth synchronous perfect recall",
+    "semijoin functions annotated relations",
+    "semijoin algebra guarded fragment",
+    "semiring provenance guarded logics support",
+    "polynomial functions distributive lattice semirings meet",
+    "natural order idempotent semiring polynomial function",
+    "semiring database relational algebra support monus"
+  ],
+  "queries": [
+    {
+      "key": "cites:2510.22175",
+      "url": "https://api.openalex.org/works?filter=cites%3AW7101769327&per_page=100&select=id%2Ctitle%2Cpublication_year%2Cdoi",
+      "returned": 0
+    },
+    {
+      "key": "cites:2603.00448",
+      "url": "https://api.openalex.org/works?filter=cites%3AW7133354823&per_page=100&select=id%2Ctitle%2Cpublication_year%2Cdoi",
+      "returned": 0
+    },
+    {
+      "key": "cites:2501.16543",
+      "url": "https://api.openalex.org/works?filter=cites%3AW4416146057&per_page=100&select=id%2Ctitle%2Cpublication_year%2Cdoi",
+      "returned": 8
+    },
+    {
+      "key": "cites:cs/0407007",
+      "url": "https://api.openalex.org/works?filter=cites%3AW2012078943&per_page=100&select=id%2Ctitle%2Cpublication_year%2Cdoi",
+      "returned": 33
+    },
+    {
+      "key": "cites:cs/0208033",
+      "url": "https://api.openalex.org/works?filter=cites%3AW1645519945&per_page=100&select=id%2Ctitle%2Cpublication_year%2Cdoi",
+      "returned": 100
+    },
+    {
+      "key": "cites:1907.03265",
+      "url": "https://api.openalex.org/works?filter=cites%3AW2953743309&per_page=100&select=id%2Ctitle%2Cpublication_year%2Cdoi",
+      "returned": 9
+    },
+    {
+      "key": "oa0",
+      "url": "https://api.openalex.org/works?search=discrete-time+temporal+deontic+STIT&per_page=25&select=id%2Ctitle%2Cpublication_year%2Cdoi",
+      "returned": 25
+    },
+    {
+      "key": "cr0",
+      "url": "https://api.crossref.org/works?query.title=discrete-time+temporal+deontic+STIT&rows=25&select=title%2CDOI%2CURL%2Cpublished",
+      "returned": 25
+    },
+    {
+      "key": "oa1",
+      "url": "https://api.openalex.org/works?search=single+agent+STIT+axiomatization+coalition&per_page=25&select=id%2Ctitle%2Cpublication_year%2Cdoi",
+      "returned": 25
+    },
+    {
+      "key": "cr1",
+      "url": "https://api.crossref.org/works?query.title=single+agent+STIT+axiomatization+coalition&rows=25&select=title%2CDOI%2CURL%2Cpublished",
+      "returned": 25
+    },
+    {
+      "key": "oa2",
+      "url": "https://api.openalex.org/works?search=STIT+logics+completeness+superadditivity+joint+action&per_page=25&select=id%2Ctitle%2Cpublication_year%2Cdoi",
+      "returned": 25
+    },
+    {
+      "key": "cr2",
+      "url": "https://api.crossref.org/works?query.title=STIT+logics+completeness+superadditivity+joint+action&rows=25&select=title%2CDOI%2CURL%2Cpublished",
+      "returned": 25
+    },
+    {
+      "key": "oa3",
+      "url": "https://api.openalex.org/works?search=temporal+STIT+logic+satisfiability+complexity&per_page=25&select=id%2Ctitle%2Cpublication_year%2Cdoi",
+      "returned": 25
+    },
+    {
+      "key": "cr3",
+      "url": "https://api.crossref.org/works?query.title=temporal+STIT+logic+satisfiability+complexity&rows=25&select=title%2CDOI%2CURL%2Cpublished",
+      "returned": 25
+    },
+    {
+      "key": "oa4",
+      "url": "https://api.openalex.org/works?search=synchronous+perfect+recall+temporal+epistemic+satisfiability&per_page=25&select=id%2Ctitle%2Cpublication_year%2Cdoi",
+      "returned": 25
+    },
+    {
+      "key": "cr4",
+      "url": "https://api.crossref.org/works?query.title=synchronous+perfect+recall+temporal+epistemic+satisfiability&rows=25&select=title%2CDOI%2CURL%2Cpublished",
+      "returned": 25
+    },
+    {
+      "key": "oa5",
+      "url": "https://api.openalex.org/works?search=knowledge+nesting+depth+synchronous+perfect+recall&per_page=25&select=id%2Ctitle%2Cpublication_year%2Cdoi",
+      "returned": 25
+    },
+    {
+      "key": "cr5",
+      "url": "https://api.crossref.org/works?query.title=knowledge+nesting+depth+synchronous+perfect+recall&rows=25&select=title%2CDOI%2CURL%2Cpublished",
+      "returned": 25
+    },
+    {
+      "key": "oa6",
+      "url": "https://api.openalex.org/works?search=semijoin+functions+annotated+relations&per_page=25&select=id%2Ctitle%2Cpublication_year%2Cdoi",
+      "returned": 25
+    },
+    {
+      "key": "cr6",
+      "url": "https://api.crossref.org/works?query.title=semijoin+functions+annotated+relations&rows=25&select=title%2CDOI%2CURL%2Cpublished",
+      "returned": 25
+    },
+    {
+      "key": "oa7",
+      "url": "https://api.openalex.org/works?search=semijoin+algebra+guarded+fragment&per_page=25&select=id%2Ctitle%2Cpublication_year%2Cdoi",
+      "returned": 25
+    },
+    {
+      "key": "cr7",
+      "url": "https://api.crossref.org/works?query.title=semijoin+algebra+guarded+fragment&rows=25&select=title%2CDOI%2CURL%2Cpublished",
+      "returned": 25
+    },
+    {
+      "key": "oa8",
+      "url": "https://api.openalex.org/works?search=semiring+provenance+guarded+logics+support&per_page=25&select=id%2Ctitle%2Cpublication_year%2Cdoi",
+      "returned": 25
+    },
+    {
+      "key": "cr8",
+      "url": "https://api.crossref.org/works?query.title=semiring+provenance+guarded+logics+support&rows=25&select=title%2CDOI%2CURL%2Cpublished",
+      "returned": 25
+    },
+    {
+      "key": "oa9",
+      "url": "https://api.openalex.org/works?search=polynomial+functions+distributive+lattice+semirings+meet&per_page=25&select=id%2Ctitle%2Cpublication_year%2Cdoi",
+      "returned": 25
+    },
+    {
+      "key": "cr9",
+      "url": "https://api.crossref.org/works?query.title=polynomial+functions+distributive+lattice+semirings+meet&rows=25&select=title%2CDOI%2CURL%2Cpublished",
+      "returned": 25
+    },
+    {
+      "key": "oa10",
+      "url": "https://api.openalex.org/works?search=natural+order+idempotent+semiring+polynomial+function&per_page=25&select=id%2Ctitle%2Cpublication_year%2Cdoi",
+      "returned": 25
+    },
+    {
+      "key": "cr10",
+      "url": "https://api.crossref.org/works?query.title=natural+order+idempotent+semiring+polynomial+function&rows=25&select=title%2CDOI%2CURL%2Cpublished",
+      "returned": 25
+    },
+    {
+      "key": "oa11",
+      "url": "https://api.openalex.org/works?search=semiring+database+relational+algebra+support+monus&per_page=25&select=id%2Ctitle%2Cpublication_year%2Cdoi",
+      "returned": 25
+    },
+    {
+      "key": "cr11",
+      "url": "https://api.crossref.org/works?query.title=semiring+database+relational+algebra+support+monus&rows=25&select=title%2CDOI%2CURL%2Cpublished",
+      "returned": 25
+    }
+  ],
+  "returns": 750,
+  "distinct_normalized_titles": 586
+}

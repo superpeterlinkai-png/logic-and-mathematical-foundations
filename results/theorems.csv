@@ -41,10 +41,107 @@ Agency.lean,680,Foundations.Agency.Coding.Sheet.independent_copies,
 Agency.lean,698,Foundations.Agency.Coding.Sheet.joint_forth,Quot.sound
 Agency.lean,704,Foundations.Agency.Coding.Sheet.joint_back,
 Agency.lean,713,Foundations.Agency.Coding.singleton_obstruction,Quot.sound
+Blocks.lean,20,Foundations.Blocks.imp,"propext, Classical.choice, Quot.sound"
+Blocks.lean,23,Foundations.Blocks.top,"propext, Classical.choice, Quot.sound"
+Blocks.lean,25,Foundations.Blocks.eventually,"Quot.sound, propext"
+Blocks.lean,28,Foundations.Blocks.glob,"Quot.sound, propext, Classical.choice"
+Blocks.lean,31,Foundations.Blocks.advance,"propext, Classical.choice, Quot.sound"
+Blocks.lean,36,Foundations.Blocks.finiteAnd,"propext, Classical.choice, Quot.sound"
+Blocks.lean,52,Foundations.Blocks.step,
+Blocks.lean,54,Foundations.Blocks.strict,"propext, Classical.choice, Quot.sound"
+Blocks.lean,56,Foundations.Blocks.leStart,"propext, Classical.choice, Quot.sound"
+Blocks.lean,64,Foundations.Blocks.schedule,"propext, Classical.choice, Quot.sound"
+Blocks.lean,102,Foundations.Blocks.atAtom,
+Blocks.lean,103,Foundations.Blocks.atConj,
+Blocks.lean,104,Foundations.Blocks.atNeg,
+Blocks.lean,105,Foundations.Blocks.clock,"propext, Classical.choice, Quot.sound"
+Blocks.lean,122,Foundations.Blocks.noStop,"propext, Classical.choice, Quot.sound"
+Blocks.lean,129,Foundations.Blocks.atStop,
+Blocks.lean,133,Foundations.Blocks.trace,"propext, Classical.choice, Quot.sound"
+Blocks.lean,188,Foundations.Blocks.binary_iff,"propext, Classical.choice, Quot.sound"
+Blocks.lean,197,Foundations.Blocks.either_iff,"Classical.choice, propext, Quot.sound"
+Blocks.lean,212,Foundations.Blocks.first_iff,"propext, Quot.sound, Classical.choice"
+Blocks.lean,232,Foundations.Blocks.encode_iff,"propext, Quot.sound, Classical.choice"
+Canonical.lean,19,Foundations.Canonical.eq_box,"propext, Classical.choice, Quot.sound"
+Canonical.lean,20,Foundations.Canonical.eq_one,"propext, Classical.choice, Quot.sound"
+Canonical.lean,21,Foundations.Canonical.eq_joint,"propext, Classical.choice, Quot.sound"
+Canonical.lean,23,Foundations.Canonical.d1,"propext, Classical.choice, Quot.sound"
+Canonical.lean,26,Foundations.Canonical.d3sub,"propext, Classical.choice, Quot.sound"
+Canonical.lean,29,Foundations.Canonical.d5,"propext, Classical.choice, Quot.sound"
+Canonical.lean,32,Foundations.Canonical.d6,"propext, Classical.choice, Quot.sound"
+Canonical.lean,39,Foundations.Canonical.d7,"propext, Classical.choice, Quot.sound"
+Canonical.lean,42,Foundations.Canonical.d8,"propext, Classical.choice, Quot.sound"
+Canonical.lean,55,Foundations.Canonical.in_join,propext
+Canonical.lean,67,Foundations.Canonical.agree_refl,
+Canonical.lean,69,Foundations.Canonical.agree_symm,
+Canonical.lean,72,Foundations.Canonical.agree_trans,
+Canonical.lean,79,Foundations.Canonical.describe,"propext, Classical.choice, Quot.sound"
+Canonical.lean,107,Foundations.Canonical.finite_union,"propext, Classical.choice, Quot.sound"
+Canonical.lean,142,Foundations.Canonical.definable,"propext, Classical.choice, Quot.sound"
+Canonical.lean,163,Foundations.Canonical.lift,"propext, Classical.choice, Quot.sound"
+Canonical.lean,167,Foundations.Canonical.next_edge,"propext, Classical.choice, Quot.sound"
+Canonical.lean,188,Foundations.Canonical.edge_transfer,"propext, Classical.choice, Quot.sound"
+Canonical.lean,213,Foundations.Canonical.bad_definable,"propext, Classical.choice, Quot.sound"
+Canonical.lean,228,Foundations.Canonical.progress_until,"propext, Classical.choice, Quot.sound"
+Canonical.lean,245,Foundations.Canonical.progress,"propext, Classical.choice, Quot.sound"
+Canonical.lean,257,Foundations.Canonical.job_cover,"propext, Quot.sound"
+Canonical.lean,283,Foundations.Canonical.same_eqv,"propext, Classical.choice, Quot.sound"
+Canonical.lean,290,Foundations.Canonical.rel_eqv,"propext, Classical.choice, Quot.sound"
+Canonical.lean,297,Foundations.Canonical.serial_ought,"propext, Classical.choice, Quot.sound"
+Canonical.lean,322,Foundations.Canonical.contained,"propext, Classical.choice, Quot.sound"
+Canonical.lean,329,Foundations.Canonical.modal_truth,"propext, Classical.choice, Quot.sound"
+Canonical.lean,336,Foundations.Canonical.x_truth,"propext, Classical.choice, Quot.sound"
+Canonical.lean,339,Foundations.Canonical.u_truth,"propext, Classical.choice, Quot.sound"
+Canonical.lean,357,Foundations.Canonical.self_mem,
+Canonical.lean,362,Foundations.Canonical.truth,"propext, Classical.choice, Quot.sound"
+Canonical.lean,390,Foundations.Canonical.countermodel,"propext, Classical.choice, Quot.sound"
+Canonical.lean,400,Foundations.Canonical.original_complete,"Classical.choice, propext, Quot.sound"
+Canonical.lean,411,Foundations.Canonical.repaired_complete,"propext, Classical.choice, Quot.sound"
+Canonical.lean,414,Foundations.Canonical.exact_countermodel,"propext, Classical.choice, Quot.sound"
+Canonical.lean,424,Foundations.Canonical.pair_fragment,"propext, Classical.choice, Quot.sound"
+Canonical.lean,430,Foundations.Canonical.repair_criterion,"propext, Classical.choice, Quot.sound"
 Certificates.lean,18,Foundations.Certificates.dual,"Classical.choice, propext, Quot.sound"
 Certificates.lean,30,Foundations.Certificates.singleDeletion,
 Certificates.lean,35,Foundations.Certificates.minimalIff,"Classical.choice, propext, Quot.sound"
 Certificates.lean,68,Foundations.Certificates.cuts,"Classical.choice, propext, Quot.sound"
+Chains.lean,16,Foundations.Chains.ext,
+Chains.lean,29,Foundations.Chains.zero_val,
+Chains.lean,31,Foundations.Chains.one_val,
+Chains.lean,33,Foundations.Chains.add_val,propext
+Chains.lean,35,Foundations.Chains.mul_val,"propext, Classical.choice, Quot.sound"
+Chains.lean,52,Foundations.Chains.below_iff,"propext, Classical.choice, Quot.sound"
+Chains.lean,60,Foundations.Chains.ordered,"propext, Classical.choice, Quot.sound"
+Chains.lean,64,Foundations.Chains.top,propext
+Chains.lean,66,Foundations.Chains.unit_ne,
+Chains.lean,70,Foundations.Chains.nz,
+Chains.lean,79,Foundations.Chains.level_val,"propext, Classical.choice, Quot.sound"
+Chains.lean,85,Foundations.Chains.levels_cover,"propext, Classical.choice, Quot.sound"
+Chains.lean,101,Foundations.Chains.square_iff,"propext, Classical.choice, Quot.sound"
+Chains.lean,113,Foundations.Chains.shape_iff,"propext, Classical.choice, Quot.sound"
+Chains.lean,142,Foundations.Chains.face_iff,"propext, Classical.choice, Quot.sound"
+Chains.lean,179,Foundations.Chains.test_eval,"propext, Classical.choice, Quot.sound"
+Chains.lean,194,Foundations.Chains.step_eval,"propext, Classical.choice, Quot.sound"
+Chains.lean,209,Foundations.Chains.upto_val,"propext, Classical.choice, Quot.sound"
+Chains.lean,227,Foundations.Chains.meet_eval,"propext, Classical.choice, Quot.sound"
+Chains.lean,234,Foundations.Chains.meet_glb,"propext, Classical.choice, Quot.sound"
+Chains.lean,239,Foundations.Chains.meet_face,"propext, Classical.choice, Quot.sound"
+Chains.lean,265,Foundations.Chains.delta_val,
+Chains.lean,271,Foundations.Chains.pattern_of_endpoints,"propext, Classical.choice, Quot.sound"
+Chains.lean,304,Foundations.Chains.endpoints_bound,"propext, Classical.choice, Quot.sound"
+Chains.lean,319,Foundations.Chains.endpoints_iff,"propext, Classical.choice, Quot.sound"
+Chains.lean,332,Foundations.Chains.meet_polynomial_iff,"propext, Classical.choice, Quot.sound"
+Chains.lean,363,Foundations.Chains.Raw.polynomial,"propext, Classical.choice, Quot.sound"
+Chains.lean,385,Foundations.Chains.Raw.face_bound,"propext, Classical.choice, Quot.sound"
+Chains.lean,403,Foundations.Chains.raw_eval,"propext, Classical.choice, Quot.sound"
+Chains.lean,427,Foundations.Chains.raw_iff,"propext, Classical.choice, Quot.sound"
+Chains.lean,438,Foundations.Chains.meet_sum,"propext, Classical.choice, Quot.sound"
+Chains.lean,450,Foundations.Chains.row_le,"propext, Classical.choice, Quot.sound"
+Chains.lean,461,Foundations.Chains.fibre_laws,"propext, Classical.choice, Quot.sound"
+Chains.lean,489,Foundations.Chains.power_val,"propext, Classical.choice, Quot.sound"
+Chains.lean,497,Foundations.Chains.power_one_extra,"propext, Classical.choice, Quot.sound"
+Chains.lean,510,Foundations.Chains.reduced,"propext, Classical.choice, Quot.sound"
+Chains.lean,517,Foundations.Chains.reduce_eval,"propext, Classical.choice, Quot.sound"
+Chains.lean,529,Foundations.Chains.one_extra_suffices,"propext, Classical.choice, Quot.sound"
 Coins.lean,25,Foundations.Coins.packShape,propext
 Coins.lean,38,Foundations.Coins.packTotal,propext
 Coins.lean,52,Foundations.Coins.bounds,propext
@@ -113,6 +210,48 @@ ContextRank.lean,645,Foundations.ContextRank.OV.ranks_least,"Classical.choice, p
 ContextRank.lean,668,Foundations.ContextRank.OV.query_iff,"Classical.choice, propext, Quot.sound"
 ContextRank.lean,688,Foundations.ContextRank.Subsets.up_step,"Classical.choice, propext, Quot.sound"
 ContextRank.lean,702,Foundations.ContextRank.Subsets.down_step,"Classical.choice, propext, Quot.sound"
+Coverage.lean,26,Foundations.Coverage.total_le,"propext, Quot.sound, Classical.choice"
+Coverage.lean,32,Foundations.Coverage.total_bound,
+Coverage.lean,38,Foundations.Coverage.total_part,propext
+Coverage.lean,48,Foundations.Coverage.flat,propext
+Coverage.lean,66,Foundations.Coverage.bounded,"propext, Classical.choice, Quot.sound"
+Coverage.lean,78,Foundations.Coverage.cap_greatest,
+Coverage.lean,85,Foundations.Coverage.trim_mass,"propext, Quot.sound, Classical.choice"
+Coverage.lean,92,Foundations.Coverage.trim_correct,"Classical.choice, propext, Quot.sound"
+Coverage.lean,108,Foundations.Coverage.probe_meet,"Quot.sound, propext"
+Coverage.lean,127,Foundations.Coverage.probeFace,"Quot.sound, propext"
+Coverage.lean,132,Foundations.Coverage.probeBudget,"Quot.sound, propext"
+Coverage.lean,156,Foundations.Coverage.variableRows,
+Coverage.lean,162,Foundations.Coverage.pureNec,"propext, Quot.sound, Classical.choice"
+Coverage.lean,166,Foundations.Coverage.faceNec,"propext, Quot.sound, Classical.choice"
+Coverage.lean,180,Foundations.Coverage.zeroGate,propext
+Coverage.lean,189,Foundations.Coverage.massPoly,
+Coverage.lean,195,Foundations.Coverage.trimPure,"Quot.sound, propext"
+Coverage.lean,209,Foundations.Coverage.regConst,
+Coverage.lean,212,Foundations.Coverage.sumZero,
+Coverage.lean,218,Foundations.Coverage.regAdd,propext
+Coverage.lean,226,Foundations.Coverage.gateZero,propext
+Coverage.lean,234,Foundations.Coverage.regGate,propext
+Coverage.lean,253,Foundations.Coverage.piece,"Quot.sound, propext"
+Coverage.lean,271,Foundations.Coverage.pure_iff,"propext, Quot.sound, Classical.choice"
+Coverage.lean,278,Foundations.Coverage.support_iff,"propext, Quot.sound, Classical.choice"
+Coverage.lean,286,Foundations.Coverage.semijoin_iff_coverage,"propext, Quot.sound, Classical.choice"
+Coverage.lean,298,Foundations.Coverage.cutTotal,propext
+Coverage.lean,312,Foundations.Coverage.cutTrim,"propext, Classical.choice, Quot.sound"
+Coverage.lean,328,Foundations.Coverage.cut_D4,"propext, Classical.choice, Quot.sound"
+Cuts.lean,10,Foundations.Cuts.descend,"Quot.sound, propext, Classical.choice"
+Cuts.lean,29,Foundations.Cuts.separates,"Quot.sound, propext, Classical.choice"
+Cuts.lean,50,Foundations.Cuts.byCuts,"Classical.choice, propext, Quot.sound"
+Cuts.lean,62,Foundations.Cuts.combine_iff,propext
+Cuts.lean,82,Foundations.Cuts.reads_iff,"propext, Classical.choice, Quot.sound"
+Cuts.lean,102,Foundations.Cuts.indispensable,"Classical.choice, propext, Quot.sound"
+Decision.lean,10,Foundations.Decision.simulates,"propext, Quot.sound, Classical.choice"
+Decision.lean,22,Foundations.Decision.unaffected,propext
+Decision.lean,25,Foundations.Decision.atOne,"propext, Quot.sound"
+Decision.lean,29,Foundations.Decision.remembers,
+Decision.lean,47,Foundations.Decision.repaired,"propext, Classical.choice, Quot.sound"
+Decision.lean,61,Foundations.Decision.original,"propext, Classical.choice, Quot.sound"
+Decision.lean,64,Foundations.Decision.shared,"propext, Quot.sound, Classical.choice"
 Defaults.lean,12,Foundations.Defaults.sameBase,
 Defaults.lean,32,Foundations.Defaults.maxErrors,"Classical.choice, propext, Quot.sound"
 Defaults.lean,41,Foundations.Defaults.failureIff,"Classical.choice, propext, Quot.sound"
@@ -146,6 +285,29 @@ Defaults.lean,533,Foundations.Defaults.ObjectRank.keep,propext
 Defaults.lean,541,Foundations.Defaults.ObjectRank.oneStep,"propext, Quot.sound, Classical.choice"
 Defaults.lean,578,Foundations.Defaults.ObjectRank.chainLength,"propext, Quot.sound, Classical.choice"
 Defaults.lean,596,Foundations.Defaults.ObjectRank.chainValid,"propext, Quot.sound, Classical.choice"
+Definitions.lean,13,Foundations.Definitions.bounded,propext
+Definitions.lean,43,Foundations.Definitions.located,"Classical.choice, propext, Quot.sound"
+Definitions.lean,57,Foundations.Definitions.fresh,"Classical.choice, propext, Quot.sound"
+Definitions.lean,88,Foundations.Definitions.shape,"propext, Quot.sound, Classical.choice"
+Definitions.lean,100,Foundations.Definitions.length,"propext, Quot.sound, Classical.choice"
+Definitions.lean,114,Foundations.Definitions.unchanged,"Quot.sound, propext"
+Definitions.lean,117,Foundations.Definitions.outside,"Quot.sound, propext"
+Definitions.lean,120,Foundations.Definitions.value,"Classical.choice, propext, Quot.sound"
+Definitions.lean,126,Foundations.Definitions.rightValue,"propext, Classical.choice, Quot.sound"
+Definitions.lean,141,Foundations.Definitions.laws,"propext, Quot.sound, Classical.choice"
+Definitions.lean,152,Foundations.Definitions.globally,"Quot.sound, propext, Classical.choice"
+Definitions.lean,156,Foundations.Definitions.build,"Classical.choice, propext, Quot.sound"
+Definitions.lean,160,Foundations.Definitions.inside,
+Definitions.lean,168,Foundations.Definitions.read,propext
+Definitions.lean,206,Foundations.Definitions.unique,propext
+Definitions.lean,212,Foundations.Definitions.conservative,"Quot.sound, propext, Classical.choice"
+Definitions.lean,222,Foundations.Definitions.sat_iff,"propext, Quot.sound, Classical.choice"
+Definitions.lean,234,Foundations.Definitions.invalid_iff,"propext, Quot.sound, Classical.choice"
+Definitions.lean,244,Foundations.Definitions.check_iff,"propext, Quot.sound, Classical.choice"
+Definitions.lean,247,Foundations.Definitions.refute_check,"propext, Quot.sound, Classical.choice"
+Definitions.lean,252,Foundations.Definitions.old,"propext, Quot.sound, Classical.choice"
+Definitions.lean,256,Foundations.Definitions.repaired,"propext, Quot.sound, Classical.choice"
+Definitions.lean,262,Foundations.Definitions.locate,"Classical.choice, propext, Quot.sound"
 Descent.lean,30,Foundations.Descent.finishesStart,
 Descent.lean,33,Foundations.Descent.pathsIffInducedReach,
 Descent.lean,53,Foundations.Descent.forget,
@@ -176,6 +338,173 @@ Descent.lean,351,Foundations.Descent.Fan.unbounded,
 Descent.lean,358,Foundations.Descent.Fan.separation,
 Descent.lean,369,Foundations.Descent.loopSeparation,
 Descent.lean,393,Foundations.Descent.Gap.erasedMiddle,
+Determinacy.lean,29,Foundations.TraceGame.Play.cut_succ,"Quot.sound, propext, Classical.choice"
+Determinacy.lean,37,Foundations.TraceGame.Play.cut_eq,"Quot.sound, propext"
+Determinacy.lean,44,Foundations.TraceGame.Play.past_put,"propext, Classical.choice, Quot.sound"
+Determinacy.lean,52,Foundations.TraceGame.Play.agree_cut,propext
+Determinacy.lean,61,Foundations.TraceGame.Play.feed_eq,"propext, Quot.sound"
+Determinacy.lean,69,Foundations.TraceGame.Play.feed_unique,"propext, Quot.sound"
+Determinacy.lean,81,Foundations.TraceGame.Play.interaction,"propext, Quot.sound"
+Determinacy.lean,93,Foundations.TraceGame.against_strategies,"propext, Quot.sound"
+Determinacy.lean,110,Foundations.TraceGame.exclusive,"propext, Quot.sound"
+Determinacy.lean,124,Foundations.TraceGame.Play.win_zero,
+Determinacy.lean,132,Foundations.TraceGame.Play.win_now,
+Determinacy.lean,142,Foundations.TraceGame.Play.win_step,"Classical.choice, Quot.sound, propext"
+Determinacy.lean,164,Foundations.TraceGame.Play.keep_failure,"Classical.choice, propext, Quot.sound"
+Determinacy.lean,172,Foundations.TraceGame.Play.escape,"Classical.choice, propext, Quot.sound"
+Determinacy.lean,183,Foundations.TraceGame.Play.reply_agree,"Classical.choice, propext, Quot.sound"
+Determinacy.lean,190,Foundations.TraceGame.Play.reply_strict,"Classical.choice, propext, Quot.sound"
+Determinacy.lean,196,Foundations.TraceGame.Play.counter_eq,"propext, Classical.choice, Quot.sound"
+Determinacy.lean,199,Foundations.TraceGame.Play.counter_causal,"propext, Classical.choice, Quot.sound"
+Determinacy.lean,208,Foundations.TraceGame.Play.stays_out,"propext, Classical.choice, Quot.sound"
+Determinacy.lean,219,Foundations.TraceGame.Play.avoid_of_failure,"propext, Classical.choice, Quot.sound"
+Determinacy.lean,228,Foundations.TraceGame.determined,"propext, Quot.sound, Classical.choice"
+Determinacy.lean,234,Foundations.TraceGame.Play.vector_bound,"Quot.sound, propext, Classical.choice"
+Determinacy.lean,266,Foundations.TraceGame.Play.covered_step,"Classical.choice, Quot.sound, propext"
+Determinacy.lean,274,Foundations.TraceGame.Play.delay_exists,"Classical.choice, propext, Quot.sound"
+Determinacy.lean,283,Foundations.TraceGame.Play.finite_cover,"Classical.choice, propext, Quot.sound"
+Determinacy.lean,312,Foundations.TraceGame.Play.first_hit,"Quot.sound, propext, Classical.choice"
+Determinacy.lean,323,Foundations.TraceGame.read_strict,
+Determinacy.lean,331,Foundations.TraceGame.uniform_horizon,"Classical.choice, propext, Quot.sound"
+Determinacy.lean,337,Foundations.TraceGame.realizable_bounded,"Classical.choice, propext, Quot.sound"
+Determinacy.lean,351,Foundations.TraceGame.first_stop,"Classical.choice, Quot.sound, propext"
+Determinacy.lean,376,Foundations.TraceGame.Examples.equivalent_iff,"propext, Classical.choice, Quot.sound"
+Determinacy.lean,384,Foundations.TraceGame.Examples.length_iff,"propext, Classical.choice, Quot.sound"
+Determinacy.lean,389,Foundations.TraceGame.Examples.bound_not_common_last,"Classical.choice, propext, Quot.sound"
+Determinacy.lean,407,Foundations.TraceGame.Examples.current_reply_changes_game,"propext, Classical.choice, Quot.sound"
+Domain.lean,15,Foundations.DomainChange.cancel,Quot.sound
+Domain.lean,27,Foundations.DomainChange.mass,"propext, Classical.choice, Quot.sound"
+Domain.lean,44,Foundations.DomainChange.projection,"Classical.choice, propext, Quot.sound"
+Domain.lean,56,Foundations.DomainChange.standard_natural,"Classical.choice, propext, Quot.sound"
+Domain.lean,72,Foundations.DomainChange.test_any,Quot.sound
+Domain.lean,85,Foundations.DomainChange.test_zero,Quot.sound
+Domain.lean,94,Foundations.DomainChange.positive,"Classical.choice, propext, Quot.sound"
+Domain.lean,102,Foundations.DomainChange.exact_test,"propext, Classical.choice, Quot.sound"
+Domain.lean,109,Foundations.DomainChange.natural_iff,"propext, Classical.choice, Quot.sound"
+Domain.lean,116,Foundations.DomainChange.one_test,"propext, Classical.choice, Quot.sound"
+Domain.lean,120,Foundations.DomainChange.collapse,"propext, Classical.choice, Quot.sound"
+Encoding.lean,17,Foundations.Encoding.embed_iff,"propext, Quot.sound"
+Encoding.lean,22,Foundations.Encoding.sat_tree,"propext, Classical.choice, Quot.sound"
+Encoding.lean,48,Foundations.Encoding.adv_depth,propext
+Encoding.lean,51,Foundations.Encoding.adv_size,propext
+Encoding.lean,54,Foundations.Encoding.all_depth,"propext, Classical.choice, Quot.sound"
+Encoding.lean,64,Foundations.Encoding.all_size,"propext, Classical.choice, Quot.sound"
+Encoding.lean,74,Foundations.Encoding.code_depth,propext
+Encoding.lean,77,Foundations.Encoding.code_size,"propext, Classical.choice, Quot.sound"
+Encoding.lean,81,Foundations.Encoding.depth_two,"propext, Classical.choice, Quot.sound"
+Encoding.lean,89,Foundations.Encoding.quadratic,"propext, Classical.choice, Quot.sound"
+Examples.lean,35,Foundations.Examples.ordered,propext
+Examples.lean,36,Foundations.Examples.top,propext
+Examples.lean,37,Foundations.Examples.floor,propext
+Examples.lean,46,Foundations.Examples.survive_iff,"propext, Classical.choice, Quot.sound"
+Examples.lean,51,Foundations.Examples.contrast,"propext, Classical.choice, Quot.sound"
+Fine.lean,41,Foundations.Fine.retract,propext
+Fine.lean,49,Foundations.Fine.keep_erase,propext
+Fine.lean,57,Foundations.Fine.keep_size,propext
+Fine.lean,66,Foundations.Fine.keep_s5,
+Fine.lean,69,Foundations.Fine.forget_s5,
+Fine.lean,75,Foundations.Fine.proof_keep,"propext, Classical.choice, Quot.sound"
+Fine.lean,101,Foundations.Fine.joint_back_proof,"Classical.choice, propext, Quot.sound"
+Fine.lean,108,Foundations.Fine.proof_forget,"propext, Classical.choice, Quot.sound"
+Fine.lean,142,Foundations.Fine.proof_iff,"propext, Classical.choice, Quot.sound"
+Fine.lean,174,Foundations.Fine.drop_truth,"propext, Quot.sound"
+Fine.lean,191,Foundations.Fine.Cover.eqR,
+Fine.lean,192,Foundations.Fine.Cover.eqE,
+Fine.lean,193,Foundations.Fine.Cover.eqJ,
+Fine.lean,195,Foundations.Fine.Cover.memory,
+Fine.lean,198,Foundations.Fine.Cover.earlier,
+Fine.lean,206,Foundations.Fine.Cover.pick_in,"Classical.choice, propext, Quot.sound"
+Fine.lean,212,Foundations.Fine.Cover.pick_fixed,"Classical.choice, propext, Quot.sound"
+Fine.lean,215,Foundations.Fine.Cover.pick_eq,"Classical.choice, propext, Quot.sound"
+Fine.lean,221,Foundations.Fine.Cover.sel_in,"Classical.choice, propext, Quot.sound"
+Fine.lean,223,Foundations.Fine.Cover.sel_self,"Classical.choice, propext, Quot.sound"
+Fine.lean,226,Foundations.Fine.Cover.sel_eq,"Classical.choice, propext, Quot.sound"
+Fine.lean,235,Foundations.Fine.Cover.fits_self,"Classical.choice, propext, Quot.sound"
+Fine.lean,239,Foundations.Fine.Cover.fits_sel,"Classical.choice, propext, Quot.sound"
+Fine.lean,243,Foundations.Fine.Cover.fits_transfer,"Classical.choice, propext, Quot.sound"
+Fine.lean,258,Foundations.Fine.Cover.same_eqv,"Classical.choice, propext, Quot.sound"
+Fine.lean,265,Foundations.Fine.Cover.splice,"Classical.choice, propext, Quot.sound"
+Fine.lean,292,Foundations.Fine.Cover.act_eqv,"Classical.choice, propext, Quot.sound"
+Fine.lean,303,Foundations.Fine.Cover.independent,"Classical.choice, propext, Quot.sound"
+Fine.lean,318,Foundations.Fine.Cover.undivided,"Classical.choice, propext, Quot.sound"
+Fine.lean,328,Foundations.Fine.Cover.duty_serial,"Classical.choice, propext, Quot.sound"
+Fine.lean,368,Foundations.Fine.Cover.joint_forth,"Classical.choice, propext, Quot.sound"
+Fine.lean,379,Foundations.Fine.Cover.joint_back,"Classical.choice, propext, Quot.sound"
+Fine.lean,390,Foundations.Fine.Cover.forth,"Classical.choice, propext, Quot.sound"
+Fine.lean,398,Foundations.Fine.Cover.back,"Classical.choice, propext, Quot.sound"
+Fine.lean,413,Foundations.Fine.Cover.image,"Classical.choice, propext, Quot.sound"
+Fine.lean,419,Foundations.Fine.Cover.truth,"Classical.choice, propext, Quot.sound"
+Fine.lean,441,Foundations.Fine.Cover.realization,"Classical.choice, propext, Quot.sound"
+Fine.lean,451,Foundations.Fine.sat_iff,"propext, Quot.sound, Classical.choice"
+Fine.lean,460,Foundations.Fine.valid_iff,"propext, Classical.choice, Quot.sound"
+Fine.lean,469,Foundations.Fine.fragment_complete,"propext, Classical.choice, Quot.sound"
+Fine.lean,472,Foundations.Fine.valid_neg,"Classical.choice, propext, Quot.sound"
+Fine.lean,478,Foundations.Fine.decide_iff,"propext, Quot.sound, Classical.choice"
+Fine.lean,483,Foundations.Fine.repaired_decide_iff,"propext, Quot.sound, Classical.choice"
+Fine.lean,491,Foundations.Fine.check_iff,"propext, Quot.sound, Classical.choice"
+Fine.lean,495,Foundations.Fine.check_repaired_iff,"propext, Quot.sound, Classical.choice"
+Fine.lean,504,Foundations.Fine.separates,"propext, Quot.sound, Classical.choice"
+Fine.lean,577,Foundations.Fine.same_truth,"propext, Quot.sound"
+Fine.lean,587,Foundations.Fine.pair_valid_iff,"propext, Quot.sound"
+Fine.lean,606,Foundations.Fine.pair_complete,"propext, Quot.sound, Classical.choice"
+Fine.lean,618,Foundations.Fine.kept_visible,propext
+Fine.lean,626,Foundations.Fine.visible_retract,propext
+Fine.lean,643,Foundations.Fine.visible_iff,propext
+Fine.lean,648,Foundations.Fine.visible_complete,"propext, Quot.sound, Classical.choice"
+Fine.lean,653,Foundations.Fine.visible_decide,"propext, Quot.sound, Classical.choice"
+Fine.lean,658,Foundations.Fine.round_bound,"propext, Classical.choice, Quot.sound"
+Fine.lean,684,Foundations.Fine.Probe.targets,propext
+Fine.lean,688,Foundations.Fine.Probe.modal_iff,"Quot.sound, propext, Classical.choice"
+Fine.lean,703,Foundations.Fine.Probe.after_zero,
+Fine.lean,706,Foundations.Fine.Probe.test_iff,"propext, Quot.sound, Classical.choice"
+Fine.lean,745,Foundations.Fine.fast_eq,"propext, Quot.sound, Classical.choice"
+Fine.lean,756,Foundations.Fine.fast_iff,"propext, Quot.sound, Classical.choice"
+Fine.lean,758,Foundations.Fine.fast_repaired_iff,"propext, Quot.sound, Classical.choice"
+Flatten.lean,21,Foundations.Flatten.root,
+Flatten.lean,23,Foundations.Flatten.count,propext
+Flatten.lean,26,Foundations.Flatten.below,propext
+Flatten.lean,60,Foundations.Flatten.recover,propext
+Flatten.lean,77,Foundations.Flatten.label_lt,propext
+Flatten.lean,106,Foundations.Flatten.law_shape,"propext, Quot.sound"
+Flatten.lean,110,Foundations.Flatten.packed,"propext, Quot.sound, Classical.choice"
+Flatten.lean,123,Foundations.Flatten.shape,"propext, Quot.sound, Classical.choice"
+Flatten.lean,136,Foundations.Flatten.pack_matrix,"propext, Quot.sound"
+Flatten.lean,144,Foundations.Flatten.normal,"propext, Quot.sound"
+Flatten.lean,148,Foundations.Flatten.depth_bound,"propext, Quot.sound, Classical.choice"
+Flatten.lean,163,Foundations.Flatten.pack_nesting,"propext, Classical.choice, Quot.sound"
+Flatten.lean,173,Foundations.Flatten.nesting_bound,"propext, Classical.choice, Quot.sound"
+Flatten.lean,181,Foundations.Flatten.linear,"propext, Quot.sound, Classical.choice"
+Flatten.lean,192,Foundations.Flatten.rhs_below,propext
+Flatten.lean,200,Foundations.Flatten.truth_below,propext
+Flatten.lean,204,Foundations.Flatten.pack_below,propext
+Flatten.lean,214,Foundations.Flatten.alphabet,propext
+Flatten.lean,217,Foundations.Flatten.target_nodes,propext
+Flatten.lean,221,Foundations.Flatten.target_bound,"propext, Quot.sound, Classical.choice"
+Flatten.lean,226,Foundations.Flatten.pack_iff,"propext, Classical.choice, Quot.sound"
+Flatten.lean,243,Foundations.Flatten.flat_iff,"propext, Quot.sound, Classical.choice"
+Flatten.lean,251,Foundations.Flatten.recorded,propext
+Flatten.lean,256,Foundations.Flatten.rebuild,"propext, Quot.sound"
+Flatten.lean,269,Foundations.Flatten.forward,"propext, Quot.sound, Classical.choice"
+Flatten.lean,278,Foundations.Flatten.readback,propext
+Flatten.lean,311,Foundations.Flatten.backward,"propext, Quot.sound, Classical.choice"
+Flatten.lean,316,Foundations.Flatten.at_point,"propext, Quot.sound, Classical.choice"
+Flatten.lean,320,Foundations.Flatten.sat_iff,"propext, Quot.sound, Classical.choice"
+Flatten.lean,330,Foundations.Flatten.knowledge_iff,"propext, Quot.sound, Classical.choice"
+Flatten.lean,349,Foundations.Flatten.tr_nodes,"propext, Classical.choice, Quot.sound"
+Flatten.lean,352,Foundations.Flatten.knowledge_bound,"propext, Classical.choice, Quot.sound"
+Flatten.lean,357,Foundations.Flatten.game_iff,"propext, Quot.sound, Classical.choice"
+Flatten.lean,363,Foundations.Flatten.game_bound,"propext, Quot.sound, Classical.choice"
+Flatten.lean,369,Foundations.Flatten.decide_iff,"propext, Quot.sound, Classical.choice"
+Flatten.lean,382,Foundations.Flatten.Boundary.merge_equivalences,
+Flatten.lean,385,Foundations.Flatten.Boundary.not_memory,
+Flatten.lean,390,Foundations.Flatten.Boundary.box_bit,"Classical.choice, propext, Quot.sound"
+Flatten.lean,401,Foundations.Flatten.Boundary.fake_laws,"propext, Classical.choice, Quot.sound"
+Flatten.lean,423,Foundations.Flatten.Boundary.counterexample,"propext, Quot.sound, Classical.choice"
+Flatten.lean,442,Foundations.Flatten.Boundary.witness_laws,"propext, Classical.choice, Quot.sound"
+Flatten.lean,462,Foundations.Flatten.Boundary.impossible,"propext, Classical.choice, Quot.sound"
+Flatten.lean,468,Foundations.Flatten.Boundary.test_iff,"propext, Quot.sound, Classical.choice"
+Flatten.lean,495,Foundations.Flatten.Boundary.memory_iff_test,"propext, Classical.choice, Quot.sound"
+Flatten.lean,507,Foundations.Flatten.Boundary.memory_iff,"propext, Quot.sound, Classical.choice"
 FourValued.lean,41,Foundations.FourValued.neg_neg,propext
 FourValued.lean,44,Foundations.FourValued.monotone,
 FourValued.lean,78,Foundations.FourValued.holds_subst,propext
@@ -238,6 +567,12 @@ Gluing.lean,515,Foundations.Gluing.OrderedBag.mutualCuts,"propext, Classical.cho
 Gluing.lean,519,Foundations.Gluing.OrderedBag.consistentIff,"propext, Classical.choice, Quot.sound"
 Gluing.lean,530,Foundations.Gluing.OrderedBag.composeQuota,"propext, Classical.choice, Quot.sound"
 Gluing.lean,539,Foundations.Gluing.OrderedBag.symmetryObstruction,"propext, Classical.choice, Quot.sound"
+Grade.lean,18,Foundations.Grade.cert,"propext, Classical.choice, Quot.sound"
+Grade.lean,32,Foundations.Grade.reliable,"propext, Classical.choice, Quot.sound"
+Grade.lean,40,Foundations.Grade.nonzero,"propext, Classical.choice, Quot.sound"
+Grade.lean,49,Foundations.Grade.uniform_iff,"propext, Classical.choice, Quot.sound"
+Grade.lean,66,Foundations.Grade.uniform_eq,"propext, Classical.choice, Quot.sound"
+Grade.lean,79,Foundations.Grade.synthesis,"propext, Classical.choice, Quot.sound"
 Growth.lean,16,Foundations.Growth.subbag,
 Growth.lean,20,Foundations.Growth.linear,propext
 Growth.lean,36,Foundations.Growth.failsAbove,"propext, Classical.choice, Quot.sound"
@@ -246,6 +581,107 @@ Growth.lean,67,Foundations.Growth.perturb,"Classical.choice, propext, Quot.sound
 Growth.lean,71,Foundations.Growth.noGate,"Classical.choice, propext, Quot.sound"
 Growth.lean,83,Foundations.Growth.clipped,"propext, Classical.choice, Quot.sound"
 Growth.lean,94,Foundations.Growth.bounded,"propext, Classical.choice, Quot.sound"
+Guarded.lean,46,Foundations.Guarded.expand_mem,propext
+Guarded.lean,61,Foundations.Guarded.assign_agrees,"Classical.choice, propext, Quot.sound"
+Guarded.lean,78,Foundations.Guarded.mem_distinct,"propext, Classical.choice, Quot.sound"
+Guarded.lean,90,Foundations.Guarded.assign_all,"Classical.choice, propext, Quot.sound"
+Guarded.lean,94,Foundations.Guarded.rows_all,"propext, Classical.choice, Quot.sound"
+Guarded.lean,100,Foundations.Guarded.total_single,"Classical.choice, propext, Quot.sound"
+Guarded.lean,118,Foundations.Guarded.row_single,"Classical.choice, propext, Quot.sound"
+Guarded.lean,122,Foundations.Guarded.total_add,"propext, Quot.sound, Classical.choice"
+Guarded.lean,128,Foundations.Guarded.total_swap,"propext, Quot.sound, Classical.choice"
+Guarded.lean,137,Foundations.Guarded.total_if,"Quot.sound, propext"
+Guarded.lean,149,Foundations.Guarded.proj_id,"Classical.choice, propext, Quot.sound"
+Guarded.lean,152,Foundations.Guarded.proj_add,"Classical.choice, propext, Quot.sound"
+Guarded.lean,163,Foundations.Guarded.proj_pull,"Classical.choice, propext, Quot.sound"
+Guarded.lean,174,Foundations.Guarded.proj_comp,"Classical.choice, propext, Quot.sound"
+Guarded.lean,267,Foundations.Guarded.Test.weaken_eval,"Classical.choice, propext, Quot.sound"
+Guarded.lean,278,Foundations.Guarded.Query.restrict_eval,"Classical.choice, propext, Quot.sound"
+Guarded.lean,291,Foundations.Guarded.Query.project_eval,"Classical.choice, propext, Quot.sound"
+Guarded.lean,301,Foundations.Guarded.Query.asTest_eval,"Classical.choice, propext, Quot.sound"
+Guarded.lean,314,Foundations.Guarded.Alg.toQuery_eval,"Classical.choice, propext, Quot.sound"
+Guarded.lean,337,Foundations.Guarded.Alg.checkCols_eval,"Classical.choice, propext, Quot.sound"
+Guarded.lean,364,Foundations.Guarded.Atom.unique_extension,Quot.sound
+Guarded.lean,375,Foundations.Guarded.Atom.toAlg_eval,"Classical.choice, propext, Quot.sound"
+Guarded.lean,400,Foundations.Guarded.Test.onTable_eval,"Classical.choice, propext, Quot.sound"
+Guarded.lean,424,Foundations.Guarded.Query.toAlg_eval,"Classical.choice, propext, Quot.sound"
+Guarded.lean,430,Foundations.Guarded.Alg.round_trip,"Classical.choice, propext, Quot.sound"
+Guarded.lean,434,Foundations.Guarded.Query.round_trip,"Classical.choice, propext, Quot.sound"
+Guarded.lean,447,Foundations.Guarded.MPoly.specialize,
+Guarded.lean,456,Foundations.Guarded.MPoly.mono,"propext, Quot.sound, Classical.choice"
+Guarded.lean,475,Foundations.Guarded.MPoly.sum,
+Guarded.lean,481,Foundations.Guarded.MPoly.project,"Classical.choice, propext, Quot.sound"
+Guarded.lean,490,Foundations.Guarded.Atom.polynomial,
+Guarded.lean,494,Foundations.Guarded.Test.polynomial,"Classical.choice, propext, Quot.sound"
+Guarded.lean,506,Foundations.Guarded.Query.polynomial,"Classical.choice, propext, Quot.sound"
+Guarded.lean,516,Foundations.Guarded.Alg.polynomial,"Classical.choice, propext, Quot.sound"
+Guarded.lean,558,Foundations.Guarded.standard_equiexpressive,"Classical.choice, propext, Quot.sound"
+Guarded.lean,564,Foundations.Guarded.QueryDefinable.polynomial,"Classical.choice, propext, Quot.sound"
+Guarded.lean,571,Foundations.Guarded.PolynomialOp.mono,"propext, Quot.sound, Classical.choice"
+Guarded.lean,590,Foundations.Guarded.Consistent.inner,"propext, Classical.choice, Quot.sound"
+Guarded.lean,627,Foundations.Guarded.no_two_into_one,
+Guarded.lean,634,Foundations.Guarded.proj_pt,"Classical.choice, propext, Quot.sound"
+Guarded.lean,643,Foundations.Guarded.PolynomialOp.scalar_poly,
+Guarded.lean,651,Foundations.Guarded.Laws.scalar_below,"propext, Classical.choice, Quot.sound"
+Guarded.lean,654,Foundations.Guarded.Laws.scalar_fixed,"propext, Classical.choice, Quot.sound"
+Guarded.lean,662,Foundations.Guarded.Query.zero_left,"Classical.choice, propext, Quot.sound"
+Guarded.lean,681,Foundations.Guarded.QueryDefinable.scalar_zero,"Classical.choice, propext, Quot.sound"
+Guarded.lean,688,Foundations.Guarded.QueryDefinable.lattice,"Classical.choice, propext, Quot.sound"
+Guarded.lean,691,Foundations.Guarded.PolynomialOp.lattice,"propext, Classical.choice, Quot.sound"
+Guarded.lean,701,Foundations.Guarded.mem_filtered,"Classical.choice, propext, Quot.sound"
+Guarded.lean,706,Foundations.Guarded.total_filtered,"Classical.choice, propext, Quot.sound"
+Guarded.lean,722,Foundations.Guarded.mem_fibre,"Classical.choice, propext, Quot.sound"
+Guarded.lean,727,Foundations.Guarded.others_fresh,"Classical.choice, propext, Quot.sound"
+Guarded.lean,731,Foundations.Guarded.proj_fibre,"Classical.choice, propext, Quot.sound"
+Guarded.lean,734,Foundations.Guarded.proj_head,"Classical.choice, propext, Quot.sound"
+Guarded.lean,745,Foundations.Guarded.row_below,"Classical.choice, propext, Quot.sound"
+Guarded.lean,750,Foundations.Guarded.proj_supported,"Classical.choice, propext, Quot.sound"
+Guarded.lean,756,Foundations.Guarded.proj_off,"Classical.choice, propext, Quot.sound"
+Guarded.lean,763,Foundations.Guarded.LatticeRig.sub,
+Guarded.lean,772,Foundations.Guarded.LatticeRig.mul_of_below,
+Guarded.lean,777,Foundations.Guarded.LatticeRig.positive,
+Guarded.lean,783,Foundations.Guarded.PolynomialOp.unique,"propext, Classical.choice, Quot.sound"
+Guarded.lean,807,Foundations.Guarded.PolynomialOp.standard_eq,"propext, Classical.choice, Quot.sound"
+Guarded.lean,815,Foundations.Guarded.standard_proj,"Classical.choice, propext, Quot.sound"
+Guarded.lean,820,Foundations.Guarded.LatticeRig.retain,"Classical.choice, propext, Quot.sound"
+Guarded.lean,828,Foundations.Guarded.LatticeRig.laws,"propext, Classical.choice, Quot.sound"
+Guarded.lean,841,Foundations.Guarded.LatticeRig.consistent_iff,"propext, Classical.choice, Quot.sound"
+Guarded.lean,868,Foundations.Guarded.definable_iff,"propext, Classical.choice, Quot.sound"
+Guarded.lean,877,Foundations.Guarded.equiexpressive_iff,"propext, Classical.choice, Quot.sound"
+Guarded.lean,884,Foundations.Guarded.polynomial_iff,"propext, Classical.choice, Quot.sound"
+Guarded.lean,893,Foundations.Guarded.polynomial_iff_equiexpressive,"propext, Classical.choice, Quot.sound"
+Guarded.lean,898,Foundations.Guarded.exists_equiexpressive_iff,"propext, Classical.choice, Quot.sound"
+Guarded.lean,926,Foundations.Guarded.Test.ofAtom_eval,"Classical.choice, propext, Quot.sound"
+Guarded.lean,932,Foundations.Guarded.Query.supported,"Classical.choice, propext, Quot.sound"
+Guarded.lean,978,Foundations.Guarded.LatticeRig.bounded,"propext, Quot.sound, Classical.choice"
+Guarded.lean,1004,Foundations.Guarded.lattice_iff_bounded,"propext, Quot.sound, Classical.choice"
+Guarded.lean,1009,Foundations.Guarded.standard_laws_iff,"propext, Classical.choice, Quot.sound"
+Integration.lean,9,Foundations.Integration.old_synthesis,"propext, Classical.choice, Quot.sound"
+Integration.lean,12,Foundations.Integration.repaired_synthesis,"propext, Classical.choice, Quot.sound"
+Integration.lean,15,Foundations.Integration.negative,"propext, Quot.sound, Classical.choice"
+Integration.lean,21,Foundations.Integration.synth_correct,"propext, Quot.sound, Classical.choice"
+Integration.lean,25,Foundations.Integration.check_agrees,"propext, Quot.sound, Classical.choice"
+Integration.lean,38,Foundations.Integration.erase_size,propext
+Integration.lean,41,Foundations.Integration.keep_size,propext
+Integration.lean,46,Foundations.Integration.up_size,propext
+Integration.lean,49,Foundations.Integration.embed_size,propext
+Integration.lean,53,Foundations.Integration.one_size,propext
+Integration.lean,56,Foundations.Integration.actual_bound,"propext, Classical.choice, Quot.sound"
+Levels.lean,12,Foundations.Levels.monotone,
+Levels.lean,21,Foundations.Levels.fair,"propext, Classical.choice, Quot.sound"
+Levels.lean,47,Foundations.Levels.stage_eq,"propext, Classical.choice, Quot.sound"
+Levels.lean,54,Foundations.Levels.rounds_eq,"propext, Classical.choice, Quot.sound"
+Levels.lean,70,Foundations.Levels.weaker,
+Levels.lean,86,Foundations.Levels.score_iff,"propext, Classical.choice, Quot.sound"
+Levels.lean,93,Foundations.Levels.history,"propext, Classical.choice, Quot.sound"
+Levels.lean,99,Foundations.Levels.trim_live,"propext, Classical.choice, Quot.sound"
+Levels.lean,109,Foundations.Levels.dominates,"propext, Classical.choice, Quot.sound"
+Levels.lean,119,Foundations.Levels.tableau_iff,"propext, Classical.choice, Quot.sound"
+Levels.lean,134,Foundations.Levels.pair_live,
+Levels.lean,153,Foundations.Levels.contributed,"propext, Classical.choice, Quot.sound"
+Levels.lean,163,Foundations.Levels.detects_prime,"propext, Classical.choice, Quot.sound"
+Levels.lean,184,Foundations.Levels.attainment_iff,"propext, Classical.choice, Quot.sound"
+Levels.lean,210,Foundations.Levels.attain,"propext, Classical.choice, Quot.sound"
 Modal.lean,29,Foundations.Modal.Scene.ensure_possible,
 Modal.lean,33,Foundations.Modal.Scene.byAnswer_iff,
 Modal.lean,39,Foundations.Modal.Scene.weak_iff,
@@ -322,6 +758,75 @@ Recall.lean,42,Foundations.Recall.past,
 Recall.lean,54,Foundations.Recall.states,"Quot.sound, propext"
 Recall.lean,122,Foundations.Recall.preserve,"propext, Quot.sound"
 Recall.lean,126,Foundations.Recall.sat,"Quot.sound, propext"
+Repair.lean,22,Foundations.Repair.Point.imp,"propext, Classical.choice, Quot.sound"
+Repair.lean,26,Foundations.Repair.Point.either,"propext, Classical.choice, Quot.sound"
+Repair.lean,31,Foundations.Repair.Point.iffV,"propext, Classical.choice, Quot.sound"
+Repair.lean,50,Foundations.Repair.World.proof,
+Repair.lean,52,Foundations.Repair.World.mp,"propext, Classical.choice, Quot.sound"
+Repair.lean,55,Foundations.Repair.World.monotone,"propext, Classical.choice, Quot.sound"
+Repair.lean,64,Foundations.Repair.pair_lt,"propext, Classical.choice, Quot.sound"
+Repair.lean,70,Foundations.Repair.pair_injective,"propext, Classical.choice, Quot.sound"
+Repair.lean,85,Foundations.Repair.opCode_injective,
+Repair.lean,97,Foundations.Repair.code_injective,"propext, Classical.choice, Quot.sound"
+Repair.lean,124,Foundations.Repair.listed,"Classical.choice, propext, Quot.sound"
+Repair.lean,131,Foundations.Repair.false_at,propext
+Repair.lean,138,Foundations.Repair.Theory.pc,
+Repair.lean,159,Foundations.Repair.Theory.here,"propext, Classical.choice, Quot.sound"
+Repair.lean,165,Foundations.Repair.Theory.more,"propext, Classical.choice, Quot.sound"
+Repair.lean,174,Foundations.Repair.Theory.assume_negative,"propext, Classical.choice, Quot.sound"
+Repair.lean,187,Foundations.Repair.Theory.decide_more,"Classical.choice, propext, Quot.sound"
+Repair.lean,193,Foundations.Repair.Theory.decides,"Classical.choice, propext, Quot.sound"
+Repair.lean,199,Foundations.Repair.Theory.consistent_step,"Classical.choice, propext, Quot.sound"
+Repair.lean,209,Foundations.Repair.Theory.chain_more,"Classical.choice, propext, Quot.sound"
+Repair.lean,215,Foundations.Repair.Theory.chain_ok,"Classical.choice, propext, Quot.sound"
+Repair.lean,228,Foundations.Repair.Theory.decides_all,"Classical.choice, propext, Quot.sound"
+Repair.lean,236,Foundations.Repair.Theory.and_closed,"propext, Classical.choice, Quot.sound"
+Repair.lean,258,Foundations.Repair.Theory.neg_closed,"Classical.choice, propext, Quot.sound"
+Repair.lean,273,Foundations.Repair.Theory.counterpoint,"propext, Classical.choice, Quot.sound"
+Repair.lean,281,Foundations.Repair.Theory.all,"Classical.choice, propext, Quot.sound"
+Repair.lean,291,Foundations.Repair.original_normal,
+Repair.lean,305,Foundations.Repair.World.modal,"Classical.choice, propext, Quot.sound"
+Repair.lean,317,Foundations.Repair.World.possible,"propext, Classical.choice, Quot.sound"
+Repair.lean,327,Foundations.Repair.World.s5,"propext, Classical.choice, Quot.sound"
+Repair.lean,338,Foundations.Repair.World.xneg,"propext, Classical.choice, Quot.sound"
+Repair.lean,349,Foundations.Repair.World.until_next,"propext, Classical.choice, Quot.sound"
+Repair.lean,367,Foundations.Repair.fixed_normal,
+Repair.lean,371,Foundations.Repair.repaired_sound,"propext, Classical.choice, Quot.sound"
+Repair.lean,398,Foundations.Repair.erase_twice,propext
+Repair.lean,408,Foundations.Repair.identity_arrow,"propext, Classical.choice, Quot.sound"
+Repair.lean,414,Foundations.Repair.derived_a4,"Classical.choice, propext, Quot.sound"
+Repair.lean,420,Foundations.Repair.still_s5,
+Repair.lean,423,Foundations.Repair.erase_proof,"propext, Classical.choice, Quot.sound"
+Repair.lean,446,Foundations.Repair.erase_repaired,"propext, Classical.choice, Quot.sound"
+Repair.lean,456,Foundations.Repair.until_mono,"Classical.choice, propext, Quot.sound"
+Repair.lean,487,Foundations.Repair.until_congr,"propext, Classical.choice, Quot.sound"
+Repair.lean,496,Foundations.Repair.equivalence,"propext, Classical.choice, Quot.sound"
+Repair.lean,528,Foundations.Repair.elimination,"propext, Classical.choice, Quot.sound"
+Repair.lean,533,Foundations.Repair.conservative,"propext, Classical.choice, Quot.sound"
+Repair.lean,536,Foundations.Repair.strict_extension,"Classical.choice, propext, Quot.sound"
+Repair.lean,622,Foundations.Repair.Pair.round_trip,propext
+Repair.lean,630,Foundations.Repair.Pair.up_erase,propext
+Repair.lean,638,Foundations.Repair.Pair.down_s5,
+Repair.lean,645,Foundations.Repair.Pair.reduced_independence,"Classical.choice, propext, Quot.sound"
+Repair.lean,659,Foundations.Repair.Pair.reduced_joint,"Classical.choice, propext, Quot.sound"
+Repair.lean,667,Foundations.Repair.Pair.reduced_serial,"Classical.choice, propext, Quot.sound"
+Repair.lean,674,Foundations.Repair.Pair.proof_down,"propext, Classical.choice, Quot.sound"
+Repair.lean,708,Foundations.Repair.Pair.imp_value,"propext, Classical.choice, Quot.sound"
+Repair.lean,714,Foundations.Repair.Pair.self,"propext, Classical.choice, Quot.sound"
+Repair.lean,717,Foundations.Repair.Pair.compose,"propext, Classical.choice, Quot.sound"
+Repair.lean,727,Foundations.Repair.Pair.first_joint,"propext, Classical.choice, Quot.sound"
+Repair.lean,743,Foundations.Repair.Pair.up_s5,
+Repair.lean,746,Foundations.Repair.Pair.proof_up,"propext, Classical.choice, Quot.sound"
+Repair.lean,772,Foundations.Repair.Pair.proof_iff,"propext, Classical.choice, Quot.sound"
+Repair.lean,827,Foundations.Repair.Pair.reduct_exact,
+Repair.lean,867,Foundations.Repair.Pair.eval_up,
+Repair.lean,885,Foundations.Repair.Pair.eval_down,
+Repair.lean,901,Foundations.Repair.Pair.eval_erased,"propext, Classical.choice, Quot.sound"
+Repair.lean,905,Foundations.Repair.Pair.valid_iff,"propext, Classical.choice, Quot.sound"
+Repair.lean,914,Foundations.Repair.Pair.erase_valid_iff,"propext, Classical.choice, Quot.sound"
+Repair.lean,924,Foundations.Repair.Pair.relative_complete,"propext, Classical.choice, Quot.sound"
+Repair.lean,928,Foundations.Repair.Pair.from_pair,"propext, Classical.choice, Quot.sound"
+Repair.lean,932,Foundations.Repair.Pair.exact_dependency,"propext, Classical.choice, Quot.sound"
 Separation.lean,14,Foundations.Separation.mirror_twice,"Quot.sound, propext"
 Separation.lean,18,Foundations.Separation.dual,"propext, Classical.choice, Quot.sound"
 Separation.lean,41,Foundations.Separation.mono,
@@ -338,6 +843,16 @@ Separation.lean,152,Foundations.Separation.exact_least,"propext, Quot.sound, Cla
 Separation.lean,160,Foundations.Separation.must_true,"propext, Quot.sound"
 Separation.lean,165,Foundations.Separation.must_false,"Classical.choice, propext, Quot.sound"
 Separation.lean,189,Foundations.Separation.ambiguous,"Classical.choice, propext, Quot.sound"
+Shift.lean,23,Foundations.Shift.reduction,
+Shift.lean,50,Foundations.Shift.one_test,
+Shift.lean,54,Foundations.Shift.transfer_iff,
+Shift.lean,62,Foundations.Shift.counter,
+Shift.lean,71,Foundations.Shift.move,propext
+Shift.lean,81,Foundations.Shift.move_back,propext
+Shift.lean,91,Foundations.Shift.historical,propext
+Shift.lean,125,Foundations.Shift.neither,propext
+Shift.lean,132,Foundations.Shift.failed,
+Shift.lean,140,Foundations.Shift.checked,"propext, Quot.sound, Classical.choice"
 Singleton.lean,91,Foundations.Singleton.arrow,"Classical.choice, propext, Quot.sound"
 Singleton.lean,96,Foundations.Singleton.disj,"Classical.choice, propext, Quot.sound"
 Singleton.lean,105,Foundations.Singleton.equiv_eval,"propext, Classical.choice, Quot.sound"
@@ -353,6 +868,188 @@ Singleton.lean,254,Foundations.Singleton.no_image,
 Singleton.lean,257,Foundations.Singleton.fails,"Classical.choice, propext, Quot.sound"
 Singleton.lean,264,Foundations.Singleton.unprovable,"Classical.choice, propext, Quot.sound"
 Singleton.lean,267,Foundations.Singleton.incompleteness,"Classical.choice, propext, Quot.sound"
+Split.lean,29,Foundations.Split.kill,
+Split.lean,35,Foundations.Split.lower,"propext, Quot.sound, Classical.choice"
+Split.lean,44,Foundations.Split.force_top,"propext, Quot.sound, Classical.choice"
+Split.lean,88,Foundations.Split.force_square,"propext, Quot.sound, Classical.choice"
+Split.lean,113,Foundations.Split.necessary,"propext, Classical.choice, Quot.sound"
+Split.lean,122,Foundations.Split.Parts.plus_e,
+Split.lean,126,Foundations.Split.Parts.eu,
+Split.lean,127,Foundations.Split.Parts.ev,
+Split.lean,129,Foundations.Split.Parts.recover,
+Split.lean,131,Foundations.Split.Parts.ee,
+Split.lean,135,Foundations.Split.Parts.uu,
+Split.lean,139,Foundations.Split.Parts.uv,
+Split.lean,143,Foundations.Split.Parts.neg,
+Split.lean,145,Foundations.Split.Parts.lift_below,"propext, Quot.sound, Classical.choice"
+Split.lean,150,Foundations.Split.Parts.lower,"propext, Quot.sound, Classical.choice"
+Split.lean,165,Foundations.Split.Slice.ext,
+Split.lean,185,Foundations.Split.Component.send_add,
+Split.lean,188,Foundations.Split.Component.send_mul,"propext, Quot.sound, Classical.choice"
+Split.lean,196,Foundations.Split.Component.send_zero,
+Split.lean,197,Foundations.Split.Component.send_one,
+Split.lean,204,Foundations.Split.Parts.lattice,
+Split.lean,215,Foundations.Split.Parts.ring,
+Split.lean,225,Foundations.Split.Parts.unpack_pack,
+Split.lean,227,Foundations.Split.Parts.pack_unpack,
+Split.lean,274,Foundations.Split.ProductMap.injective,
+Split.lean,277,Foundations.Split.ProductMap.parts,propext
+Split.lean,313,Foundations.Split.parts_iff_product,"propext, Quot.sound, Classical.choice"
+Split.lean,325,Foundations.Split.cut_extend,"Classical.choice, propext, Quot.sound"
+Split.lean,334,Foundations.Split.proj_deposit,"Classical.choice, propext, Quot.sound"
+Split.lean,349,Foundations.Split.proj_scale,"Classical.choice, propext, Quot.sound"
+Split.lean,361,Foundations.Split.Parts.project_build,"Classical.choice, propext, Quot.sound"
+Split.lean,373,Foundations.Split.Parts.balance_neg,"propext, Quot.sound, Classical.choice"
+Split.lean,379,Foundations.Split.Parts.p1,"propext, Classical.choice, Quot.sound"
+Split.lean,385,Foundations.Split.Parts.p2,"Classical.choice, propext, Quot.sound"
+Split.lean,400,Foundations.Split.Parts.p3,"Classical.choice, propext, Quot.sound"
+Split.lean,409,Foundations.Split.Parts.p4,"Classical.choice, propext, Quot.sound"
+Split.lean,418,Foundations.Split.Parts.laws,"propext, Classical.choice, Quot.sound"
+Split.lean,421,Foundations.Split.Parts.polynomial,"Classical.choice, propext, Quot.sound"
+Split.lean,439,Foundations.Split.exists_polynomial_iff,"propext, Classical.choice, Quot.sound"
+Split.lean,445,Foundations.Split.ring_has_polynomial,"propext, Classical.choice, Quot.sound"
+Split.lean,452,Foundations.Split.ring_no_query,"propext, Classical.choice, Quot.sound"
+Split.lean,469,Foundations.Split.Parts.project_weighted,"Classical.choice, propext, Quot.sound"
+Split.lean,475,Foundations.Split.Parts.weighted_laws,"Classical.choice, propext, Quot.sound"
+Split.lean,494,Foundations.Split.Parts.weighted_poly,"Classical.choice, propext, Quot.sound"
+Split.lean,527,Foundations.Split.Perm.sum,"propext, Classical.choice, Quot.sound"
+Split.lean,544,Foundations.Split.Perm.project,"Classical.choice, propext, Quot.sound"
+Split.lean,551,Foundations.Split.Parts.weighted_equivariant,"Classical.choice, propext, Quot.sound"
+Split.lean,565,Foundations.Split.total_const,
+Split.lean,576,Foundations.Split.meanWeight_sum,Classical.choice
+Split.lean,598,Foundations.Split.Parts.average_equivariant,"Classical.choice, propext, Quot.sound"
+Split.lean,607,Foundations.Split.swap_first,"Classical.choice, propext, Quot.sound"
+Split.lean,609,Foundations.Split.swap_second,"Classical.choice, propext, Quot.sound"
+Split.lean,614,Foundations.Split.swap_twice,"Classical.choice, propext, Quot.sound"
+Split.lean,633,Foundations.Split.Equivariant.equal_rows,"Classical.choice, propext, Quot.sound"
+Split.lean,651,Foundations.Split.only_empty,Quot.sound
+Split.lean,657,Foundations.Split.indexes_all,"propext, Quot.sound"
+Split.lean,670,Foundations.Split.indexes_sum,"propext, Classical.choice, Quot.sound"
+Split.lean,684,Foundations.Split.numbered_sum,"propext, Quot.sound, Classical.choice"
+Split.lean,697,Foundations.Split.Equivariant.divisible,"propext, Classical.choice, Quot.sound"
+Split.lean,718,Foundations.Split.exists_equivariant_iff,"propext, Classical.choice, Quot.sound"
+Split.lean,728,Foundations.Split.copies_add,
+Split.lean,734,Foundations.Split.copies_scale,
+Split.lean,740,Foundations.Split.divisible_iff_units,"Quot.sound, propext"
+Split.lean,744,Foundations.Split.Parts.neg_copies,"propext, Quot.sound, Classical.choice"
+Split.lean,753,Foundations.Split.Parts.no_period,"propext, Quot.sound, Classical.choice"
+Split.lean,766,Foundations.Split.Parts.no_ring_iff,
+Split.lean,780,Foundations.Split.standard_equivariant,"Classical.choice, propext, Quot.sound"
+Split.lean,785,Foundations.Split.finite_equivariant_iff,"propext, Classical.choice, Quot.sound"
+Split.lean,798,Foundations.Split.proj_map,"Classical.choice, propext, Quot.sound"
+Split.lean,815,Foundations.Split.Component.project,"Classical.choice, propext, Quot.sound"
+Split.lean,819,Foundations.Split.underlying_proj,"Classical.choice, propext, Quot.sound"
+Split.lean,823,Foundations.Split.Component.send_under,
+Split.lean,826,Foundations.Split.Component.retract,Quot.sound
+Split.lean,829,Foundations.Split.Component.below,
+Split.lean,834,Foundations.Split.underlying_below,
+Split.lean,838,Foundations.Split.underlying_consistent,"propext, Classical.choice, Quot.sound"
+Split.lean,852,Foundations.Split.Component.laws,"propext, Classical.choice, Quot.sound"
+Split.lean,874,Foundations.Split.Component.polynomial_map,"Quot.sound, propext, Classical.choice"
+Split.lean,889,Foundations.Split.Component.polynomial,"Quot.sound, propext, Classical.choice"
+Split.lean,894,Foundations.Split.Component.respects,"propext, Quot.sound, Classical.choice"
+Split.lean,903,Foundations.Split.Component.induced_on,"Quot.sound, propext, Classical.choice"
+Split.lean,914,Foundations.Split.Parts.left_standard,"propext, Classical.choice, Quot.sound"
+Split.lean,918,Foundations.Split.Parts.forced_component,"propext, Classical.choice, Quot.sound"
+Split.lean,927,Foundations.Split.ring_below,
+Split.lean,931,Foundations.Split.ring_project,"propext, Classical.choice, Quot.sound"
+Split.lean,935,Foundations.Split.Parts.right_total,"propext, Classical.choice, Quot.sound"
+Split.lean,941,Foundations.Split.Parts.forced_total,"propext, Classical.choice, Quot.sound"
+Split.lean,953,Foundations.Split.Parts.forced_scalar,"propext, Classical.choice, Quot.sound"
+Split.lean,965,Foundations.Split.graph_off,"Classical.choice, propext, Quot.sound"
+Split.lean,971,Foundations.Split.graph_row,"Classical.choice, propext, Quot.sound"
+Split.lean,975,Foundations.Split.graph_col,"Classical.choice, propext, Quot.sound"
+Split.lean,988,Foundations.Split.ring_consistent_iff,"propext, Classical.choice, Quot.sound"
+Split.lean,1016,Foundations.Split.combined_witness,"propext, Classical.choice, Quot.sound"
+Split.lean,1026,Foundations.Split.Parts.consistent_iff,"propext, Classical.choice, Quot.sound"
+Split.lean,1043,Foundations.Split.ring_laws_iff,"propext, Classical.choice, Quot.sound"
+Split.lean,1056,Foundations.Split.Parts.merge_project,"Classical.choice, propext, Quot.sound"
+Split.lean,1064,Foundations.Split.Parts.merge_laws,"Classical.choice, propext, Quot.sound"
+Split.lean,1086,Foundations.Split.Component.polynomial_lift,
+Split.lean,1095,Foundations.Split.Parts.merge_poly,"Classical.choice, propext, Quot.sound"
+Split.lean,1105,Foundations.Split.Parts.merge_induced,"propext, Classical.choice, Quot.sound"
+Split.lean,1117,Foundations.Split.Parts.induced_merge,"Classical.choice, propext, Quot.sound"
+Split.lean,1131,Foundations.Split.Parts.classify,"propext, Classical.choice, Quot.sound"
+Split.lean,1141,Foundations.Split.classify_all,"propext, Classical.choice, Quot.sound"
+Split.lean,1161,Foundations.Split.inverse_mul,
+Split.lean,1166,Foundations.Split.align_project,"Classical.choice, propext, Quot.sound"
+Split.lean,1178,Foundations.Split.align_fixed,"Classical.choice, propext, Quot.sound"
+Split.lean,1187,Foundations.Split.normalize_rules,"Classical.choice, propext, Quot.sound"
+Split.lean,1200,Foundations.Split.normalize_fixed,"Classical.choice, propext, Quot.sound"
+Split.lean,1212,Foundations.Split.substitute,
+Split.lean,1223,Foundations.Split.PolyTable.project,"Classical.choice, propext, Quot.sound"
+Split.lean,1226,Foundations.Split.PolyTable.apply_op,
+Split.lean,1236,Foundations.Split.PolyTable.align,"Classical.choice, propext, Quot.sound"
+Split.lean,1244,Foundations.Split.normalize_poly,"Classical.choice, propext, Quot.sound"
+Split.lean,1259,Foundations.Split.Parts.minus_neg,
+Split.lean,1261,Foundations.Split.Parts.parametrize,"Classical.choice, propext, Quot.sound"
+Split.lean,1271,Foundations.Split.Component.induced_equivariant,
+Split.lean,1276,Foundations.Split.Parts.merge_equivariant,"Classical.choice, propext, Quot.sound"
+Split.lean,1284,Foundations.Split.align_average,"Classical.choice, propext, Quot.sound"
+Split.lean,1292,Foundations.Split.normalize_equivariant,"Classical.choice, propext, Quot.sound"
+Split.lean,1302,Foundations.Split.Component.divisible,
+Split.lean,1313,Foundations.Split.Parts.parametrize_equivariant,"propext, Classical.choice, Quot.sound"
+Split.lean,1327,Foundations.Split.Parts.left_iff,
+Split.lean,1337,Foundations.Split.Parts.right_iff,
+Split.lean,1345,Foundations.Split.Parts.unique,
+Split.lean,1362,Foundations.Split.Parts.scalar_unit,"propext, Classical.choice, Quot.sound"
+Split.lean,1370,Foundations.Split.definable_iff_scalar_zero,"propext, Classical.choice, Quot.sound"
+Split.lean,1380,Foundations.Split.definable_iff_left_zeros,"propext, Classical.choice, Quot.sound"
+Split.lean,1417,Foundations.Split.bit_separation,"propext, Classical.choice, Quot.sound"
+Split.lean,1430,Foundations.Split.bit_rows,"Classical.choice, propext, Quot.sound"
+Strategy.lean,12,Foundations.TraceGame.read_prefix,
+Strategy.lean,35,Foundations.TraceGame.next_start,
+Strategy.lean,37,Foundations.TraceGame.start_le,"propext, Classical.choice, Quot.sound"
+Strategy.lean,41,Foundations.TraceGame.finish_le,"propext, Classical.choice, Quot.sound"
+Strategy.lean,46,Foundations.TraceGame.finish_before,"propext, Classical.choice, Quot.sound"
+Strategy.lean,51,Foundations.TraceGame.slot_range,"Classical.choice, propext, Quot.sound"
+Strategy.lean,56,Foundations.TraceGame.slot_bound,"Classical.choice, propext, Quot.sound"
+Strategy.lean,59,Foundations.TraceGame.slot_index,"Classical.choice, propext, Quot.sound"
+Strategy.lean,69,Foundations.TraceGame.wire_boundary,"Classical.choice, propext, Quot.sound"
+Strategy.lean,78,Foundations.TraceGame.wire_slot,"Classical.choice, propext, Quot.sound"
+Strategy.lean,89,Foundations.TraceGame.wire_agree,"propext, Classical.choice, Quot.sound"
+Strategy.lean,104,Foundations.TraceGame.Tree.branch_rooted,
+Strategy.lean,113,Foundations.TraceGame.Tree.follow_spec,Classical.choice
+Strategy.lean,121,Foundations.TraceGame.Tree.run_agree,"Classical.choice, propext, Quot.sound"
+Strategy.lean,127,Foundations.TraceGame.Tree.run_bit,"Classical.choice, propext, Quot.sound"
+Strategy.lean,135,Foundations.TraceGame.Tree.run_past,Classical.choice
+Strategy.lean,146,Foundations.TraceGame.Tree.causal,"Classical.choice, propext, Quot.sound"
+Strategy.lean,153,Foundations.TraceGame.Tree.stopped,"Classical.choice, propext, Quot.sound"
+Strategy.lean,175,Foundations.TraceGame.Tree.avoid,"Classical.choice, propext, Quot.sound"
+Strategy.lean,190,Foundations.TraceGame.BitHistory.memory,
+Strategy.lean,196,Foundations.TraceGame.BitHistory.split,"propext, Classical.choice, Quot.sound"
+Strategy.lean,217,Foundations.TraceGame.BitHistory.reply_value,"propext, Classical.choice, Quot.sound"
+Strategy.lean,229,Foundations.TraceGame.BitHistory.same_input,"Classical.choice, propext, Quot.sound"
+Strategy.lean,233,Foundations.TraceGame.BitHistory.same_reply,"Classical.choice, propext, Quot.sound"
+Strategy.lean,243,Foundations.TraceGame.BitHistory.all_replies,"Quot.sound, propext, Classical.choice"
+Strategy.lean,247,Foundations.TraceGame.BitHistory.has_tree,"Classical.choice, propext, Quot.sound"
+Strategy.lean,263,Foundations.TraceGame.tree_iff,"Classical.choice, propext, Quot.sound"
+Support.lean,17,Foundations.Support.le0,
+Support.lean,18,Foundations.Support.self,
+Support.lean,19,Foundations.Support.part,
+Support.lean,20,Foundations.Support.next,
+Support.lean,25,Foundations.Support.sumLe,"propext, Quot.sound, Classical.choice"
+Support.lean,30,Foundations.Support.prodLe,
+Support.lean,35,Foundations.Support.monotone,"propext, Quot.sound, Classical.choice"
+Support.lean,42,Foundations.Support.scale,"propext, Quot.sound, Classical.choice"
+Support.lean,76,Foundations.Support.faceTop,"propext, Quot.sound, Classical.choice"
+Support.lean,104,Foundations.Support.addId,
+Support.lean,108,Foundations.Support.sub,
+Support.lean,113,Foundations.Support.joinLe,
+Support.lean,116,Foundations.Support.belowProd,
+Support.lean,119,Foundations.Support.diag,"propext, Quot.sound, Classical.choice"
+Support.lean,133,Foundations.Support.necessary,"propext, Quot.sound, Classical.choice"
+Support.lean,150,Foundations.Support.floorExists,"Classical.choice, propext, Quot.sound"
+Support.lean,168,Foundations.Support.gateLeft,"Classical.choice, propext, Quot.sound"
+Support.lean,177,Foundations.Support.gateComm,propext
+Support.lean,180,Foundations.Support.lowerBound,
+Support.lean,193,Foundations.Support.gateFull,"propext, Classical.choice, Quot.sound"
+Support.lean,198,Foundations.Support.gateDist,"propext, Quot.sound, Classical.choice"
+Support.lean,212,Foundations.Support.faceFloor,"propext, Classical.choice, Quot.sound"
+Support.lean,224,Foundations.Support.classification,"propext, Quot.sound, Classical.choice"
+Support.lean,232,Foundations.Support.uniqueFace,"Classical.choice, propext, Quot.sound"
+Support.lean,245,Foundations.Support.projection,"propext, Quot.sound, Classical.choice"
+Support.lean,254,Foundations.Support.fibreLaws,"propext, Quot.sound, Classical.choice"
 Symmetry.lean,20,Foundations.Symmetry.Positive.rightZero,
 Symmetry.lean,23,Foundations.Symmetry.Positive.refl,
 Symmetry.lean,25,Foundations.Symmetry.Positive.bottom,
@@ -413,6 +1110,85 @@ Symmetry.lean,795,Foundations.Symmetry.JoinData.finiteJoin,"Quot.sound, propext"
 Symmetry.lean,811,Foundations.Symmetry.JoinData.sufficient,"Classical.choice, propext, Quot.sound"
 Symmetry.lean,834,Foundations.Symmetry.JoinData.someIff,"Classical.choice, propext, Quot.sound"
 Symmetry.lean,844,Foundations.Symmetry.JoinData.meetFromAny,"Quot.sound, propext"
+Tableau.lean,26,Foundations.Tableau.Enum.cross_length,propext
+Tableau.lean,34,Foundations.Tableau.Enum.cross_mem,"propext, Quot.sound"
+Tableau.lean,49,Foundations.Tableau.Enum.select_mem,"Classical.choice, propext, Quot.sound"
+Tableau.lean,59,Foundations.Tableau.Enum.select_length,"Classical.choice, propext, Quot.sound"
+Tableau.lean,79,Foundations.Tableau.Enum.assignments_length,propext
+Tableau.lean,86,Foundations.Tableau.Enum.assignments_agree,"propext, Quot.sound"
+Tableau.lean,128,Foundations.Tableau.self_part,
+Tableau.lean,167,Foundations.Tableau.downward,propext
+Tableau.lean,219,Foundations.Tableau.Model.until_step,"propext, Classical.choice, Quot.sound"
+Tableau.lean,252,Foundations.Tableau.color_iff,Quot.sound
+Tableau.lean,275,Foundations.Tableau.actEq,
+Tableau.lean,374,Foundations.Tableau.points_cover,"propext, Classical.choice, Quot.sound"
+Tableau.lean,383,Foundations.Tableau.Search.scan_iff,propext
+Tableau.lean,396,Foundations.Tableau.Search.grow_step,propext
+Tableau.lean,400,Foundations.Tableau.Search.grow_le,propext
+Tableau.lean,406,Foundations.Tableau.Search.grow_sound,propext
+Tableau.lean,417,Foundations.Tableau.Search.grow_exact,"propext, Classical.choice, Quot.sound"
+Tableau.lean,480,Foundations.Tableau.survivors_iff,"propext, Classical.choice, Quot.sound"
+Tableau.lean,491,Foundations.Tableau.stable,"propext, Classical.choice, Quot.sound"
+Tableau.lean,504,Foundations.Tableau.run_iff,"propext, Classical.choice, Quot.sound"
+Tableau.lean,527,Foundations.Tableau.Realize.domain,"propext, Classical.choice, Quot.sound"
+Tableau.lean,534,Foundations.Tableau.Realize.member,propext
+Tableau.lean,539,Foundations.Tableau.Realize.checked,"propext, Classical.choice, Quot.sound"
+Tableau.lean,578,Foundations.Tableau.Realize.sameEq,"propext, Classical.choice, Quot.sound"
+Tableau.lean,585,Foundations.Tableau.Realize.independent,"propext, Classical.choice, Quot.sound"
+Tableau.lean,632,Foundations.Tableau.Realize.rel,"propext, Classical.choice, Quot.sound"
+Tableau.lean,642,Foundations.Tableau.Realize.holds,"propext, Classical.choice, Quot.sound"
+Tableau.lean,651,Foundations.Tableau.Realize.sat_of_stable,"propext, Classical.choice, Quot.sound"
+Tableau.lean,659,Foundations.Tableau.sound,"propext, Classical.choice, Quot.sound"
+Tableau.lean,687,Foundations.Tableau.Compress.pick_exact,"Classical.choice, propext, Quot.sound"
+Tableau.lean,690,Foundations.Tableau.Compress.pick_in,"Classical.choice, propext, Quot.sound"
+Tableau.lean,705,Foundations.Tableau.Compress.member,"Classical.choice, propext, Quot.sound"
+Tableau.lean,708,Foundations.Tableau.Compress.same_table,"Classical.choice, propext, Quot.sound"
+Tableau.lean,716,Foundations.Tableau.Compress.stamp_mem,"Classical.choice, propext, Quot.sound"
+Tableau.lean,719,Foundations.Tableau.Compress.bit,"Classical.choice, propext, Quot.sound"
+Tableau.lean,724,Foundations.Tableau.Compress.duty,"Classical.choice, propext, Quot.sound"
+Tableau.lean,731,Foundations.Tableau.Compress.permit_eq,
+Tableau.lean,738,Foundations.Tableau.Compress.code_eq,"Classical.choice, propext, Quot.sound"
+Tableau.lean,756,Foundations.Tableau.Compress.act_code,"Classical.choice, propext, Quot.sound"
+Tableau.lean,765,Foundations.Tableau.Compress.grand_code,"Classical.choice, propext, Quot.sound"
+Tableau.lean,772,Foundations.Tableau.Compress.own,"Classical.choice, propext, Quot.sound"
+Tableau.lean,776,Foundations.Tableau.Compress.palette,"Classical.choice, propext, Quot.sound"
+Tableau.lean,784,Foundations.Tableau.Compress.fixed_left,"Classical.choice, propext, Quot.sound"
+Tableau.lean,790,Foundations.Tableau.Compress.fixed_right,"Classical.choice, propext, Quot.sound"
+Tableau.lean,796,Foundations.Tableau.Compress.total,"Classical.choice, propext, Quot.sound"
+Tableau.lean,802,Foundations.Tableau.Compress.joint_back,"Classical.choice, propext, Quot.sound"
+Tableau.lean,811,Foundations.Tableau.Compress.joint_color,"Classical.choice, propext, Quot.sound"
+Tableau.lean,818,Foundations.Tableau.Compress.individual_back,"Classical.choice, propext, Quot.sound"
+Tableau.lean,833,Foundations.Tableau.Compress.independent,"Classical.choice, propext, Quot.sound"
+Tableau.lean,853,Foundations.Tableau.Compress.modal_eq,propext
+Tableau.lean,860,Foundations.Tableau.Compress.modal_forth,"Classical.choice, propext, Quot.sound"
+Tableau.lean,873,Foundations.Tableau.Compress.modal_back,"Classical.choice, propext, Quot.sound"
+Tableau.lean,887,Foundations.Tableau.Compress.test,"Classical.choice, propext, Quot.sound"
+Tableau.lean,912,Foundations.Tableau.Compress.good,"propext, Classical.choice, Quot.sound"
+Tableau.lean,933,Foundations.Tableau.Compress.marked,"propext, Classical.choice, Quot.sound"
+Tableau.lean,940,Foundations.Tableau.Compress.representative,"propext, Classical.choice, Quot.sound"
+Tableau.lean,947,Foundations.Tableau.Compress.link,"Classical.choice, propext, Quot.sound"
+Tableau.lean,961,Foundations.Tableau.Compress.repair,"propext, Classical.choice, Quot.sound"
+Tableau.lean,968,Foundations.Tableau.Compress.step,"propext, Classical.choice, Quot.sound"
+Tableau.lean,976,Foundations.Tableau.Compress.eventually,"propext, Classical.choice, Quot.sound"
+Tableau.lean,988,Foundations.Tableau.Compress.reaches,"propext, Classical.choice, Quot.sound"
+Tableau.lean,1004,Foundations.Tableau.Compress.retained,"propext, Classical.choice, Quot.sound"
+Tableau.lean,1018,Foundations.Tableau.complete,"propext, Classical.choice, Quot.sound"
+Tableau.lean,1039,Foundations.Tableau.feasible_of_sat,"propext, Classical.choice, Quot.sound"
+Tableau.lean,1060,Foundations.Tableau.sat_of_stationary,"propext, Quot.sound, Classical.choice"
+Tableau.lean,1087,Foundations.Tableau.decideDTDS_iff,"propext, Quot.sound, Classical.choice"
+Tableau.lean,1101,Foundations.Tableau.initial_iff,"propext, Classical.choice, Quot.sound"
+Tableau.lean,1116,Foundations.Tableau.Bound.product,"propext, Quot.sound"
+Tableau.lean,1119,Foundations.Tableau.Bound.functions,"propext, Quot.sound"
+Tableau.lean,1123,Foundations.Tableau.Bound.subset,"Classical.choice, propext, Quot.sound"
+Tableau.lean,1126,Foundations.Tableau.Bound.columns,"propext, Classical.choice, Quot.sound"
+Tableau.lean,1129,Foundations.Tableau.Bound.grand,"Classical.choice, propext, Quot.sound"
+Tableau.lean,1133,Foundations.Tableau.Bound.rows,"propext, Quot.sound, Classical.choice"
+Tableau.lean,1139,Foundations.Tableau.Bound.row_bound,"propext, Quot.sound, Classical.choice"
+Tableau.lean,1148,Foundations.Tableau.Bound.tables,"propext, Quot.sound, Classical.choice"
+Tableau.lean,1152,Foundations.Tableau.Bound.profiles,"propext, Quot.sound, Classical.choice"
+Tableau.lean,1155,Foundations.Tableau.Bound.vertices,"propext, Classical.choice, Quot.sound"
+Tableau.lean,1161,Foundations.Tableau.Bound.two_pow,"propext, Classical.choice, Quot.sound"
+Tableau.lean,1169,Foundations.Tableau.Bound.double,"propext, Classical.choice, Quot.sound"
 Translation.lean,30,Foundations.Translation.weaken,propext
 Translation.lean,47,Foundations.Translation.lift,propext
 Translation.lean,50,Foundations.Translation.top,propext

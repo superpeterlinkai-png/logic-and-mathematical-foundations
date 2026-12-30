@@ -1,11 +1,11 @@
-"""Check all standalone modules and inventory the named Lean theorems."""
+"""Check standalone modules and their local imports and inventory the named Lean theorems."""
 from pathlib import Path
 import csv, json, subprocess, sys, os, re
 from concurrent.futures import ThreadPoolExecutor
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/'results'
 OUT.mkdir(exist_ok=True)
-T=ROOT/'.build'/'verify'
+T=ROOT/'.build'/'audit'
 T.mkdir(parents=True,exist_ok=True)
 def run(*args):
     p=subprocess.run(args,env=dict(os.environ,LEAN_PATH=str(T)),cwd=T,text=True,encoding='utf8',
@@ -32,7 +32,7 @@ def local(f):
     (T/f.name).write_text(code+'\n'+'\n'.join('#print axioms '+n for _,n in names)+'\n',encoding='utf8')
     log=lean(f.name)
     axs=re.findall(r"^'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",log,re.M)
-    if len(axs)!=len(names): raise ValueError((f.name,log[:500]))
+    if len(axs)!=len(names): raise ValueError((f.name,len(axs),len(names),log[:500]))
     rows=[]
     for (line,n),(n2,ax) in zip(names,axs):
         if not n2.endswith(n): raise ValueError((n,n2))
@@ -43,19 +43,50 @@ def local(f):
     return rows
 
 
+def smoke():
+    records={}
+    for name,expected in [
+            ('Tableau',['(4, 28)','false']+['true']*6+['[true]','[false, true]','[false]']),
+            ('Coverage',['(true, true, true, false)']),
+            ('Fine',['false','true','false','false','true','false','true','false'])]:
+        note=(ROOT/(name+'.md')).read_text(encoding='utf8')
+        sample=note.split('```lean\n')[-1].split('```')[0]
+        if not sample.startswith('import '+('Examples' if name=='Coverage' else name)+'\n'): raise ValueError(name)
+        if name=='Tableau':
+            sample+='\n#eval run (holders ()) p\n'
+            expected.append('true')
+        file='Trial'+name+'.lean'
+        (T/file).write_text(sample,encoding='utf8')
+        result=run('lean','-DwarningAsError=true',file).strip().splitlines()
+        if expected!=result: raise ValueError((name,expected,result))
+        print(name,'passed',len(result),'runtime checks',flush=True)
+        records[name]=result
+    (OUT/'runtime.json').write_text(json.dumps(records,indent=2)+'\n',encoding='utf8',newline='\n')
 if __name__=="__main__":
     v=run('lean','--version').strip()
     if 'version 4.8.0,' not in v: raise ValueError(v)
     print(v)
     files=sorted(ROOT.glob('*.lean'))
     with ThreadPoolExecutor(max_workers=3) as ex:
-        base=ROOT/'FourValued.lean'
-        first=local(base)
-        rows=sorted(first+sum(ex.map(local,[f for f in files if f!=base]),[]))
-    print(run(sys.executable, str(ROOT/'transversals.py')).strip())
-    print(run(sys.executable, str(ROOT/'separate.py')).strip())
+        by_name={f.stem:f for f in files}
+        deps={name:[i for line in f.read_text(encoding='utf8').splitlines()
+                    if line.startswith('import ') for i in line.split()[1:]]
+              for name,f in by_name.items()}
+        rows=[]; built=set()
+        while len(built)<len(files):
+            ready=[k for k in by_name if k not in built and set(deps[k])<=built]
+            if not ready:
+                raise ValueError(('Missing or cyclic imports',set(by_name)-built))
+            for chunk in ex.map(local,[by_name[k] for k in ready]):
+                rows.extend(chunk)
+            built.update(ready)
+        rows.sort()
+        (OUT/'imports.json').write_text(json.dumps(deps,indent=2)+'\n',encoding='utf8',newline='\n')
+    print(run(sys.executable,'-B',str(ROOT/'transversals.py')).strip())
+    print(run(sys.executable,'-B',str(ROOT/'separate.py')).strip())
     for script in ('rank_check.py','temporal_check.py'):
         print(run(sys.executable,'-B',str(ROOT/script)).strip())
+    smoke()
     assert rows
     summary={'lean':'4.8.0','modules':len(files),'theorems':len(rows),
              'no_axioms':sum(not x[-1] for x in rows),

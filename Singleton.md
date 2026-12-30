@@ -78,7 +78,7 @@ $$
 
 最后在修订系统中将 $\varphi^-$ 还原为 $\varphi$。对布尔算子以及具有 K 和必然化规则的一元算子，等价替换直接可证。对 $U$，假设已证 $a\leftrightarrow a'$ 和 $b\leftrightarrow b'$，令 $\chi=U(a,b)\land\neg U(a',b')$。由两次 UFix 得 $\chi$ 蕴涵 $\neg a$、$b$、$XU(a,b)$。由 $b'$ 与 $\neg U(a',b')$ 得 $\neg XU(a',b')$，XFunc 给出 $X\neg U(a',b')$。于是可证 $\chi\to(\neg a\land X\chi)$。UInd 推出 $\chi\to\neg U(a,b)$，排除 $\chi$。对调两组参数即得另一方向。由此，修订系统证明 $\varphi$。
 
-本节关于双主体推导的回译和等价替换是纸面论证。第 1–4 节的反例、缺失条件的刻画和满射障碍均不依赖原文任一完备性结果。[Agency](Agency.md) 的判定算法直接按 D3 处理单主体，也不需要由公理一致性推出语义可满足性。
+[Repair](Repair.md) 现已机检本节双主体推导的回译和等价替换。[Canonical](Canonical.lean) 另给出独立于双主体完备性的直接证明，分别刻画原系统与修订系统的全部可证式。[Fine](Fine.md) 给出两套可证性判定及更大的双主体片段。第 1–4 节的反例、缺失条件的刻画和满射障碍均不依赖原文任一完备性结果。[Agency](Agency.md) 的判定算法直接按 D3 处理单主体，也不需要由公理一致性推出语义可满足性。
 
 ## 6　复核范围
 

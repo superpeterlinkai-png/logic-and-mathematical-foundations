@@ -1,0 +1,108 @@
+{
+  "Agency": [],
+  "Blocks": [
+    "TraceGame"
+  ],
+  "Canonical": [
+    "Repair",
+    "Agency"
+  ],
+  "Certificates": [],
+  "Chains": [
+    "Support"
+  ],
+  "Coins": [],
+  "ContextRank": [],
+  "Coverage": [
+    "Support",
+    "Agency"
+  ],
+  "Cuts": [
+    "Coverage"
+  ],
+  "Decision": [
+    "Encoding",
+    "Strategy",
+    "Canonical"
+  ],
+  "Defaults": [],
+  "Definitions": [
+    "Fine"
+  ],
+  "Descent": [],
+  "Determinacy": [
+    "Strategy"
+  ],
+  "Domain": [
+    "Split"
+  ],
+  "Encoding": [
+    "Blocks",
+    "Tableau"
+  ],
+  "Examples": [
+    "Grade"
+  ],
+  "Fine": [
+    "Canonical",
+    "Tableau"
+  ],
+  "Flatten": [
+    "Encoding",
+    "Strategy",
+    "Determinacy"
+  ],
+  "FourValued": [],
+  "Gluing": [],
+  "Grade": [
+    "Levels",
+    "Integration"
+  ],
+  "Growth": [],
+  "Guarded": [
+    "Polynomial"
+  ],
+  "Integration": [
+    "Decision",
+    "Determinacy",
+    "Fine"
+  ],
+  "Levels": [
+    "Tableau",
+    "Cuts"
+  ],
+  "Modal": [],
+  "Polynomial": [],
+  "Ramsey": [],
+  "Recall": [],
+  "Repair": [
+    "Singleton",
+    "Agency"
+  ],
+  "Separation": [
+    "FourValued"
+  ],
+  "Shift": [
+    "Definitions"
+  ],
+  "Singleton": [],
+  "Split": [
+    "Guarded",
+    "Symmetry"
+  ],
+  "Strategy": [
+    "TraceGame"
+  ],
+  "Support": [
+    "Polynomial"
+  ],
+  "Symmetry": [],
+  "Tableau": [
+    "Agency",
+    "Recall"
+  ],
+  "TraceGame": [
+    "Recall"
+  ],
+  "Translation": []
+}
