@@ -292,6 +292,42 @@
   "Consequence": [
     "Fine"
   ],
+  "ConservativeHistory": [
+    "UniversalityCheck"
+  ],
+  "ConservativeHistoryAudit": [
+    "ConservativeHistoryProjection"
+  ],
+  "ConservativeHistoryBoundary": [
+    "ConservativeHistoryCountermodel"
+  ],
+  "ConservativeHistoryCheck": [
+    "ConservativeHistory"
+  ],
+  "ConservativeHistoryCountermodel": [
+    "ConservativeHistorySynthesis"
+  ],
+  "ConservativeHistoryDefinition": [
+    "ConservativeHistoryCheck"
+  ],
+  "ConservativeHistoryModel": [
+    "ConservativeHistoryUniform"
+  ],
+  "ConservativeHistoryProjection": [
+    "ConservativeHistoryTypes"
+  ],
+  "ConservativeHistorySynthesis": [
+    "ConservativeHistoryTables"
+  ],
+  "ConservativeHistoryTables": [
+    "ConservativeHistoryModel"
+  ],
+  "ConservativeHistoryTypes": [
+    "ConservativeHistoryCheck"
+  ],
+  "ConservativeHistoryUniform": [
+    "ConservativeHistoryAudit"
+  ],
   "ContextRank": [],
   "Coverage": [
     "Support",
@@ -453,6 +489,9 @@
   "Fine": [
     "Canonical",
     "Tableau"
+  ],
+  "FirstFailure": [
+    "ThreeThreshold"
   ],
   "Flatten": [
     "Encoding",
@@ -686,12 +725,18 @@
     "Tableau"
   ],
   "Modal": [],
+  "NegativeBudget": [
+    "ThreeSingle"
+  ],
   "Nine": [
     "Pipeline",
     "TreeBoundary"
   ],
   "OneLetter": [
     "Review"
+  ],
+  "OneLetterBasis": [
+    "UniversalityCheck"
   ],
   "OneScope": [
     "Polarity"
@@ -911,6 +956,7 @@
   "RowTree": [
     "Challenge"
   ],
+  "S5Degree": [],
   "Sample": [
     "LinearWidth"
   ],
@@ -1087,11 +1133,68 @@
   "ThreeComplete": [
     "ThreeSound"
   ],
+  "ThreeDivide": [
+    "ThreeStore"
+  ],
+  "ThreeMark": [
+    "UniversalityCheck"
+  ],
+  "ThreePolarity": [
+    "ThreeSingle",
+    "ThreeProbeBase"
+  ],
+  "ThreeProbe": [
+    "ThreeProbeCover",
+    "ThreeUniversal"
+  ],
+  "ThreeProbeBase": [
+    "ThreeMark"
+  ],
+  "ThreeProbeChoice": [
+    "ThreeProbeBase"
+  ],
+  "ThreeProbeCover": [
+    "ThreeProbeSplice",
+    "ThreeStore"
+  ],
+  "ThreeProbeDemand": [
+    "ThreeProbeBase"
+  ],
+  "ThreeProbeDemandSharp": [
+    "ThreeProbeDemand"
+  ],
+  "ThreeProbeFrame": [
+    "ThreeProbeChoice"
+  ],
+  "ThreeProbeJoin": [
+    "ThreeProbeFrame"
+  ],
+  "ThreeProbeSplice": [
+    "ThreeProbeJoin",
+    "ThreeProbeDemand"
+  ],
   "ThreeResult": [
     "ThreeComplete"
   ],
+  "ThreeSingle": [
+    "ThreeMark"
+  ],
   "ThreeSound": [
     "Three"
+  ],
+  "ThreeStore": [
+    "ThreeProbeBase"
+  ],
+  "ThreeThreshold": [
+    "ThreeUniversal",
+    "ThreeProbeSplice"
+  ],
+  "ThreeTrack": [
+    "ThreeDivide"
+  ],
+  "ThreeUniversal": [
+    "ThreeTrack",
+    "ThreePolarity"
   ],
   "ThreeWidth": [
     "Sharp"
@@ -1106,6 +1209,9 @@
   "Translation": [],
   "TreeBoundary": [
     "BinaryTree"
+  ],
+  "TreeRank": [
+    "UniversalityCheck"
   ],
   "TurnOrder": [
     "Integration"
@@ -1155,5 +1261,14 @@
   ],
   "TwoTypes": [
     "TwoSpine"
+  ],
+  "UniversalBoundaries": [
+    "FirstFailure",
+    "ThreeProbe",
+    "NegativeBudget",
+    "OneLetterBasis"
+  ],
+  "UniversalityCheck": [
+    "ArityFamily"
   ]
 }

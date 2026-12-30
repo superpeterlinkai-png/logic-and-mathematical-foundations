@@ -88,6 +88,17 @@ def smoke():
                          '(true, true, true, true)',
                          '(true, true, true, false)',
                          '(true, true)']),
+            ('UniversalBoundaries',[
+                '[(1, 3, 2, 2), (1, 3, 2, 2), (1, 3, 2, 2), (1, 3, 2, 2), (1, 3, 2, 2), (1, 3, 2, 2)]',
+                '[(1, 1, 1, 0), (2, 3, 2, 1), (3, 5, 2, 2), (4, 7, 2, 3), (5, 9, 2, 4)]',
+                '[(1, 1, 1, 1), (1, 2, 2, 1), (1, 3, 2, 1), (1, 4, 2, 2)]',
+                'true','[3, 13, 33, 63, 103]']),
+            ('Conservation',[
+                'some (true, false)','some (false, false)','some (true, true)',
+                'some (true, true)','none','[some 0, some 1, some 0]',
+                '[true, true, false, true]','some [([false], [false]), ([true], [true])]']),
+            ('S5Degree',['[(1, 2, 1, 1, 1), (2, 2, 1, 2, 2), (3, 2, 1, 3, 3), (5, 2, 1, 5, 5), (10, 2, 1, 10, 10)]',
+                         '1','2']),
             ('Fidelity',['(true, false, false)',
                          '([3], 4, 4)',
                          '(true, true, false)',
@@ -110,7 +121,7 @@ def smoke():
         if name=='LocalCost':
             sample='\n'.join(re.findall(r'```lean\n(.*?)```',note,re.S))
         imports={'SearchEngine':'SearchResult','FrontPrint':'FrontPolyMachine','FrontSize':'FrontComplete',
-                 'Fidelity':'FidelityTrials',
+                 'Fidelity':'FidelityTrials','Conservation':'ConservativeHistorySynthesis',
                  'Coverage':'Examples','Retain':'RetainReduction','Machine':'MachineEval','Tape':'TapeTests',
                  'Lasso':'LassoExamples','SourceMasks':'SourceExamples','Front':'FrontGenerate',
                  'Breakpoint':'BreakpointExamples','TwoColumn':'TwoColumnSharp'}
