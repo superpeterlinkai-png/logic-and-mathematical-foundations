@@ -3,6 +3,8 @@ from pathlib import Path
 import csv, json, subprocess, sys, os, re
 from concurrent.futures import ThreadPoolExecutor
 ROOT=Path(__file__).resolve().parent
+SRC=ROOT/'src'
+NOTES=ROOT/'docs'/'notes'
 OUT=ROOT/'results'
 OUT.mkdir(exist_ok=True)
 T=ROOT/'.build'/'checked'
@@ -124,7 +126,7 @@ def smoke():
                         'some (true, 0, none, some true, none)',
                         'some (true, 4, some true, some true, none)'])]:
         note_name='Front' if name in ('FrontSize','FrontPrint') else name
-        note=(ROOT/(note_name+'.md')).read_text(encoding='utf8')
+        note=(NOTES/(note_name+'.md')).read_text(encoding='utf8')
         if name in ('FrontSize','FrontPrint'):
             note=note.split('```lean\n')[1 if name=='FrontPrint' else 2]
         sample=note.split('```lean\n')[-1].split('```')[0]
@@ -150,7 +152,8 @@ if __name__=="__main__":
     v=run('lean','--version').strip()
     if 'version 4.8.0,' not in v: raise ValueError(v)
     print(v)
-    files=sorted(ROOT.glob('*.lean'))
+    files=sorted(SRC.glob('*.lean'))
+    if not files: raise FileNotFoundError(f'No Lean modules in {SRC}')
     with ThreadPoolExecutor(max_workers=3) as ex:
         by_name={f.stem:f for f in files}
         deps={name:[i for line in f.read_text(encoding='utf8').splitlines()
@@ -166,10 +169,10 @@ if __name__=="__main__":
             built.update(ready)
         rows.sort()
         (OUT/'imports.json').write_text(json.dumps(deps,indent=2)+'\n',encoding='utf8',newline='\n')
-    print(run(sys.executable,'-B',str(ROOT/'transversals.py')).strip())
-    print(run(sys.executable,'-B',str(ROOT/'separate.py')).strip())
+    print(run(sys.executable,'-B',str(SRC/'transversals.py')).strip())
+    print(run(sys.executable,'-B',str(SRC/'separate.py')).strip())
     for script in ('rank_check.py','temporal_check.py','s5_check.py'):
-        print(run(sys.executable,'-B',str(ROOT/script)).strip())
+        print(run(sys.executable,'-B',str(SRC/script)).strip())
     smoke()
     assert rows
     summary={'lean':'4.8.0','modules':len(files),'theorems':len(rows),

@@ -1,10 +1,10 @@
 # DTDS Satisfiability and Finite Tests for Universal Frames
 
-**Temporal and modal logic** · [中文](#中文) · [Check the proofs](#check-the-proofs) · [Research guide](Guide.md)
+**Temporal and modal logic** · [中文](#中文) · [Check the proofs](#check-the-proofs) · [Research guide](docs/README.md) · [Lean sources](src/)
 
 In discrete-time temporal deontic STIT logic (DTDS), a formula can constrain what agents do, what they ought to do, and what holds on every history still possible now. We prove that **satisfiability over interpreted systems is 2-EXPTIME-complete**. [Rong and Ding, §4.4](https://arxiv.org/pdf/2510.22175v3#page=19) proved a 2-EXPSPACE upper bound and proposed the time classification.
 
-The unrestricted historical fragment already has a counterpart in [temporal epistemic logic with perfect recall](https://arxiv.org/pdf/cs/0208033#page=7). Our lower bound still works with **one letter and three occurrences of historical necessity**. Counting occurrences connects the decision problem to the branching that a model must provide. We then fix a single frame for an entire fragment. A [Lean 4 generator](SingleTest.lean) gives an optimal formula testing that frame for universality whenever a finite test exists.
+The unrestricted historical fragment already has a counterpart in [temporal epistemic logic with perfect recall](https://arxiv.org/pdf/cs/0208033#page=7). Our lower bound still works with **one letter and three occurrences of historical necessity**. Counting occurrences connects the decision problem to the branching that a model must provide. We then fix a single frame for an entire fragment. A [Lean 4 generator](src/SingleTest.lean) gives an optimal formula testing that frame for universality whenever a finite test exists.
 
 ## From satisfiability to branching
 
@@ -14,13 +14,13 @@ $$
 \Diamond Xp \land X\Box\neg p.
 $$
 
-On some history possible now, $p$ holds at the next step. At that step, every history still possible from the designated history makes $p$ false. The witness to the first conjunct must therefore have left the class. This [two-occurrence example](Sharp.lean#L49) explains why a fixed accessibility relation, as in [static PTL × S5](https://arxiv.org/pdf/2408.08557#page=3), misses even a very small formula.
+On some history possible now, $p$ holds at the next step. At that step, every history still possible from the designated history makes $p$ false. The witness to the first conjunct must therefore have left the class. This [two-occurrence example](src/Sharp.lean#L49) explains why a fixed accessibility relation, as in [static PTL × S5](https://arxiv.org/pdf/2408.08557#page=3), misses even a very small formula.
 
-Keep only Boolean connectives, next, strong until and historical necessity. Count occurrences in the expanded syntax tree, including one for each diamond. With **at most two** occurrences, satisfiability is [EXPSPACE-complete](ExpSpace.lean#L22), even with exactly two and one propositional letter. **Three** suffice for [2-EXPTIME-hardness](DTDSComplete.lean#L22) with [one letter and historical modal depth two](AlternationResult.lean#L13).
+Keep only Boolean connectives, next, strong until and historical necessity. Count occurrences in the expanded syntax tree, including one for each diamond. With **at most two** occurrences, satisfiability is [EXPSPACE-complete](src/ExpSpace.lean#L22), even with exactly two and one propositional letter. **Three** suffice for [2-EXPTIME-hardness](src/DTDSComplete.lean#L22) with [one letter and historical modal depth two](src/AlternationResult.lean#L13).
 
-There is a precise semantic change. With two occurrences one can force the designated class to shrink at every step. With three one can force **every history in the initial class to keep branching arbitrarily late**. [Three are necessary for this property](Sharp.lean#L22). Minimality for the time lower bound would additionally require separating the two complexity classes.
+There is a precise semantic change. With two occurrences one can force the designated class to shrink at every step. With three one can force **every history in the initial class to keep branching arbitrarily late**. [Three are necessary for this property](src/Sharp.lean#L22). Minimality for the time lower bound would additionally require separating the two complexity classes.
 
-The [full upper bound](DTDSComplete.lean#L43) handles a finite nonempty set of agents supplied in the input, independent choices, joint action by intersection and obligations. It extends the scope of [single-agent perfect-recall tableaux](https://doi.org/10.1007/978-3-642-36039-8_8). Both completeness proofs connect the semantics to deterministic single-tape deciders on arbitrary bit strings and polynomial-time many-one reductions. [Proof outline](Complete.md) · [Two occurrences](ExpSpace.md) · [Prior work](PriorArtAudit.md)
+The [full upper bound](src/DTDSComplete.lean#L43) handles a finite nonempty set of agents supplied in the input, independent choices, joint action by intersection and obligations. It extends the scope of [single-agent perfect-recall tableaux](https://doi.org/10.1007/978-3-642-36039-8_8). Both completeness proofs connect the semantics to deterministic single-tape deciders on arbitrary bit strings and polynomial-time many-one reductions. [Proof outline](docs/notes/Complete.md) · [Two occurrences](docs/notes/ExpSpace.md) · [Prior work](docs/notes/PriorArtAudit.md)
 
 ## What the frame must supply
 
@@ -28,7 +28,7 @@ Fix a frame and a history at time zero. Write $U_k$ if every satisfiable pure hi
 
 **No finite test exists exactly when** $k=2^p+p$ for some positive integer $p$. The first failures are 3, 6, 11, 20 and 37. Even an adaptive procedure that can query all jointly realizable truth vectors for finite lists cannot recognize those levels by finite acceptance. At every other level a single formula suffices.
 
-[`Spectrum.compile`](SingleTest.lean#L34) takes a budget and returns a formula with the fewest possible occurrences, or `none` at a failure. A separate satisfiability check on the given frame is still required.
+[`Spectrum.compile`](src/SingleTest.lean#L34) takes a budget and returns a formula with the fewest possible occurrences, or `none` at a failure. A separate satisfiability check on the given frame is still required.
 
 | Input budget | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -36,9 +36,9 @@ Fix a frame and a history at time zero. Write $U_k$ if every satisfiable pure hi
 
 The recovery at four has a model-theoretic explanation. Distinct histories may stay equivalent forever and still carry different valuations. Count these histories as the multiplicity of one complete path. A binary frame can support $U_3$ only if, for every $n$, **some** path first leaving the designated branch between $n$ and $n+1$ has multiplicity at least $n+1$. One frame attains this bound on **every** departing path simultaneously.
 
-The non-recognition proof uses a second universal binary frame with a finite multiplicity bound at each departure time. Given any finite list of queries, we can [replace a sufficiently late subtree](ThreeProbe.lean), preserving every observable truth vector while violating the multiplicity requirement there. At four occurrences a third successor is necessary, and a frame with no such duplicate histories suffices.
+The non-recognition proof uses a second universal binary frame with a finite multiplicity bound at each departure time. Given any finite list of queries, we can [replace a sufficiently late subtree](src/ThreeProbe.lean), preserving every observable truth vector while violating the multiplicity requirement there. At four occurrences a third successor is necessary, and a frame with no such duplicate histories suffices.
 
-[The general equivalence](SeparationCriterion.lean#L33) holds for $k\ge 2$. Finite recognition is possible exactly when requiring distinct histories eventually to separate never raises the minimum branching degree for $U_k$. [Classification](HistorySpectrum.lean#L22) · [Exact multiplicities](TightFibre.lean#L94) · [Proof and examples](HistorySpectrum.md) · [Related work](HistoryPriorArt.md)
+[The general equivalence](src/SeparationCriterion.lean#L33) holds for $k\ge 2$. Finite recognition is possible exactly when requiring distinct histories eventually to separate never raises the minimum branching degree for $U_k$. [Classification](src/HistorySpectrum.lean#L22) · [Exact multiplicities](src/TightFibre.lean#L94) · [Proof and examples](docs/notes/HistorySpectrum.md) · [Related work](docs/notes/HistoryPriorArt.md)
 
 ## Check the proofs
 
@@ -49,15 +49,15 @@ python -B verify.py
 LEAN_PATH=.build/checked lean -DwarningAsError=true examples/Check.lean
 ```
 
-[The first command](verify.py) rebuilds 452 proof modules with warnings treated as errors, audits 5,325 named theorems including helper lemmas, and runs 142 Lean evaluations and five Python checks. [The second](examples/Check.lean) prints the precise statements, selected axiom dependencies and the generator outputs. The final list should be `[3, 6, 11, 20, 37, 70]`. [PowerShell and audit details](Guide.md#lean) · [Declaration index](results/theorems.csv)
+[The first command](verify.py) rebuilds 452 proof modules with warnings treated as errors, audits 5,325 named theorems including helper lemmas, and runs 142 Lean evaluations and five Python checks. [The second](examples/Check.lean) prints the precise statements, selected axiom dependencies and the generator outputs. The final list should be `[3, 6, 11, 20, 37, 70]`. [PowerShell and audit details](docs/README.md#lean) · [Declaration index](results/theorems.csv)
 
 ## Related results
 
-**An S5 model bound.** The [AAAI-17 bound, Theorem 2](https://cdn.aaai.org/ojs/11128/11128-13-14656-1-2-20201228.pdf#page=3), allows two worlds for a formula that needs three. Under a box, different worlds can require different disjuncts. We give an [unbounded family and a corrected recurrence](S5Degree.md) for unflattened negation normal form. [Independent check](S5Review.lean#L111) · [Scope and earlier work on K](S5Review.md)
+**An S5 model bound.** The [AAAI-17 bound, Theorem 2](https://cdn.aaai.org/ojs/11128/11128-13-14656-1-2-20201228.pdf#page=3), allows two worlds for a formula that needs three. Under a box, different worlds can require different disjuncts. We give an [unbounded family and a corrected recurrence](docs/notes/S5Degree.md) for unflattened negation normal form. [Independent check](src/S5Review.lean#L111) · [Scope and earlier work on K](docs/notes/S5Review.md)
 
-**Testing a translation.** Two theories may agree on each observation separately while disagreeing on which observations can hold together. Given required and permitted truth patterns, [the checker](Fidelity.md) finds a smallest set of observations exposing a mismatch. A [separate test](Conservation.md) distinguishes preserving old consequences from extending each old model on its original frame in a bounded temporal fragment.
+**Testing a translation.** Two theories may agree on each observation separately while disagreeing on which observations can hold together. Given required and permitted truth patterns, [the checker](docs/notes/Fidelity.md) finds a smallest set of observations exposing a mismatch. A [separate test](docs/notes/Conservation.md) distinguishes preserving old consequences from extending each old model on its original frame in a bounded temporal fragment.
 
-[English proof map and literature](Guide.md) · [Review of priority claims](Priority.md). These comparisons identify the specific results proved here. Priority remains subject to independent review.
+[English proof map and literature](docs/README.md) · [Review of priority claims](docs/notes/Priority.md). These comparisons identify the specific results proved here. Priority remains subject to independent review.
 
 [Anthropic data use opt-out](ANTHROPIC-OPT-OUT.md)
 
@@ -65,11 +65,11 @@ LEAN_PATH=.build/checked lean -DwarningAsError=true examples/Check.lean
 
 ### DTDS 的可满足性与通用框架的有限检验
 
-[English](#dtds-satisfiability-and-finite-tests-for-universal-frames) · [复核](#复核) · [研究索引](Guide.md#按问题查找证明)
+[English](#dtds-satisfiability-and-finite-tests-for-universal-frames) · [复核](#复核) · [研究索引](docs/README.md#按问题查找证明) · [Lean 源码](src/)
 
 离散时间道义 STIT 逻辑（DTDS）可以表达主体做了什么、应当做什么，以及此刻仍可能的所有历史共有的事实。[Rong 与 Ding 的论文 §4.4](https://arxiv.org/pdf/2510.22175v3#page=19) 给出了可满足性的双指数空间上界，并预期可以取得双指数时间完全性。本库证明了这一预期。**在解释系统上，DTDS 可满足性是 2-EXPTIME 完全的。**
 
-不限制历史必然次数的纯历史片段，在[具有完美记忆的时序知识逻辑](https://arxiv.org/pdf/cs/0208033#page=7)中已有对应结果。本库把时间困难性压到**一个命题字母、三处历史必然**。按出现次数限制公式，可以追踪判定代价和模型所需分叉的变化。再固定一个框架和起点，就可以考察它能容纳哪些片段的全部可满足公式。为此我们构造了[检验公式生成器](SingleTest.lean)，并确定了哪些层级无法用有限次检验辨认。
+不限制历史必然次数的纯历史片段，在[具有完美记忆的时序知识逻辑](https://arxiv.org/pdf/cs/0208033#page=7)中已有对应结果。本库把时间困难性压到**一个命题字母、三处历史必然**。按出现次数限制公式，可以追踪判定代价和模型所需分叉的变化。再固定一个框架和起点，就可以考察它能容纳哪些片段的全部可满足公式。为此我们构造了[检验公式生成器](src/SingleTest.lean)，并确定了哪些层级无法用有限次检验辨认。
 
 ### 核心成果与贡献
 
@@ -79,13 +79,13 @@ $$
 \Diamond Xp \land X\Box\neg p.
 $$
 
-第一个合取项要求，当前可能的历史中，至少有一条在下一刻使 $p$ 成立。第二项要求，到下一刻，与指定历史仍同类的每条历史都使 $p$ 为假。因此，第一项所需的那条历史此时已与指定历史分开。[这个例子](Sharp.lean#L49) 只用两处历史算子，已经超出[静态 PTL × S5](https://arxiv.org/pdf/2408.08557#page=3) 的固定关系所能实现的范围。
+第一个合取项要求，当前可能的历史中，至少有一条在下一刻使 $p$ 成立。第二项要求，到下一刻，与指定历史仍同类的每条历史都使 $p$ 为假。因此，第一项所需的那条历史此时已与指定历史分开。[这个例子](src/Sharp.lean#L49) 只用两处历史算子，已经超出[静态 PTL × S5](https://arxiv.org/pdf/2408.08557#page=3) 的固定关系所能实现的范围。
 
-只保留布尔运算、下一步、强直到和历史必然。按展开后的语法树计数，每个菱形也计一处。至多两处时，可满足性是 [EXPSPACE 完全](ExpSpace.lean#L22) 的，即使限制为恰好两处、一个命题字母也成立。[三处、一个字母、历史模态深度二](AlternationResult.lean#L13)，已足以达到 [2-EXPTIME 困难性](DTDSComplete.lean#L22)。
+只保留布尔运算、下一步、强直到和历史必然。按展开后的语法树计数，每个菱形也计一处。至多两处时，可满足性是 [EXPSPACE 完全](src/ExpSpace.lean#L22) 的，即使限制为恰好两处、一个命题字母也成立。[三处、一个字母、历史模态深度二](src/AlternationResult.lean#L13)，已足以达到 [2-EXPTIME 困难性](src/DTDSComplete.lean#L22)。
 
-两处可以迫使指定历史所在的类每步缩小。要迫使**初始类中的每条历史在任意晚的时刻之后仍会分叉**，[最少需要三处](Sharp.lean#L22)。这个语义下界无须假定复杂度类分离。若要证明三处也是达到上述时间困难性的最少次数，还须证明 EXPSPACE 与 2-EXPTIME 不相等。
+两处可以迫使指定历史所在的类每步缩小。要迫使**初始类中的每条历史在任意晚的时刻之后仍会分叉**，[最少需要三处](src/Sharp.lean#L22)。这个语义下界无须假定复杂度类分离。若要证明三处也是达到上述时间困难性的最少次数，还须证明 EXPSPACE 与 2-EXPTIME 不相等。
 
-[完整语言的上界](DTDSComplete.lean#L43) 处理输入给出的有限非空主体集、行动独立性、按交集解释的联合行动及义务，扩展了[单主体完美记忆表法](https://doi.org/10.1007/978-3-642-36039-8_8) 所处理的范围。两项完全性证明都从任意输入位串接到确定型单带判定机及多项式时间多一归约。[完整推导](Complete.md) · [两处片段](ExpSpace.md) · [文献对照](PriorArtAudit.md)
+[完整语言的上界](src/DTDSComplete.lean#L43) 处理输入给出的有限非空主体集、行动独立性、按交集解释的联合行动及义务，扩展了[单主体完美记忆表法](https://doi.org/10.1007/978-3-642-36039-8_8) 所处理的范围。两项完全性证明都从任意输入位串接到确定型单带判定机及多项式时间多一归约。[完整推导](docs/notes/Complete.md) · [两处片段](docs/notes/ExpSpace.md) · [文献对照](docs/notes/PriorArtAudit.md)
 
 ### 固定框架需要提供什么
 
@@ -93,7 +93,7 @@ $$
 
 **有限检验恰在 $k=2^p+p$ 且 $p$ 为正整数时失效。** 最初几个失效点是 3、6、11、20、37。即使每轮都能查一组公式在同一赋值下所有可共同实现的真假向量，再按答案调整下一轮查询，也无法在这些层级用有限步接受全部且仅有的正例。其余层级都能用单一公式检验。
 
-把次数上限交给 [`Spectrum.compile`](SingleTest.lean#L34)，它会生成历史算子出现次数最少的检验公式，失效时返回 `none`。生成后仍须判断这个公式在指定框架上能否满足。
+把次数上限交给 [`Spectrum.compile`](src/SingleTest.lean#L34)，它会生成历史算子出现次数最少的检验公式，失效时返回 `none`。生成后仍须判断这个公式在指定框架上能否满足。
 
 | 输入上限 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -101,9 +101,9 @@ $$
 
 四处时检验恢复，可以从模型构造看出原因。不同历史可以始终同类，却承载不同的原子读值。沿同一条完整路径始终无法分开的历史名有多少，便是这条路径的重数。满足 $U_3$ 的二叉框架必须在每个时刻 $n$ 都有**至少一条**于 $n$ 到 $n+1$ 间首次离开指定分支的路径，其重数不低于 $n+1$。一个固定框架可以让**每一条**离开路径同时达到相应下界。
 
-不可有限检验的证明另用一个三处通用的二叉框架，每个离开时刻都有相应的有限重数上界。给定任意有限查询表，都可以[替换足够晚才分出的一棵子树](ThreeProbe.lean)。查询所能观察到的全部真假向量保持不变，替换处的重数却已不够。到四处时，框架至少需要三叉，此时不同历史最终都分开也能实现普适性。
+不可有限检验的证明另用一个三处通用的二叉框架，每个离开时刻都有相应的有限重数上界。给定任意有限查询表，都可以[替换足够晚才分出的一棵子树](src/ThreeProbe.lean)。查询所能观察到的全部真假向量保持不变，替换处的重数却已不够。到四处时，框架至少需要三叉，此时不同历史最终都分开也能实现普适性。
 
-[一般定理](SeparationCriterion.lean#L33) 表明，当 $k\ge 2$ 时，能否有限检验，恰好取决于要求不同历史最终分开是否会提高实现 $U_k$ 所需的最小分叉度。若不提高，就能有限检验。[完整分类](HistorySpectrum.lean#L22) · [精确重数](TightFibre.lean#L94) · [模型构造与算例](HistorySpectrum.md) · [文献对照](HistoryPriorArt.md)
+[一般定理](src/SeparationCriterion.lean#L33) 表明，当 $k\ge 2$ 时，能否有限检验，恰好取决于要求不同历史最终分开是否会提高实现 $U_k$ 所需的最小分叉度。若不提高，就能有限检验。[完整分类](src/HistorySpectrum.lean#L22) · [精确重数](src/TightFibre.lean#L94) · [模型构造与算例](docs/notes/HistorySpectrum.md) · [文献对照](docs/notes/HistoryPriorArt.md)
 
 ### 复核
 
@@ -114,14 +114,14 @@ python -B verify.py
 LEAN_PATH=.build/checked lean -DwarningAsError=true examples/Check.lean
 ```
 
-[检查程序](verify.py) · [Lean 示例](examples/Check.lean) · [PowerShell 与复核说明](Guide.md#lean) · [声明清单](results/theorems.csv)
+[检查程序](verify.py) · [Lean 示例](examples/Check.lean) · [PowerShell 与复核说明](docs/README.md#lean) · [声明清单](results/theorems.csv)
 
 ### 相关工作
 
-**S5 模型界。** [AAAI-17 印本定理 2](https://cdn.aaai.org/ojs/11128/11128-13-14656-1-2-20201228.pdf#page=3) 给一条实际需要三个世界的公式只分配了两个世界。外层的必然算子使同一析取在不同世界被迫选择不同分支。本库给出未展平的否定正规形上的[无界反例族与修正递推](S5Degree.md)，并[直接复核翻译](S5Review.lean#L111)。[原界的适用范围及 K 的先例](S5Review.md)
+**S5 模型界。** [AAAI-17 印本定理 2](https://cdn.aaai.org/ojs/11128/11128-13-14656-1-2-20201228.pdf#page=3) 给一条实际需要三个世界的公式只分配了两个世界。外层的必然算子使同一析取在不同世界被迫选择不同分支。本库给出未展平的否定正规形上的[无界反例族与修正递推](docs/notes/S5Degree.md)，并[直接复核翻译](src/S5Review.lean#L111)。[原界的适用范围及 K 的先例](docs/notes/S5Review.md)
 
-**形式转换的语义检查。** 两套理论可以逐项同意每个判断的可能取值，却容许不同的联合读值。给定必须保留和允许出现的组合，[检查器](Fidelity.md) 能找出显示差异所需的最少观察项。[另一项检验](Conservation.md) 在限定的时序片段中区分保留旧语言的后承和在原框架上扩张每个旧模型。
+**形式转换的语义检查。** 两套理论可以逐项同意每个判断的可能取值，却容许不同的联合读值。给定必须保留和允许出现的组合，[检查器](docs/notes/Fidelity.md) 能找出显示差异所需的最少观察项。[另一项检验](docs/notes/Conservation.md) 在限定的时序片段中区分保留旧语言的后承和在原框架上扩张每个旧模型。
 
-[完整研究索引](Guide.md#按问题查找证明) · [学术先例与贡献范围](Priority.md)。各项增量以所列文献和命题为准，学术优先权尚待独立复核。
+[完整研究索引](docs/README.md#按问题查找证明) · [学术先例与贡献范围](docs/notes/Priority.md)。各项增量以所列文献和命题为准，学术优先权尚待独立复核。
 
 [拒绝 Anthropic 抓取和使用数据](ANTHROPIC-OPT-OUT.md)
