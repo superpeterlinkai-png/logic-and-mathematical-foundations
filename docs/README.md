@@ -1,5 +1,7 @@
 # Research guide
 
+[论证形式化与语义核验](methods/README.md) · [模型选择](methods/Toolkit.md) · [有限联合读值测试](methods/Checks.md) · [研究依据](methods/Research.md)
+
 [Overview](../README.md) · [Lean](#lean) · [中文索引](#按问题查找证明)
 
 The proof map below follows three different quantifiers. Satisfiability allows the model to depend on the formula. Universality fixes the frame and the point but varies the valuation with the formula. Recognition also fixes the queries, or lets the next query depend on earlier answers. These distinctions explain why a bound for a decision procedure alone does not give a test of universality.
@@ -162,6 +164,6 @@ python src/rank_check.py
 python -I -B -S src/s5_check.py
 ```
 
-全库核验覆盖 452 个 Lean 模块、5,325 个命名定理，其中 646 个未报告公理依赖，3,942 个使用 `Classical.choice`。[142 项 Lean 运行检查](../results/runtime.json) 包含历史必然分类与最优公式的示例。另以 Python 独立枚举 S5 反例的 340 组赋值。
+全库核验覆盖 453 个 Lean 模块、5,334 个命名定理，其中 655 个未报告公理依赖，3,942 个使用 `Classical.choice`。[142 项 Lean 运行检查](../results/runtime.json) 包含历史必然分类与最优公式的示例。另以 Python 独立枚举 S5 反例的 340 组赋值。
 
 [检查程序](../verify.py) 在本地临时目录生成副本，以警告为错误编译，逐条加入 `#print axioms`，检查依赖并更新[统计](../results/verification.json)和[逐条清单](../results/theorems.csv)。清单包括私有辅助定理，按源码中的命名声明计数。临时目录为 `.build/checked`。启用 Lean 4.8.0 后，可在该目录中用 `LEAN_PATH=.`（PowerShell 为 `$env:LEAN_PATH=(Get-Location).Path`）执行测试文件 `lean TrialHistorySpectrum.lean`、`lean TrialExpSpace.lean`、`lean TrialFidelity.lean`、`lean TrialKnowledge.lean`、`lean TrialParser.lean`、`lean TrialPreparation.lean` 或 `lean TrialTableau.lean`。空依赖栏表示 Lean 未列出公理。仅允许 Lean 的 `propext`、`Quot.sound`、`Classical.choice`，不用新增公理或占位证明。若研究构造性，应回到具体声明检查参数中是否已显式假设某项逻辑原则。

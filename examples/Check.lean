@@ -1,3 +1,4 @@
+import Reading
 import DTDSComplete
 import ExpSpace
 import Sharp
@@ -14,6 +15,13 @@ import ConservativeHistorySynthesis
 /- Run this file against the compiled modules produced by verify.py.
    These commands display statements and dependencies. They add no axioms. -/
 open Foundations
+
+-- Non-vacuous consequence across all or some completions
+#check Reading.every_support
+#check Reading.some_support
+#check Reading.every_change
+#check Reading.some_change
+#print axioms Foundations.Reading.some_change
 
 -- Full interpreted systems, the two-occurrence fragment and the restricted reduction
 #check Machine.DTDS.end_to_end

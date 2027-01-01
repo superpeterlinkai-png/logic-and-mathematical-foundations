@@ -1,4 +1,14 @@
-# DTDS Satisfiability and Finite Tests for Universal Frames
+# Logic and Mathematical Foundations · 逻辑与数学基础
+
+| Research area | Start here |
+| --- | --- |
+| 论证形式化与语义核验 · Methods | [研究方法](docs/methods/README.md) · [逻辑工具选用](docs/methods/Toolkit.md) · [独立复核](docs/methods/Review.md) |
+| 语义检验程序 · Finite checks | [非空后承与理由撤回](docs/methods/Checks.md) · [Lean](src/Reading.lean) · [Python](src/readings.py) · [Sample input](examples/Readings.json) |
+| 时态与模态逻辑 · Research | [DTDS and finite tests](#dtds-satisfiability-and-finite-tests-for-universal-frames) · [中文](#中文) · [All results](docs/README.md) |
+
+The [methods guide](docs/methods/README.md) is in Chinese. The finite checker compares required and permitted joint readings, tests non-vacuous consequence and searches for counterexamples after premise withdrawal. Try `python -B src/readings.py examples/Readings.json` from the repository root. Run its [independent tests](examples/test_readings.py) with `python -B examples/test_readings.py`.
+
+## DTDS Satisfiability and Finite Tests for Universal Frames
 
 **Temporal and modal logic** · [中文](#中文) · [Check the proofs](#check-the-proofs) · [Research guide](docs/README.md) · [Lean sources](src/)
 
@@ -49,7 +59,7 @@ python -B verify.py
 LEAN_PATH=.build/checked lean -DwarningAsError=true examples/Check.lean
 ```
 
-[The first command](verify.py) rebuilds 452 proof modules with warnings treated as errors, audits 5,325 named theorems including helper lemmas, and runs 142 Lean evaluations and five Python checks. [The second](examples/Check.lean) prints the precise statements, selected axiom dependencies and the generator outputs. The final list should be `[3, 6, 11, 20, 37, 70]`. [PowerShell and audit details](docs/README.md#lean) · [Declaration index](results/theorems.csv)
+[The first command](verify.py) rebuilds 453 proof modules with warnings treated as errors, audits 5,334 named theorems including helper lemmas, and runs 142 Lean evaluations and five Python checks. [The second](examples/Check.lean) prints the precise statements, selected axiom dependencies and the generator outputs. The final list should be `[3, 6, 11, 20, 37, 70]`. [PowerShell and audit details](docs/README.md#lean) · [Declaration index](results/theorems.csv)
 
 ## Related results
 
@@ -62,6 +72,8 @@ LEAN_PATH=.build/checked lean -DwarningAsError=true examples/Check.lean
 [Anthropic data use opt-out](ANTHROPIC-OPT-OUT.md)
 
 ## 中文
+
+[论证形式化的研究方法](docs/methods/README.md)说明怎样从文本确定需要保留的判断。[有限检查器](docs/methods/Checks.md)检验候选模型能否同时容纳它们，以及一条推论在撤去特定理由后是否仍然成立。独立测试请运行 `python -B examples/test_readings.py`。
 
 ### DTDS 的可满足性与通用框架的有限检验
 
@@ -107,7 +119,7 @@ $$
 
 ### 复核
 
-使用 [Lean 4.8.0](lean-toolchain) 和 Python 3.10 或以上版本，无须安装 Mathlib。在新签出的仓库根目录运行下列命令。第一条重建 452 个证明模块，检查 5,325 条命名定理（含辅助引理）的公理依赖，运行 142 项 Lean 求值和五项 Python 检查。第二条打印所选定理的准确陈述、公理依赖和生成器结果。最后一行应为 `[3, 6, 11, 20, 37, 70]`。
+使用 [Lean 4.8.0](lean-toolchain) 和 Python 3.10 或以上版本，无须安装 Mathlib。在新签出的仓库根目录运行下列命令。第一条重建 453 个证明模块，检查 5,334 条命名定理（含辅助引理）的公理依赖，运行 142 项 Lean 求值和五项 Python 检查。第二条打印所选定理的准确陈述、公理依赖和生成器结果。最后一行应为 `[3, 6, 11, 20, 37, 70]`。
 
 ```sh
 python -B verify.py

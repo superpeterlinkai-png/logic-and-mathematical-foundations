@@ -1,0 +1,84 @@
+{
+  "observations": [
+    "p",
+    "q"
+  ],
+  "cases": [
+    {
+      "id": "one_direction",
+      "anchor": "Test A. Observations are ordered p,q. Both 01 and 11 must remain realizable.",
+      "required": [
+        "01",
+        "11"
+      ],
+      "allowed": [
+        "00",
+        "01",
+        "11"
+      ],
+      "premises": {
+        "given_p": "p"
+      },
+      "goal": "q",
+      "context": [
+        "not",
+        "z"
+      ]
+    },
+    {
+      "id": "both_directions",
+      "anchor": "Test B. Context with coextensive observations. Both values occur.",
+      "required": [
+        "00",
+        "11"
+      ],
+      "allowed": [
+        "00",
+        "11"
+      ],
+      "premises": {
+        "given_q": "q"
+      },
+      "goal": "p",
+      "context": "z"
+    }
+  ],
+  "models": {
+    "imp": {
+      "atoms": [
+        "x",
+        "y",
+        "z"
+      ],
+      "laws": [
+        [
+          "if",
+          "x",
+          "y"
+        ]
+      ],
+      "observe": {
+        "p": "x",
+        "q": "y"
+      }
+    },
+    "eq": {
+      "atoms": [
+        "x",
+        "y",
+        "z"
+      ],
+      "laws": [
+        [
+          "iff",
+          "x",
+          "y"
+        ]
+      ],
+      "observe": {
+        "p": "x",
+        "q": "y"
+      }
+    }
+  }
+}
